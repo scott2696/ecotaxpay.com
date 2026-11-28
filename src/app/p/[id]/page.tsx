@@ -114,6 +114,7 @@ export default async function GuestPage({
       {!paid && p.reportedPaidAt && (
         <p className="note note-success">
           {paysOnArrival(p.paidVia) ? t("guest.cashNoted", { name: issuer.name }) : t("guest.reported", { name: issuer.name })}
+          {p.paidVia === "bank" && <> {t("guest.reportedBank")}</>}
         </p>
       )}
       {!paid && p.reportedPaidAt && !paysOnArrival(p.paidVia) && p.status === "pending" && (
@@ -170,6 +171,7 @@ export default async function GuestPage({
           initialPhone={p.guestPhone ? `+${p.guestPhone}` : ""}
           documents={docs && docAsk ? { setting: docs.documents as "optional" | "required", ask: docAsk, uploaded, retentionDays: DOCUMENT_RETENTION_DAYS } : null}
           proofs={(p.proofs ?? []).map(({ id, fileName, size }) => ({ id, fileName, size }))}
+          hostName={issuer.name}
         />
       )}
 

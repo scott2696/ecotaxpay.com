@@ -10,6 +10,7 @@ import { upcomingStays } from "@/lib/calendar";
 import { rememberStays, removedStays } from "@/lib/bookings";
 import { listPayments, listProperties, type PaymentStatus } from "@/lib/store";
 import { markPaidOffline, refundPaid, removePayment } from "./actions";
+import StatementMatch from "./StatementMatch";
 import { activeMethods, methodTitle, paymentReference, paysOnArrival, PHONE_APP_NAMES, type PhoneApp } from "@/lib/payMethods";
 import { MethodLogo } from "@/components/PayBadges";
 import CopyLink from "./CopyLink";
@@ -210,11 +211,27 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                       />
                       <span className="md:hidden"><CopyLink path={`/p/${p.id}`} /></span>
                       <span className="max-md:hidden"><CopyLink path={`/p/${p.id}`} compact /></span>
-                      <form action={markPaidOffline.bind(null, p.id)}>
-                        <button className={`btn btn-sm ${p.reportedPaidAt ? "btn-primary" : "btn-secondary"}`}>
-                          <Icon name="check" size={14} /> {t(p.reportedPaidAt ? "dash.confirmReceived" : "dash.markCash")}
-                        </button>
-                      </form>
+                      {/* Cash / card at check-in: confirm straight away. Transfers and apps: ask to check the bank first. */}
+                      {paysOnArrival(p.paidVia) ? (
+                        <form action={markPaidOffline.bind(null, p.id)}>
+                          <button className={`btn btn-sm ${p.reportedPaidAt ? "btn-primary" : "btn-secondary"}`}>
+                            <Icon name="check" size={14} /> {t(p.reportedPaidAt ? "dash.confirmReceived" : "dash.markCash")}
+                          </button>
+                        </form>
+                      ) : (
+                        <details className="group relative">
+                          <summary className={`btn btn-sm list-none [&::-webkit-details-marker]:hidden ${p.reportedPaidAt ? "btn-primary" : "btn-secondary"}`}>
+                            <Icon name="check" size={14} /> {t(p.reportedPaidAt ? "dash.confirmReceived" : "dash.markCash")}
+                          </summary>
+                          <div className="dialog absolute end-0 z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] whitespace-normal p-4 text-start text-sm">
+                            <p className="font-medium">{t("dash.checkBankTitle", { amount: fm(p.quote.totalCents, p.quote.currency), name: p.guestName || p.guestEmail || "—" })}</p>
+                            <p className="mt-1.5 text-[var(--muted)]">{t("dash.checkBankText", { ref: paymentReference(p) })}</p>
+                            <form action={markPaidOffline.bind(null, p.id)} className="mt-3">
+                              <button className="btn btn-primary btn-sm w-full"><Icon name="check" size={14} /> {t("dash.checkBankYes")}</button>
+                            </form>
+                          </div>
+                        </details>
+                      )}
                     </>
                   )}
                   {/* Opens inside the row (never clipped by the table, even on the last row). */}
@@ -325,6 +342,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
         description={t("dash.subtitle")}
         actions={
           <>
+            <StatementMatch />
             <a href={exportHref} className="btn btn-secondary">
               <Icon name="download" size={15} /> <span className="hidden sm:inline">{t("dash.export")}</span>
             </a>
@@ -370,6 +388,20 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
         </div>
         <aside className="min-w-0 space-y-6">
           {methodsCard}
+          <details className="panel panel-pad group" open={payments.some((x) => x.status === "pending" && x.reportedPaidAt)}>
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+              <span className="flex items-center gap-2 font-semibold"><Icon name="bank" size={16} /> {t("howPaid.title")}</span>
+              <Icon name="chevronDown" size={16} className="text-[var(--muted)] transition-transform group-open:rotate-180" />
+            </summary>
+            <ol className="mt-4 list-decimal space-y-2 ps-5 text-sm">
+              <li>{t("howPaid.step1")}</li>
+              <li>{t("howPaid.step2")}</li>
+              <li>{t("howPaid.step3")}</li>
+              <li>{t("howPaid.step4")}</li>
+            </ol>
+            <p className="note note-warning mt-4 text-sm"><Icon name="alert" size={15} className="mt-0.5 shrink-0" /> {t("howPaid.warning")}</p>
+            <p className="mt-3 text-xs text-[var(--muted)]">{t("howPaid.tip")}</p>
+          </details>
           {connected && calendarsCard}
           {regionCard}
         </aside>

@@ -73,6 +73,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
             ["#subscription", "account.subscription", "card"],
             ["#methods", "methods.title", "wallet"],
             ["#auto-confirm", "hook.title", "zap"],
+            ["#bank-connection", "bankLink.title", "bank"],
             ["#cancel", "account.howToCancel", "info"],
             ["#details", "account.details", "user"],
             ["#password", "account.password", "lock"],
@@ -231,6 +232,21 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           </label>
         </MethodsForm>
         <p className="mt-4 flex gap-2 text-xs text-[var(--muted)]"><Icon name="info" size={13} className="mt-px" /> {t("methods.howItWorks")}</p>
+      </section>
+
+      <section id="bank-connection" className="panel panel-pad scroll-mt-8">
+        <SectionHead
+          icon="bank"
+          title={t("bankLink.title")}
+          sub={t("bankLink.sub")}
+          aside={<span className="pill pill-neutral">{t("bankLink.soon")}</span>}
+        />
+        <ul className="mt-4 space-y-2 text-sm">
+          <li className="flex gap-2"><Icon name="check" size={15} className="mt-0.5 shrink-0 text-[var(--muted)]" /> {t("bankLink.point1")}</li>
+          <li className="flex gap-2"><Icon name="check" size={15} className="mt-0.5 shrink-0 text-[var(--muted)]" /> {t("bankLink.point2")}</li>
+          <li className="flex gap-2"><Icon name="lock" size={15} className="mt-0.5 shrink-0 text-[var(--muted)]" /> {t("bankLink.point3")}</li>
+        </ul>
+        <p className="note mt-4 text-sm"><Icon name="info" size={15} className="mt-0.5 shrink-0" /> {t("bankLink.meanwhile")}</p>
       </section>
 
       <section id="auto-confirm" className="panel panel-pad scroll-mt-8">

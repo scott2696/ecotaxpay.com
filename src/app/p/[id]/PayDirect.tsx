@@ -35,6 +35,7 @@ export default function PayDirect({
   askName,
   documents,
   proofs = [],
+  hostName,
 }: {
   id: string;
   amount: string;
@@ -48,6 +49,7 @@ export default function PayDirect({
   documents: { setting: "optional" | "required"; ask: DocumentAsk; uploaded: DocItem[]; retentionDays: number } | null;
   /** Payment confirmations the guest already attached. */
   proofs?: DocItem[];
+  hostName: string;
 }) {
   const t = useT();
   const [method, setMethod] = useState(methods.length === 1 ? methods[0].id : "");
@@ -192,6 +194,17 @@ export default function PayDirect({
           ))}
         </div>
         {note && <p className="mt-4 whitespace-pre-line rounded-xl bg-[var(--bg)] p-3 text-sm text-[var(--muted)]">{note}</p>}
+        {chosen && !paysOnArrival(chosen.id) && (
+          <div className="mt-4 rounded-xl border border-[var(--line)] p-4">
+            <div className="text-sm font-medium">{t("guestSteps.title")}</div>
+            <ol className="mt-2 list-decimal space-y-1.5 ps-5 text-sm text-[var(--muted)]">
+              <li>{t("guestSteps.step1", { amount })}</li>
+              <li>{t("guestSteps.step2", { ref: reference, host: hostName })}</li>
+              <li>{t("guestSteps.step3", { amount })}</li>
+              <li>{t(chosen.id === "bank" ? "guestSteps.step4bank" : "guestSteps.step4", { host: hostName })}</li>
+            </ol>
+          </div>
+        )}
       </div>
 
       <div className="panel panel-pad">
