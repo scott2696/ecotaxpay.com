@@ -13,6 +13,10 @@ import { formatPlan, visitorPlans } from "@/lib/pricing";
 import PlanPicker from "@/components/PlanPicker";
 import { cancel, changePassword, disconnectStripeHook, openBillingPortal, resume, saveProfile, savePaymentMethods, saveStripeHook, subscribe } from "./actions";
 import { newHookId } from "@/lib/stripeHook";
+import CopyText from "@/components/CopyText";
+
+/** Opens the host's own Stripe on "Add event destination" with the two payment events already ticked. */
+const STRIPE_HOOK_LINK = "https://dashboard.stripe.com/workbench/webhooks/create?events=checkout.session.completed%2Ccheckout.session.async_payment_succeeded";
 import { updateHost } from "@/lib/store";
 import { isDemoMode, site } from "@/lib/config";
 import ChangePasswordForm from "./ChangePasswordForm";
@@ -268,17 +272,19 @@ export default async function Account({ searchParams }: { searchParams: Promise<
             </form>
           </div>
         ) : (
-          <ol className="mt-5 list-decimal space-y-3 ps-5 text-sm">
-            <li>{t("hook.step1")}</li>
+          <ol className="mt-5 list-decimal space-y-4 ps-5 text-sm">
             <li>
-              {t("hook.step2")}
-              <code className="mt-2 block break-all rounded-[var(--r-sm)] border border-[var(--line)] bg-white/[0.03] px-3 py-2 font-mono text-xs">{hookUrl}</code>
+              {t("hook.step1")}
+              <a href={STRIPE_HOOK_LINK} target="_blank" rel="noreferrer noopener" className="btn btn-secondary btn-sm mt-2 flex w-fit">
+                {t("hook.openStripe")} <Icon name="external" size={13} />
+              </a>
             </li>
+            <li>{t("hook.step2")}<CopyText value={hookUrl} /></li>
             <li>{t("hook.step3")}</li>
             <li>
               {t("hook.step4")}
               <form action={saveStripeHook} className="mt-2 flex flex-wrap gap-2">
-                <input name="whsec" className="input max-w-sm flex-1 font-mono text-sm" placeholder="whsec_…" autoComplete="off" required />
+                <input name="whsec" className="input max-w-sm flex-1 font-mono text-sm" placeholder="whsec_…" autoComplete="off" spellCheck={false} required />
                 <button className="btn btn-primary">{t("hook.connect")}</button>
               </form>
             </li>

@@ -354,6 +354,16 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
           </>
         }
       />
+      {(() => {
+        // Hosts taking cards through a Stripe link: suggest automatic confirmation until it's connected.
+        const card = host.paymentMethods?.card;
+        const usesStripe = !!card && (/stripe/i.test(card.provider ?? "") || /(^|\.)stripe\.com\//i.test(card.url.replace(/^https?:\/\//, "")));
+        return usesStripe && !host.stripeHook?.secret ? (
+          <a href="/host/account#auto-confirm" className="note note-info mb-6 flex items-center gap-2 hover:brightness-110">
+            <Icon name="zap" size={16} className="shrink-0" /> <span className="flex-1">{t("hook.prompt")}</span> <Icon name="arrowRight" size={15} />
+          </a>
+        ) : null;
+      })()}
       {isDemoMode() && (
         <p className="note note-info mb-6"><Icon name="info" size={16} className="mt-0.5" /> {t("dash.demo")}</p>
       )}

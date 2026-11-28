@@ -146,7 +146,7 @@ export async function logout() {
 /** Automatic confirmation: save the signing secret of the host's Stripe webhook (stored encrypted). */
 export async function saveStripeHook(form: FormData) {
   const host = await requireHost();
-  const secret = String(form.get("whsec") ?? "").trim();
+  const secret = String(form.get("whsec") ?? "").replace(/\s+/g, "");
   if (!host.stripeHook || !/^whsec_[A-Za-z0-9+/=_-]{10,}$/.test(secret)) redirect("/host/account?hookError=1#auto-confirm");
   await updateHost(host.id, { stripeHook: { ...host.stripeHook!, secret: sealSecret(secret), connectedAt: new Date().toISOString(), lastEventAt: undefined, lastResult: undefined } });
   revalidatePath("/host/account");
