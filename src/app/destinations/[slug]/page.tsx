@@ -9,6 +9,7 @@ import { DESTINATIONS, destinationBySlug, destinationPath, placeName } from "@/l
 import { capSummary, explainRules, rateSummary } from "@/lib/explain";
 import { regionNote } from "@/lib/format";
 import { localCountryName, localizeRegion } from "@/i18n/places";
+import { destSeo } from "@/lib/destinationSeo";
 import { graph, pageMeta, pageSchema, pageUrl, siteSchema } from "@/lib/seo";
 import { appHref } from "@/lib/urls";
 import type { AccommodationType } from "@/lib/taxRules";
@@ -26,7 +27,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const year = new Date().getFullYear();
   const region = localizeRegion(d.region, locale);
   const vars = { place: placeName(region), tax: region.taxName, year };
-  return pageMeta(destinationPath(d), t("dest.metaTitle", vars), t("dest.metaDescription", vars));
+  // Search-led wording per language (Ahrefs research): strategy notes in src/lib/destinationSeo.ts.
+  const seo = destSeo(d.slug, locale, year);
+  return pageMeta(destinationPath(d), seo?.title ?? t("dest.metaTitle", vars), seo?.desc ?? t("dest.metaDescription", vars));
 }
 
 export default async function Destination({ params }: { params: Promise<{ slug: string }> }) {
@@ -39,6 +42,8 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
   const year = new Date().getFullYear();
   const place = placeName(r);
   const path = destinationPath(d);
+  const seo = destSeo(d.slug, locale, year);
+  const h1 = seo?.h1 ?? t("dest.title", { place, year });
 
   // One row per tax category (types that pay the same are grouped), as on the in-app rates page.
   const groups = new Map<string, AccommodationType>();
@@ -56,7 +61,7 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
   const anyCap = rows.find((x) => x.cap)?.cap;
 
   const faqs = [
-    { q: t("dest.faq.how.q", { tax: r.taxName }), a: explanation.join(" ") },
+    { q: seo?.how ?? t("dest.faq.how.q", { tax: r.taxName }), a: explanation.join(" ") },
     { q: t("dest.faq.children.q"), a: r.minTaxableAge ? t("dest.faq.children.exempt", { age: r.minTaxableAge }) : t("dest.faq.children.notExempt") },
     { q: t("dest.faq.cap.q"), a: anyCap ? t("dest.faq.cap.yes", { cap: anyCap }) : t("dest.faq.cap.no") },
     { q: t("dest.faq.collect.q", { tax: r.taxName, place }), a: t("dest.faq.collect.a", { tax: r.taxName }) },
@@ -64,7 +69,7 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
 
   const schema = graph(
     siteSchema(),
-    pageSchema("WebPage", path, t("dest.title", { place, year }), t("dest.metaDescription", { place, tax: r.taxName, year }), locale),
+    pageSchema("WebPage", path, h1, seo?.desc ?? t("dest.metaDescription", { place, tax: r.taxName, year }), locale),
     [
       {
         "@type": "BreadcrumbList",
@@ -84,7 +89,7 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
   if (firstCrumb >= 0) nodes.splice(firstCrumb, 1);
 
   return (
-    <PageShell title={t("dest.title", { place, year })} lead={t("dest.lead", { tax: r.taxName, place, country: localCountryName(c.code, c.name, locale) })} schema={schema}>
+    <PageShell title={h1} lead={t("dest.lead", { tax: r.taxName, place, country: localCountryName(c.code, c.name, locale) })} schema={schema}>
       <div className="space-y-12">
         <nav aria-label="Breadcrumb" className="-mt-6 flex flex-wrap items-center justify-center gap-1.5 text-sm text-[var(--muted)]">
           <Link href="/destinations" className="hover:text-[var(--ink)]">{t("dest.index.title")}</Link>
@@ -93,7 +98,7 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
         </nav>
 
         <section>
-          <h2 className="text-2xl font-semibold tracking-tight">{t("dest.ratesHeading", { year })}</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">{seo?.rates ?? t("dest.ratesHeading", { year })}</h2>
           <div className="panel mt-4 overflow-x-auto">
             <table className="table-pro min-w-[560px]">
               <thead>
@@ -115,7 +120,7 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
         </section>
 
         <section>
-          <h2 className="text-2xl font-semibold tracking-tight">{t("dest.calcHeading")}</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">{seo?.calc ?? t("dest.calcHeading")}</h2>
           <p className="mt-2 text-[var(--muted)]">{t("dest.calcSub", { tax: r.taxName })}</p>
           <div className="mt-5">
             <DestinationCalculator regionId={r.id} currency={r.currency} types={r.accommodationTypes.map((a) => ({ id: a.id, label: t.raw(`a:${a.label}`), percent: a.basis === "percent" }))} />
@@ -124,14 +129,14 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
 
         <section className="panel panel-pad flex flex-wrap items-center justify-between gap-5">
           <div className="max-w-md">
-            <h2 className="text-lg font-semibold">{t("dest.cta.title", { tax: r.taxName })}</h2>
+            <h2 className="text-lg font-semibold">{seo?.cta ?? t("dest.cta.title", { tax: r.taxName })}</h2>
             <p className="mt-1 text-sm text-[var(--muted)]">{t("dest.cta.text")}</p>
           </div>
           <a href={appHref("/register")} className="btn btn-primary btn-lg">{t("home.start")} <Icon name="arrowRight" size={16} /></a>
         </section>
 
         <section>
-          <h2 className="text-2xl font-semibold tracking-tight">{t("dest.faqHeading")}</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">{seo?.faq ?? t("dest.faqHeading")}</h2>
           <div className="mt-4 space-y-3">
             {faqs.map((f) => (
               <details key={f.q} className="panel group px-5 py-4">
@@ -160,7 +165,7 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
           <h2 className="text-base font-semibold">{t("dest.others")}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {DESTINATIONS.filter((o) => o.slug !== d.slug).map((o) => (
-              <Link key={o.slug} href={destinationPath(o)} className="btn btn-secondary btn-sm">{o.country.flag} {placeName(localizeRegion(o.region, locale))}</Link>
+              <Link key={o.slug} href={destinationPath(o)} className="btn btn-secondary btn-sm">{o.country.flag} {destSeo(o.slug, locale, year)?.kwIn ?? placeName(localizeRegion(o.region, locale))}</Link>
             ))}
           </div>
         </section>

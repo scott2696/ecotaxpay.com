@@ -11,7 +11,7 @@ import { graph, pageMeta, pageSchema, siteSchema } from "@/lib/seo";
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
   const year = new Date().getFullYear();
-  return pageMeta("/destinations", t("dest.index.metaTitle", { year }), t("dest.index.metaDescription", { count: DESTINATIONS.length }));
+  return pageMeta("/destinations", t("dest.index.metaTitle", { year, count: DESTINATIONS.length }), t("dest.index.metaDescription", { count: DESTINATIONS.length, year }));
 }
 
 export default async function Destinations() {
@@ -20,10 +20,11 @@ export default async function Destinations() {
   const year = new Date().getFullYear();
   return (
     <PageShell
-      title={t("dest.index.title")}
+      title={t("dest.index.h1", { year, count: DESTINATIONS.length })}
       lead={t("dest.index.lead", { count: DESTINATIONS.length, year })}
-      schema={graph(siteSchema(), pageSchema("WebPage", "/destinations", t("dest.index.title"), t("dest.index.metaDescription", { count: DESTINATIONS.length }), locale))}
+      schema={graph(siteSchema(), pageSchema("WebPage", "/destinations", t("dest.index.h1", { year, count: DESTINATIONS.length }), t("dest.index.metaDescription", { count: DESTINATIONS.length, year }), locale))}
     >
+      <h2 className="mb-4 text-2xl font-semibold tracking-tight">{t("dest.index.listHeading", { year })}</h2>
       <ul className="stagger grid grid-cols-1 gap-3 sm:grid-cols-2">
         {DESTINATIONS.map((d0) => ({ ...d0, region: localizeRegion(d0.region, locale) })).map((d) => (
           <li key={d.slug}>
@@ -40,6 +41,21 @@ export default async function Destinations() {
         ))}
       </ul>
       <p className="mt-8 text-center text-sm text-[var(--muted)]">{t("dest.index.other")}</p>
+      {/* What the tax is, who pays and who collects it: answers the "what is…" searches in each language. */}
+      <section className="mt-14 grid gap-8 md:grid-cols-2">
+        <div>
+          <h2 className="text-xl font-semibold tracking-tight">{t("dest.index.what.h")}</h2>
+          <p className="mt-3 leading-relaxed text-[var(--muted)]">{t("dest.index.what.p1")}</p>
+          <p className="mt-3 leading-relaxed text-[var(--muted)]">{t("dest.index.what.p2")}</p>
+        </div>
+        <div>
+          <h2 className="text-xl font-semibold tracking-tight">{t("dest.index.who.h")}</h2>
+          <p className="mt-3 leading-relaxed text-[var(--muted)]">{t("dest.index.who.p1")}</p>
+          <p className="mt-3 leading-relaxed text-[var(--muted)]">
+            {t("dest.index.who.p2")} <Link href="/" className="link">{t("dest.index.who.link")}</Link>
+          </p>
+        </div>
+      </section>
       <p className="mt-3 flex flex-wrap items-center justify-center gap-x-2 text-center text-sm text-[var(--muted)]"><Icon name="shield" size={14} /> {t("changes.promiseShort")} <Link href="/destinations/changes" className="link">{t("changes.link")}</Link></p>
     </PageShell>
   );
