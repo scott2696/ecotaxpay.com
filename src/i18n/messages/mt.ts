@@ -1394,6 +1394,8 @@ export const mt: LocaleMessages = {
   "g:1st category guest houses": "guest houses tal-ewwel kategorija",
   "g:3rd category guest houses and 2nd category holiday apartments": "guest houses tat-tielet kategorija u appartamenti tal-btajjel tat-tieni kategorija",
   "note:it-rome": "Tariffi uffiċjali ta' Roma Capitale (deliberazzjoni 255/2023, fis-seħħ mill-1 ta' Ottubru 2023), sa 10 iljieli konsekuttivi. Il-lukandi jħallsu €4–10 skont l-istilel (mhux issettjat hawn).",
+  "note:it-naples": "Rati uffiċjali tal-Comune di Napoli (deliberazzjoni 89 tat-12 ta' Marzu 2026, fis-seħħ mill-1 ta' Mejju 2026): €6.00 għall-kiri għal żmien qasir u €5.50 għal akkomodazzjoni oħra mhux lukandi, għal kull persuna kull lejl, sa 14-il lejl konsekuttiv. Eżentati: tfal ta' 14-il sena u inqas u residenti ta' Napli. L-ospitanti jirreġistraw fuq GEIS Portal; il-pjattaformi bi ftehim jiġbruha fuq il-bookings tagħhom.",
+  "g:B&Bs, guest houses and holiday homes": "B&Bs, guest houses u djar tal-btajjel",
   "note:gr-all": "Il-lukandi u l-kmamar liċenzjati fil-Greċja jħallsu miżata differenti skont l-istilel (mhux issettjata). Sors wieħed tal-2026 jirrapporta rati aktar baxxi għall-appartamenti (€1.50 / €0.50). Ikkonferma mal-AADE.",
   "note:mt-all": "Fis-seħħ mill-1 ta' Lulju 2026 (Att dwar il-Kontribuzzjoni Ambjentali, Kap. 473, kif emendat bl-Att III tal-2026). Il-Baġit 2027 ħabbar żieda għal €10 kull lejl għall-kiri għall-btajjel u €8 għall-lukandi mill-1 ta' Jannar 2027; għadha mhix liġi, għalhekk għadu japplika l-€1.50. Se naġġornaw din il-paġna hekk kif tiġi ppubblikata n-notifika legali.",
   "note:at-vienna": "5% tal-prezz tal-kamra mingħajr VAT u kolazzjon; 8% mill-1 ta' Lulju 2027 (il-lukandi qed jagħmlu pressjoni biex tibqa' 5%).",

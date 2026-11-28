@@ -252,6 +252,28 @@ export const COUNTRIES: Country[] = [
           "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF41430",
         ],
       },
+      {
+        id: "it-naples",
+        name: "Naples",
+        taxName: "Imposta di Soggiorno",
+        currency: "EUR",
+        minTaxableAge: 15,
+        maxNights: 14,
+        accommodationTypes: [
+          ...sameRate({ basis: "person_night", seasons: allYear(600) }, "short-term rentals", [
+            ["short-rental", "Short-term rental"],
+            ["room", "Room in a home"],
+          ]),
+          ...sameRate({ basis: "person_night", seasons: allYear(550) }, "B&Bs, guest houses and holiday homes", [
+            ["bnb", "Bed & breakfast"],
+            ["guesthouse", "Guest house"],
+            ["apartment", "Apartment (casa vacanze)"],
+          ]),
+        ],
+        notes: "Official tariffs of the Comune di Napoli (Giunta deliberation 89 of 12 March 2026, in force since 1 May 2026): €6.00 for short-term rentals (locazioni brevi) and €5.50 for other non-hotel accommodation, per person per night, up to 14 consecutive nights. Guests aged 14 and under and Naples residents are exempt. Hosts must register on GEIS Portal; platforms with an agreement with the city collect it for bookings made through them.",
+        verifiedOn: "2026-11-28",
+        sources: ["https://www.comune.napoli.it/articolo_tematico/tributi-locali/imposta-di-soggiorno/imposta-di-soggiorno-2026/"],
+      },
     ],
   },
   {

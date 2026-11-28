@@ -8,6 +8,18 @@ export const LAST_FULL_CHECK = "2026-11-28";
 
 export const RATE_CHANGES: RateChange[] = [
   {
+    date: "2026-11-28", regionId: "it-naples", kind: "change",
+    text: {
+      en: "New destination: Naples. Official rates since 1 May 2026: €6.00 per person per night for short-term rentals and €5.50 for B&Bs, guest houses and holiday homes, up to 14 nights; guests aged 14 and under are exempt.",
+      es: "Nuevo destino: Nápoles. Tarifas oficiales desde el 1 de mayo de 2026: 6,00 € por persona y noche en alquileres de corta estancia y 5,50 € en B&B, casas de huéspedes y casas vacacionales, hasta 14 noches; exentos los menores de 15 años.",
+      it: "Nuova destinazione: Napoli. Tariffe ufficiali dal 1° maggio 2026: 6,00 € a persona per notte per le locazioni brevi e 5,50 € per B&B, affittacamere e case vacanze, fino a 14 notti; esenti i minori fino a 14 anni.",
+      fr: "Nouvelle destination : Naples. Tarifs officiels depuis le 1er mai 2026 : 6,00 € par personne et par nuit pour les locations de courte durée et 5,50 € pour les B&B, chambres d'hôtes et maisons de vacances, jusqu'à 14 nuits ; enfants de 14 ans et moins exonérés.",
+      de: "Neues Reiseziel: Neapel. Offizielle Sätze seit 1. Mai 2026: 6,00 € pro Person und Nacht für Kurzzeitvermietungen und 5,50 € für B&Bs, Pensionen und Ferienhäuser, bis zu 14 Nächte; Kinder bis 14 Jahre sind befreit.",
+      mt: "Destinazzjoni ġdida: Napli. Rati uffiċjali mill-1 ta' Mejju 2026: €6.00 għal kull persuna kull lejl għall-kiri għal żmien qasir u €5.50 għal B&Bs, guest houses u djar tal-btajjel, sa 14-il lejl; it-tfal ta' 14-il sena u inqas huma eżentati.",
+    },
+    source: "https://www.comune.napoli.it/articolo_tematico/tributi-locali/imposta-di-soggiorno/imposta-di-soggiorno-2026/",
+  },
+  {
     date: "2026-11-28", regionId: "mt-all", kind: "correction",
     text: {
       en: "Checked with the Malta Tourism Authority: €1.50 per adult per night, capped at €22.50 per stay, still applies. The Budget 2027 rise to €10 (holiday rentals) and €8 (hotels) is announced but not law, so we no longer apply it from 1 January 2027. We will add it as soon as a legal notice is published.",

@@ -1361,6 +1361,8 @@ export const it: LocaleMessages = {
   "g:1st category guest houses": "guest house di 1ª categoria",
   "g:3rd category guest houses and 2nd category holiday apartments": "guest house di 3ª categoria e case vacanze di 2ª categoria",
   "note:it-rome": "Tariffe ufficiali di Roma Capitale (delibera di Giunta 255/2023, in vigore dal 1° ottobre 2023), fino a 10 notti consecutive. Gli hotel pagano 4–10 € a seconda delle stelle (non configurato qui).",
+  "note:it-naples": "Tariffe ufficiali del Comune di Napoli (delibera di Giunta n. 89 del 12/03/2026, in vigore dal 1° maggio 2026): 6,00 € per le locazioni brevi e 5,50 € per le altre strutture extralberghiere, a persona per notte, fino a 14 notti consecutive. Esenti i minori fino a 14 anni e i residenti a Napoli. Iscrizione obbligatoria su GEIS Portal; le piattaforme convenzionate la riscuotono sulle proprie prenotazioni.",
+  "g:B&Bs, guest houses and holiday homes": "B&B, affittacamere e case vacanze",
   "note:gr-all": "Hotel e camere in affitto con licenza in Grecia pagano una tassa diversa in base alle stelle (non configurata). Una fonte del 2026 riporta tariffe più basse per gli appartamenti (1,50 € / 0,50 €). Verifica con l'AADE.",
   "note:mt-all": "In vigore dal 1° luglio 2026 (Eco-Contribution Act, Cap. 473, modificato dall'Act III del 2026). Il Bilancio 2027 ha annunciato un aumento a 10 € a notte per gli affitti turistici e 8 € per gli hotel dal 1° gennaio 2027; non è ancora legge, quindi si applica ancora 1,50 €. Aggiorneremo questa pagina appena sarà pubblicato l'avviso legale.",
   "note:at-vienna": "Il 5% del prezzo della camera IVA e colazione escluse; l'8% dal 1° luglio 2027 (gli hotel chiedono di bloccarlo al 5%).",
