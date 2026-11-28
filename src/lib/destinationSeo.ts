@@ -127,6 +127,14 @@ export const DEST_SEO: Record<string, Partial<Record<Lang, DestSeo>>> = {
     es: { kw: "Tasa turística Roma", kwIn: "Tasa turística en Roma" },
     mt: { kw: "Taxxa turistika Ruma", kwIn: "It-taxxa turistika f'Ruma" },
   },
+  florence: {
+    en: { kw: "Florence tourist tax", alt: "city tax" },
+    de: { kw: "Kurtaxe Florenz", kwIn: "Kurtaxe in Florenz", alt: "City Tax" },
+    it: { kw: "Tassa di soggiorno Firenze", kwIn: "Tassa di soggiorno a Firenze", alt: "Imposta di soggiorno" },
+    fr: { kw: "Taxe de séjour Florence", kwIn: "Taxe de séjour à Florence" },
+    es: { kw: "Tasa turística Florencia", kwIn: "Tasa turística en Florencia" },
+    mt: { kw: "Taxxa turistika Firenze", kwIn: "It-taxxa turistika f'Firenze" },
+  },
   milan: {
     en: { kw: "Milan tourist tax", alt: "city tax" },
     de: { kw: "Kurtaxe Mailand", kwIn: "Kurtaxe in Mailand", alt: "City Tax" },

@@ -8,6 +8,18 @@ export const LAST_FULL_CHECK = "2026-11-28";
 
 export const RATE_CHANGES: RateChange[] = [
   {
+    date: "2026-11-28", regionId: "it-florence", kind: "change",
+    text: {
+      en: "New destination: Florence. €6.00 per person per night for holiday rentals, B&Bs, guest houses and holiday homes (since 1 February 2025), up to 7 nights; children are exempt until their 12th birthday.",
+      es: "Nuevo destino: Florencia. 6,00 € por persona y noche en alquileres turísticos, B&B, casas de huéspedes y casas vacacionales (desde el 1 de febrero de 2025), hasta 7 noches; exentos los menores hasta cumplir 12 años.",
+      it: "Nuova destinazione: Firenze. 6,00 € a persona per notte per locazioni turistiche, B&B, affittacamere e case vacanze (dal 1° febbraio 2025), fino a 7 notti; esenti i minori fino al compimento dei 12 anni.",
+      fr: "Nouvelle destination : Florence. 6,00 € par personne et par nuit pour les locations touristiques, B&B, chambres d'hôtes et maisons de vacances (depuis le 1er février 2025), jusqu'à 7 nuits ; enfants exonérés jusqu'à leurs 12 ans.",
+      de: "Neues Reiseziel: Florenz. 6,00 € pro Person und Nacht für Ferienvermietungen, B&Bs, Pensionen und Ferienwohnungen (seit 1. Februar 2025), bis zu 7 Nächte; Kinder bis zum 12. Geburtstag befreit.",
+      mt: "Destinazzjoni ġdida: Firenze. €6.00 għal kull persuna kull lejl għal kiri turistiku, B&Bs, guest houses u djar tal-btajjel (mill-1 ta' Frar 2025), sa 7 iljieli; it-tfal eżentati sa ma jagħlqu 12-il sena.",
+    },
+    source: "https://www.comune.firenze.it/imposta-di-soggiorno-informati",
+  },
+  {
     date: "2026-11-28", regionId: "it-milan", kind: "change",
     text: {
       en: "New destination: Milan. €9.50 per person per night for B&Bs, guest houses, holiday homes and short-term rentals (since 1 April 2026), falling to €4.80 from 1 January 2027 under Giunta deliberation 1481/2026. Stays from 1 January are calculated at the new rate automatically.",

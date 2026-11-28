@@ -12,6 +12,7 @@ const PLACES: Record<string, L> = {
   "it-rome": { es: "Roma", it: "Roma", fr: "Rome", de: "Rom", mt: "Ruma" },
   "it-naples": { es: "Nápoles", it: "Napoli", fr: "Naples", de: "Neapel", mt: "Napli" },
   "it-milan": { es: "Milán", it: "Milano", fr: "Milan", de: "Mailand", mt: "Milan" },
+  "it-florence": { es: "Florencia", it: "Firenze", fr: "Florence", de: "Florenz", mt: "Firenze" },
   "gr-all": { es: "Toda Grecia", it: "Tutta la Grecia", fr: "Toute la Grèce", de: "Ganz Griechenland", mt: "Il-Greċja kollha" },
   "mt-all": { es: "Malta y Gozo", it: "Malta e Gozo", fr: "Malte et Gozo", de: "Malta und Gozo", mt: "Malta u Għawdex" },
   "at-vienna": { es: "Viena", it: "Vienna", fr: "Vienne", de: "Wien", mt: "Vjenna" },
@@ -52,6 +53,13 @@ const TAXES: Record<string, L> = {
     fr: "Taxe de séjour municipale (Taxa Turística)",
     de: "Städtische Touristenabgabe (Taxa Turística)",
     mt: "Taxxa turistika muniċipali (Taxa Turística)",
+  },
+  "it-florence": {
+    es: "Imposta di Soggiorno (tasa turística)",
+    it: "Imposta di soggiorno",
+    fr: "Imposta di Soggiorno (taxe de séjour)",
+    de: "Imposta di Soggiorno (Kurtaxe)",
+    mt: "Imposta di Soggiorno (taxxa turistika)",
   },
   "it-milan": {
     es: "Imposta di Soggiorno (tasa turística)",

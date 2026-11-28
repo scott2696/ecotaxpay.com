@@ -303,6 +303,30 @@ export const COUNTRIES: Country[] = [
           "https://www.comune.milano.it/documents/20118/1270694/Regolamento+Imposta+di+Soggiorno+2026.pdf",
         ],
       },
+      {
+        id: "it-florence",
+        name: "Florence",
+        taxName: "Imposta di Soggiorno",
+        currency: "EUR",
+        minTaxableAge: 12,
+        maxNights: 7,
+        accommodationTypes: [
+          ...sameRate({ basis: "person_night", seasons: allYear(600) }, "holiday rentals, B&Bs, guest houses and holiday homes", [
+            ["short-rental", "Short-term rental"],
+            ["room", "Room in a home"],
+            ["apartment", "Apartment (casa vacanze)"],
+            ["bnb", "Bed & breakfast"],
+            ["guesthouse", "Guest house"],
+          ]),
+        ],
+        notes: "Official tariffs of the Comune di Firenze (Giunta deliberation DG/2024/00535, in force since 1 February 2025): €6.00 per person per night for locazioni turistiche, affittacamere, B&Bs and holiday homes (CAV); historic residences pay €7.00 and hotels €3.50–8.00 (not set up here). Taxed up to 7 consecutive nights; children are exempt until their 12th birthday (Regolamento in force from 1 November 2026, art. 2 and 5).",
+        verifiedOn: "2026-11-28",
+        sources: [
+          "https://www.comune.firenze.it/sites/www.comune.fi.it/files/deliberazione_di_giunta_completa-dg_2024_00599_00535-1.pdf",
+          "https://servizi.comune.fi.it/sites/www.comune.fi.it/files/regolamento_su_imposta_di_soggiorno_in_vigore_dal_1_novembre_2026_1.pdf",
+          "https://www.comune.firenze.it/imposta-di-soggiorno-informati",
+        ],
+      },
     ],
   },
   {
