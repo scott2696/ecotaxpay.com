@@ -1,11 +1,11 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { currentHost } from "@/lib/auth";
+import { subscribedHost } from "@/lib/auth";
 import { getPayment, UPLOAD_DIR } from "@/lib/store";
 
 // Host-only (protected by middleware): view a guest's uploaded document.
 export async function GET(_req: Request, { params }: { params: Promise<{ paymentId: string; docId: string }> }) {
-  const host = await currentHost();
+  const host = await subscribedHost();
   if (!host) return new Response("Please log in", { status: 401 });
   const { paymentId, docId } = await params;
   const payment = await getPayment(paymentId);

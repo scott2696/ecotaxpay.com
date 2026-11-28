@@ -4,13 +4,13 @@ import { parseStay } from "@/lib/parseStay";
 import { resolveProperty } from "@/lib/resolve";
 import type { MessageKey } from "@/i18n/messages/en";
 import { getI18n } from "@/i18n/server";
-import { currentHost } from "@/lib/auth";
+import { subscribedHost } from "@/lib/auth";
 import { getProperty } from "@/lib/store";
 
 // Live preview for the host form. With propertyId, the apartment's own rules apply (incl. custom destinations).
 export async function POST(req: Request) {
   try {
-    const host = await currentHost();
+    const host = await subscribedHost();
     if (!host) return NextResponse.json({ error: "Please log in" }, { status: 401 });
     const body = await req.json();
     const found = body.propertyId ? await getProperty(String(body.propertyId)) : null;

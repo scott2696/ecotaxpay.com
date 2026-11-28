@@ -1,3 +1,4 @@
+import { isSubscribed } from "@/lib/auth";
 import Icon from "@/components/Icon";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -65,6 +66,15 @@ export default async function GuestPage({
   const languages = await languageOptions();
   const host = p.hostId ? await getHost(p.hostId) : null;
   const pm = host?.paymentMethods;
+  // The host's account is closed (subscription ended): unpaid links pause; paid receipts still work.
+  if (host && !isSubscribed(host) && p.status === "pending") {
+    return (
+      <main className="mx-auto max-w-md px-4 py-20 text-center">
+        <h1 className="text-xl font-semibold">{t("guest.pausedTitle")}</h1>
+        <p className="mt-2 text-sm text-[var(--muted)]">{t("guest.pausedText", { name: issuer.name })}</p>
+      </main>
+    );
+  }
 
   const q = p.quote;
   const m = (n: number) => money(n, q.currency, locale);

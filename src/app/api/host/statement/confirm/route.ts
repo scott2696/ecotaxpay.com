@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { currentHost } from "@/lib/auth";
+import { subscribedHost } from "@/lib/auth";
 import { notifyPaid } from "@/lib/notify";
 import { getPayment, markPaid } from "@/lib/store";
 
 // Confirm the payments the host ticked after matching their bank statement: receipts go out.
 export async function POST(req: Request) {
-  const host = await currentHost();
+  const host = await subscribedHost();
   if (!host) return NextResponse.json({ error: "Please log in" }, { status: 401 });
   const body = await req.json().catch(() => ({}));
   const ids: string[] = Array.isArray(body.ids) ? body.ids.filter((x: unknown) => typeof x === "string").slice(0, 200) : [];

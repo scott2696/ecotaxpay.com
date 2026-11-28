@@ -1,9 +1,9 @@
-import { currentHost } from "@/lib/auth";
+import { subscribedHost } from "@/lib/auth";
 import { listPayments } from "@/lib/store";
 
 // CSV export for accountants / tax declarations. Optional ?from=YYYY-MM-DD&to=YYYY-MM-DD (by check-in).
 export async function GET(req: Request) {
-  const host = await currentHost();
+  const host = await subscribedHost();
   if (!host) return new Response("Please log in", { status: 401 });
   const url = new URL(req.url);
   const from = url.searchParams.get("from") ?? "0000-00-00";

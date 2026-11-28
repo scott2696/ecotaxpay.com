@@ -132,6 +132,22 @@ export function isAdmin(h: Pick<Host, "email">): boolean {
 
 export const isSubscribed = (h: Host) => isAdmin(h) || ["active", "trialing", "past_due"].includes(h.subscription.status);
 
+/** Never subscribed (signed up but didn't finish paying) vs. had a subscription that ended. */
+export const subscriptionEnded = (h: Host) => h.subscription.status === "canceled" || h.subscription.status === "unpaid";
+
+/** For host APIs: the logged-in host, only if their subscription is active (an ended one closes the account). */
+export async function subscribedHost(): Promise<Host | null> {
+  const host = await currentHost();
+  return host && isSubscribed(host) ? host : null;
+}
+
+/** For host actions: like requireHost, but a host without an active subscription goes to /subscribe. */
+export async function requireActiveHost(): Promise<Host> {
+  const host = await requireHost();
+  if (!isSubscribed(host)) redirect("/subscribe");
+  return host;
+}
+
 /** Simple in-memory brake on password guessing: 10 failed attempts per email per 15 minutes. */
 const failures = new Map<string, { count: number; until: number }>();
 export function loginBlocked(email: string): boolean {

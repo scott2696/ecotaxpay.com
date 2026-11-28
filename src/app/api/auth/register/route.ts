@@ -34,6 +34,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ next: await startSubscription(host, isPlanId(body.plan) ? body.plan : "monthly") });
   } catch (err) {
     console.error("[register] could not start the subscription checkout", err);
-    return NextResponse.json({ next: "/host/account?welcome=1" });
+    return NextResponse.json({ next: "/subscribe" });
   }
 }

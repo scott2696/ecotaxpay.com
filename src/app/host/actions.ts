@@ -2,7 +2,7 @@
 
 import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireHost } from "@/lib/auth";
+import { requireActiveHost as requireHost } from "@/lib/auth";
 import { CALENDAR_CACHE_TAG } from "@/lib/calendar";
 import { syncNow } from "@/lib/bookings";
 import { notifyPaid } from "@/lib/notify";

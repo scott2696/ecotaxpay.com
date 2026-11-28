@@ -4,7 +4,7 @@ import { parseStay } from "@/lib/parseStay";
 import { resolveProperty } from "@/lib/resolve";
 import type { MessageKey } from "@/i18n/messages/en";
 import { getI18n } from "@/i18n/server";
-import { currentHost, isSubscribed } from "@/lib/auth";
+import { subscribedHost, isSubscribed } from "@/lib/auth";
 import { hasPaymentMethods } from "@/lib/payMethods";
 import { createPayment, getProperty } from "@/lib/store";
 import { normalizePhone } from "@/lib/whatsapp";
@@ -15,7 +15,7 @@ const clean = (v: unknown, max = 120) => String(v ?? "").trim().slice(0, max);
 
 // Host creates a payment request; the stay details are frozen server-side.
 export async function POST(req: Request) {
-  const host = await currentHost();
+  const host = await subscribedHost();
   const { t } = await getI18n();
   if (!host) return NextResponse.json({ error: "Please log in" }, { status: 401 });
   if (!isSubscribed(host)) return NextResponse.json({ error: t("err.notSubscribed") }, { status: 402 });

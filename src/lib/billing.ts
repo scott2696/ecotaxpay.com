@@ -91,8 +91,8 @@ export async function startSubscription(host: Host, planId: PlanId = "monthly"):
     },
     locale: "auto",
     // Coming back, the session id lets the site confirm the payment with Stripe straight away.
-    success_url: `${site.baseUrl}/host/account?subscribed=1&session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${site.baseUrl}/host/account?cancelled_checkout=1`,
+    success_url: `${site.baseUrl}/subscribe?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${site.baseUrl}/subscribe?cancelled=1`,
   });
   return session.url!;
 }

@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { getI18n } from "@/i18n/server";
-import { currentHost } from "@/lib/auth";
+import { subscribedHost } from "@/lib/auth";
 import { linkCancelled, listPayments } from "@/lib/store";
 import { matchStatement, parseCsv } from "@/lib/statement";
 
 // Host uploads a bank statement (CSV). We only read it to find matching payments: it is never saved.
 export async function POST(req: Request) {
-  const host = await currentHost();
+  const host = await subscribedHost();
   const { t } = await getI18n();
   if (!host) return NextResponse.json({ error: "Please log in" }, { status: 401 });
   const form = await req.formData().catch(() => null);

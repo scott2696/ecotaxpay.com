@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import LanguagePicker from "@/components/LanguagePicker";
 import Icon from "@/components/Icon";
 import { getI18n, languageOptions } from "@/i18n/server";
@@ -18,6 +19,8 @@ export const metadata = { robots: { index: false, follow: false } };
 export default async function HostLayout({ children }: { children: React.ReactNode }) {
   const found = await currentHost(); // pages redirect to /login themselves if this is null
   const host = found ? await settleDemoSubscription(found) : null;
+  // No active subscription (never paid, or it ended): the account is closed until they subscribe.
+  if (host && !isSubscribed(host)) redirect("/subscribe");
   const { t, locale } = await getI18n();
   // Remember the host's language for their notification emails.
   if (host && host.locale !== locale) await updateHost(host.id, { locale });

@@ -1,0 +1,66 @@
+import { redirect } from "next/navigation";
+import AuthShell from "@/components/AuthShell";
+import PayBadges from "@/components/PayBadges";
+import PlanPicker from "@/components/PlanPicker";
+import { getI18n } from "@/i18n/server";
+import { date } from "@/i18n/translate";
+import { isSubscribed, requireHost, subscriptionEnded } from "@/lib/auth";
+import { confirmSubscriptionCheckout, settleDemoSubscription } from "@/lib/billing";
+import { visitorPlans } from "@/lib/pricing";
+import { logout, openBillingPortal, subscribe } from "../host/account/actions";
+
+export const dynamic = "force-dynamic";
+export const metadata = { robots: { index: false, follow: false } };
+
+type SP = Record<string, string | undefined>;
+
+/**
+ * The way into the dashboard: an account only works with an active subscription. New hosts land
+ * here if they leave the payment page; hosts whose subscription ended are sent here (account closed)
+ * until they subscribe again. Their apartments, guests and receipts are kept.
+ */
+export default async function Subscribe({ searchParams }: { searchParams: Promise<SP> }) {
+  const sp = await searchParams;
+  let host = await settleDemoSubscription(await requireHost());
+  // Back from Stripe Checkout: check with Stripe (never trust the redirect alone).
+  if (sp.session_id) host = await confirmSubscriptionCheckout(host, sp.session_id);
+  if (isSubscribed(host)) redirect(sp.session_id ? "/host/account?subscribed=1" : "/host");
+
+  const { t, locale } = await getI18n();
+  const ended = subscriptionEnded(host);
+  const first = host.name.split(/\s+/)[0] || host.name;
+  const plans = (await visitorPlans(locale)).map(({ id, months, label, perMonthLabel, savePct }) => ({ id, months, label, perMonthLabel, savePct }));
+  const endedOn = host.subscription.currentPeriodEnd ? date(host.subscription.currentPeriodEnd, locale, { day: "numeric", month: "long", year: "numeric" }) : "";
+
+  return (
+    <AuthShell
+      title={ended ? t("gate.endedTitle") : t("gate.newTitle", { name: first })}
+      subtitle={ended ? (endedOn ? t("gate.endedOn", { date: endedOn }) : t("gate.endedSub")) : t("gate.newSub")}
+    >
+      {sp.cancelled && <p className="note mb-4 text-sm">{t("gate.cancelled")}</p>}
+      {sp.session_id && <p className="note mb-4 text-sm">{t("gate.confirming")}</p>}
+      {ended && <p className="mb-5 text-sm text-[var(--muted)]">{t("gate.endedText")}</p>}
+
+      <form action={subscribe} className="space-y-4">
+        <PlanPicker plans={plans} defaultValue={sp.plan} />
+        <button className="btn btn-primary btn-lg w-full">{t(ended ? "gate.again" : "gate.continue")}</button>
+      </form>
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+        <PayBadges />
+        <span className="text-xs text-[var(--muted)]">{t("sub.methods")}</span>
+      </div>
+
+      <div className="mt-6 space-y-2 border-t border-[var(--line)] pt-5 text-center text-sm">
+        {ended && host.subscription.stripeCustomerId && (
+          <form action={openBillingPortal}>
+            <button className="text-[var(--muted)] underline underline-offset-4 hover:text-[var(--ink)]">{t("account.cardInvoices")}</button>
+          </form>
+        )}
+        <p className="text-xs text-[var(--muted)]">{t("gate.signedInAs", { email: host.email })}</p>
+        <form action={logout}>
+          <button className="text-xs text-[var(--muted)] underline underline-offset-4 hover:text-[var(--ink)]">{t("nav.logout")}</button>
+        </form>
+      </div>
+    </AuthShell>
+  );
+}

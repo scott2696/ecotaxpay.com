@@ -3,7 +3,7 @@ import { checkCalendarUrl } from "@/lib/calendar";
 import { platformById, platformName } from "@/lib/platforms";
 import type { MessageKey } from "@/i18n/messages/en";
 import { getI18n } from "@/i18n/server";
-import { currentHost } from "@/lib/auth";
+import { subscribedHost } from "@/lib/auth";
 import { getProperty, saveProperty, type DocumentsSetting, type Guide, type GuideTextField, type Property, listProperties } from "@/lib/store";
 import { parseDocumentsRequest } from "@/lib/documents";
 import { CUSTOM_REGION_ID, parseCustomTax, type CustomTax } from "@/lib/custom";
@@ -17,7 +17,7 @@ const GUIDE_FIELDS: GuideTextField[] = [
 
 // Create (no id) or update (with id) a property.
 export async function POST(req: Request) {
-  const host = await currentHost();
+  const host = await subscribedHost();
   const { t } = await getI18n();
   if (!host) return NextResponse.json({ error: "Please log in" }, { status: 401 });
   const body = await req.json();

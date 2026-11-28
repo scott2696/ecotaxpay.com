@@ -1,4 +1,4 @@
-import { isSubscribed, requireHost } from "@/lib/auth";
+import { requireHost } from "@/lib/auth";
 import { hasPaymentMethods } from "@/lib/payMethods";
 import Link from "next/link";
 import Icon from "@/components/Icon";
@@ -67,14 +67,7 @@ export default async function NewRequest({ searchParams }: { searchParams: Promi
   return (
     <PageBody>
       <PageHeader back={{ href: "/host", label: t("nav.dashboard") }} title={t("dash.newLink")} description={t("form.pageSub")} />
-      {!isSubscribed(host) ? (
-        <div className="panel flex flex-col items-center p-10 text-center">
-          <span className="icon-chip mb-4"><Icon name="lock" size={17} /></span>
-          <p className="font-medium">{t("form.subscribeFirst")}</p>
-          <p className="mt-1 text-sm text-[var(--muted)]">{t("auth.registerSub")}</p>
-          <Link href="/host/account" className="btn btn-primary mt-4">{t("account.subscribe")}</Link>
-        </div>
-      ) : !hasPaymentMethods(host) ? (
+      {!hasPaymentMethods(host) ? (
         <div className="panel flex flex-col items-center p-10 text-center">
           <span className="icon-chip mb-4"><Icon name="wallet" size={17} /></span>
           <p className="font-medium">{t("err.methodsFirst")}</p>

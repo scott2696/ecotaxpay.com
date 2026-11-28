@@ -246,3 +246,34 @@ export async function sendProofEmail(paymentId: string) {
     console.error(`[email] proof notice failed for ${p.id}`, err);
   }
 }
+
+/** The subscription ended (cancelled and not renewed, or unpaid): the account is closed until they subscribe again. */
+export async function sendSubscriptionEndedEmail(to: { email: string; name: string; locale?: string }) {
+  const from = process.env.EMAIL_FROM;
+  if (!process.env.RESEND_API_KEY || !from) {
+    console.log(`[email] subscription-ended for ${to.email} skipped (RESEND_API_KEY / EMAIL_FROM not set)`);
+    return;
+  }
+  const { t } = await getI18n(to.locale ?? "en");
+  const first = to.name.split(/\s+/)[0] || to.name;
+  try {
+    await send({
+      from,
+      to: to.email,
+      reply_to: site.supportEmail,
+      subject: t("email.endedSubject", { brand: site.name }),
+      html: renderEmail({
+        lang: t.locale,
+        eyebrow: t("email.endedEyebrow"),
+        title: t("gate.endedTitle"),
+        preheader: t("email.endedBody"),
+        body: `${para(escape(t("email.hi", { name: first })))}
+          ${para(escape(t("email.endedBody")))}
+          ${button(t("gate.again"), `${site.baseUrl}/subscribe`)}
+          ${small(escape(t("email.welcomeHelp", { email: site.supportEmail })))}`,
+      }),
+    });
+  } catch (err) {
+    console.error(`[email] subscription-ended for ${to.email} failed`, err);
+  }
+}

@@ -3,6 +3,7 @@ import { stripe } from "@/lib/config";
 import { applySubscription, recordSubscriptionPayment } from "@/lib/billing";
 import { confirmStripeSession } from "@/lib/payments";
 import { alertOwner, planText } from "@/lib/ownerAlerts";
+import { sendSubscriptionEndedEmail } from "@/lib/email";
 
 // Stripe → POST /api/webhook
 // Events: checkout.session.completed, checkout.session.async_payment_succeeded,
@@ -43,14 +44,18 @@ export async function POST(req: Request) {
       const before = (event.data as { previous_attributes?: { cancel_at_period_end?: boolean; status?: string } }).previous_attributes ?? {};
       const ends = host.subscription.currentPeriodEnd ? new Date(host.subscription.currentPeriodEnd).toUTCString().slice(5, 16) : "";
       const plan = planText(host) && `Plan: ${planText(host)}`;
-      if (event.type === "customer.subscription.deleted")
+      if (event.type === "customer.subscription.deleted") {
         await alertOwner({ subject: `Subscription ended: ${host.name}`, host, lines: [plan] });
+        await sendSubscriptionEndedEmail(host); // account closed: invite them back
+      }
       else if (before.cancel_at_period_end === false && sub.cancel_at_period_end)
         await alertOwner({ subject: `Cancelled: ${host.name}`, host, lines: ["Cancelled renewal. No further charges.", ends && `Access until: ${ends}`, plan] });
       else if (before.cancel_at_period_end === true && !sub.cancel_at_period_end)
         await alertOwner({ subject: `Resumed: ${host.name}`, host, lines: ["Turned renewal back on.", plan] });
-      else if (before.status && before.status !== sub.status && (sub.status === "past_due" || sub.status === "unpaid"))
+      else if (before.status && before.status !== sub.status && (sub.status === "past_due" || sub.status === "unpaid")) {
         await alertOwner({ subject: `Payment failed: ${host.name}`, host, lines: ["Stripe could not charge the card and will retry.", plan] });
+        if (sub.status === "unpaid") await sendSubscriptionEndedEmail(host); // retries exhausted: account closed
+      }
       break;
     }
     // A host's subscription was charged (first payment or renewal): report it to the FTD Tracker.

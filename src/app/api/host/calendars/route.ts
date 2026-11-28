@@ -3,7 +3,7 @@ import { revalidateTag } from "next/cache";
 import { CALENDAR_CACHE_TAG, checkCalendarUrl, testCalendar, type CalendarError, type Source } from "@/lib/calendar";
 import type { MessageKey } from "@/i18n/messages/en";
 import { getI18n } from "@/i18n/server";
-import { currentHost } from "@/lib/auth";
+import { subscribedHost } from "@/lib/auth";
 import { syncNow } from "@/lib/bookings";
 import { getProperty, saveProperty } from "@/lib/store";
 import { platformById, platformName } from "@/lib/platforms";
@@ -16,7 +16,7 @@ type Check = { ok: true; upcoming: number } | { ok: false; error: CalendarError 
 
 // Save the calendar links (any platform in platforms.ts) for one or more apartments, then test each live.
 export async function POST(req: Request) {
-  const host = await currentHost();
+  const host = await subscribedHost();
   const { t } = await getI18n();
   if (!host) return NextResponse.json({ error: "Please log in" }, { status: 401 });
   const { calendars } = (await req.json()) as Body;
