@@ -5,6 +5,8 @@ import { absolute } from "./seo";
 import { isPublicPath, STATIC_LANGS, STATIC_SITE } from "./urls";
 import { DESTINATIONS, destinationPath } from "./destinations";
 import { LAST_FULL_CHECK } from "./rateChanges";
+import { HUBS, hubDestinations } from "./hubs";
+import { INDEX_UPDATED } from "./touristTaxIndex";
 
 type Freq = "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
 export type SitemapPage = { path: string; priority: number; changefreq: Freq; updated: string };
@@ -16,12 +18,15 @@ export const SITEMAPS: Record<string, SitemapPage[]> = {
     { path: "/register", priority: 0.8, changefreq: "monthly", updated: "2026-11-22" },
     { path: "/about", priority: 0.7, changefreq: "monthly", updated: "2026-11-22" },
     { path: "/contact", priority: 0.6, changefreq: "monthly", updated: "2026-11-20" },
+    { path: "/tourist-tax-calculator", priority: 0.8, changefreq: "monthly", updated: "2026-11-28" },
+    { path: "/tourist-tax-index", priority: 0.8, changefreq: "monthly", updated: INDEX_UPDATED },
     { path: "/login", priority: 0.3, changefreq: "yearly", updated: "2026-11-20" },
     { path: "/sitemap", priority: 0.2, changefreq: "monthly", updated: "2026-11-22" },
   ],
   destination: [
     { path: "/destinations", priority: 0.8, changefreq: "monthly", updated: DESTINATIONS.map((d) => d.region.verifiedOn).sort().at(-1)! },
     { path: "/destinations/changes", priority: 0.6, changefreq: "weekly", updated: LAST_FULL_CHECK },
+    ...HUBS.map((h) => ({ path: `/destinations/${h.slug}`, priority: 0.7, changefreq: "monthly" as const, updated: hubDestinations(h).map((d) => d.region.verifiedOn).sort().at(-1)! })),
     ...DESTINATIONS.map((d) => ({ path: destinationPath(d), priority: 0.7, changefreq: "monthly" as const, updated: d.region.verifiedOn })),
   ],
   legal: [

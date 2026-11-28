@@ -13,16 +13,25 @@ import { destSeo } from "@/lib/destinationSeo";
 import { graph, pageMeta, pageSchema, pageUrl, siteSchema } from "@/lib/seo";
 import type { AccommodationType } from "@/lib/taxRules";
 import DestinationCalculator from "../DestinationCalculator";
+import CountryHub from "./CountryHub";
+import { HUBS, hubBySlug, hubDestinations, hubForCountry } from "@/lib/hubs";
 import { CtaBand, FeatureCards, InlineCta, destinationsHref, howHref, registerHref } from "@/components/cta/Cta";
 import StickyCta from "@/components/home/StickyCta";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return DESTINATIONS.map((d) => ({ slug: d.slug }));
+  return [...DESTINATIONS.map((d) => ({ slug: d.slug })), ...HUBS.map((h) => ({ slug: h.slug }))];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const d = destinationBySlug((await params).slug);
+  const slug = (await params).slug;
+  const hub = hubBySlug(slug);
+  if (hub) {
+    const { t, locale } = await getI18n();
+    const country = localCountryName(hub.country.code, hub.country.name, locale);
+    return pageMeta(`/destinations/${hub.slug}`, t("hub.metaTitle", { country, year: new Date().getFullYear() }), t("hub.metaDescription", { country, count: hubDestinations(hub).length, year: new Date().getFullYear() }));
+  }
+  const d = destinationBySlug(slug);
   if (!d) return {};
   const { t, locale } = await getI18n();
   const year = new Date().getFullYear();
@@ -34,7 +43,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function Destination({ params }: { params: Promise<{ slug: string }> }) {
-  const d = destinationBySlug((await params).slug);
+  const slug = (await params).slug;
+  const hub = hubBySlug(slug);
+  if (hub) return <CountryHub hub={hub} />;
+  const d = destinationBySlug(slug);
   if (!d) notFound();
   const { t, locale } = await getI18n();
   const { country: c } = d;
@@ -94,6 +106,12 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
       <div className="space-y-12">
         <nav aria-label="Breadcrumb" className="-mt-6 flex flex-wrap items-center justify-center gap-1.5 text-sm text-[var(--muted)]">
           <Link href="/destinations" className="hover:text-[var(--ink)]">{t("dest.index.title")}</Link>
+          {hubForCountry(c.code) && (
+            <>
+              <Icon name="chevronRight" size={13} />
+              <Link href={`/destinations/${hubForCountry(c.code)!.slug}`} className="hover:text-[var(--ink)]">{localCountryName(c.code, c.name, locale)}</Link>
+            </>
+          )}
           <Icon name="chevronRight" size={13} />
           <span>{c.flag} {place}</span>
         </nav>

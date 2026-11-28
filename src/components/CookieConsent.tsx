@@ -49,6 +49,8 @@ export default function CookieConsent() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    // Embedded widget on other sites: no banner, no chat.
+    if (location.pathname.includes("/embed/")) return;
     const choice = read();
     if (choice === "all") loadChat();
     if (!choice) setOpen(true);

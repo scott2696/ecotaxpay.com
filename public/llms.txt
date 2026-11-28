@@ -1,0 +1,22 @@
+# Eco Tax Pay
+
+> Eco Tax Pay (ecotaxpay.com) is online software for holiday-rental and B&B hosts that calculates and collects tourist tax (city tax, eco tax, Kurtaxe, tassa di soggiorno, taxe de séjour, tasa turística) from guests before they arrive. Guests pay the host directly; Eco Tax Pay never holds the money. Company: EcoTaxPay, St Paul's Bay, Malta.
+
+Rates on this site are checked against official sources (city councils, tourism authorities), dated, and every change is published in a public changelog. All content is available in English, Spanish, Italian, French, German and Maltese (/es/, /it/, /fr/, /de/, /mt/).
+
+## Reference data
+- [European Tourist Tax Index 2026](https://ecotaxpay.com/tourist-tax-index/): the tourist tax on one standard week-long family stay in every destination, ranked, with 2027 changes. CC BY 4.0. CSV: https://ecotaxpay.com/tourist-tax-index.csv
+- [Tourist tax by destination](https://ecotaxpay.com/destinations/): current rates, exemptions, caps and official sources for each destination
+- [Rate changelog](https://ecotaxpay.com/destinations/changes/): every rate change and verification, with sources
+- [Tourist tax calculator](https://ecotaxpay.com/tourist-tax-calculator/): free calculator for any stay; embeddable
+
+## Destinations (rates, rules, official sources)
+- [Malta eco contribution](https://ecotaxpay.com/destinations/malta/)
+- [Italy](https://ecotaxpay.com/destinations/italy/): [Rome](https://ecotaxpay.com/destinations/rome/), [Milan](https://ecotaxpay.com/destinations/milan/), [Florence](https://ecotaxpay.com/destinations/florence/), [Naples](https://ecotaxpay.com/destinations/naples/)
+- [Spain](https://ecotaxpay.com/destinations/spain/): [Barcelona](https://ecotaxpay.com/destinations/barcelona/), [Balearic Islands](https://ecotaxpay.com/destinations/balearic-islands/)
+- [Portugal](https://ecotaxpay.com/destinations/portugal/): [Lisbon](https://ecotaxpay.com/destinations/lisbon/), [Porto](https://ecotaxpay.com/destinations/porto/)
+- [Greece](https://ecotaxpay.com/destinations/greece/), [Amsterdam](https://ecotaxpay.com/destinations/amsterdam/), [Berlin](https://ecotaxpay.com/destinations/berlin/), [Vienna](https://ecotaxpay.com/destinations/vienna/), [Prague](https://ecotaxpay.com/destinations/prague/), [Edinburgh](https://ecotaxpay.com/destinations/edinburgh/), [Dubrovnik](https://ecotaxpay.com/destinations/dubrovnik/), [Ljubljana](https://ecotaxpay.com/destinations/ljubljana/), [Oʻahu, Hawaii](https://ecotaxpay.com/destinations/oahu/)
+
+## Product
+- [How Eco Tax Pay works, pricing and FAQ](https://ecotaxpay.com/): payment links in the guest's language, numbered receipts, arrival guide unlocked on payment, calendar sync with Airbnb and Booking.com. 30-day free trial, then from €3 a month, no transaction fees.
+- [About](https://ecotaxpay.com/about/), [Contact](https://ecotaxpay.com/contact/)

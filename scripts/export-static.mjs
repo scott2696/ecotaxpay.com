@@ -16,8 +16,10 @@ const PORT = 3999;
 const LANGS = ["en", "es", "it", "fr", "de", "mt"];
 // Destination pages: one per built-in destination (slugs from src/lib/destinations.ts).
 const DESTINATION_SLUGS = [...readFileSync("src/lib/destinations.ts", "utf8").matchAll(/"[a-z]{2}-[a-z-]+": "([a-z-]+)"/g)].map((m) => m[1]);
-const PAGES = ["/", "/about", "/contact", "/terms", "/privacy", "/cookies", "/sitemap", "/destinations", "/destinations/changes", ...DESTINATION_SLUGS.map((s) => `/destinations/${s}`)];
-const XML = ["/sitemap.xml", "/page-sitemap.xml", "/destination-sitemap.xml", "/legal-sitemap.xml", "/robots.txt"];
+// Country hubs (src/lib/hubs.ts) and tools.
+const HUB_SLUGS = ["italy", "spain", "portugal"];
+const PAGES = ["/", "/about", "/contact", "/terms", "/privacy", "/cookies", "/sitemap", "/destinations", "/destinations/changes", "/tourist-tax-calculator", "/tourist-tax-index", "/embed/calculator", ...DESTINATION_SLUGS.map((s) => `/destinations/${s}`), ...HUB_SLUGS.map((s) => `/destinations/${s}`)];
+const XML = ["/sitemap.xml", "/page-sitemap.xml", "/destination-sitemap.xml", "/legal-sitemap.xml", "/robots.txt", "/tourist-tax-index.csv"];
 
 const env = {
   ...process.env,
