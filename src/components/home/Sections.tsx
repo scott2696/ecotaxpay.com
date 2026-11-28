@@ -208,7 +208,7 @@ export function Pricing({ t, href, cta, plan, plans = [] }: { t: T; href: string
   );
 }
 
-export const FAQ_IDS = ["cost", "quick", "who", "pay", "where", "calendars", "cancel", "contract"] as const;
+export const FAQ_IDS = ["cost", "airbnb", "quick", "who", "pay", "where", "rateChange", "filing", "calendars", "cancel", "contract"] as const;
 
 export function Faq({ t }: { t: T }) {
   return (

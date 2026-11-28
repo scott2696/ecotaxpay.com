@@ -85,7 +85,7 @@ export default function Hero({ card: demo }: { card: DemoCard }) {
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_2px_rgba(52,211,153,0.6)]" />
             {t("hero.eyebrow")}
           </p>
-          <h1 id="hero-title" className="mt-5 text-[clamp(2.7rem,6.2vw,5.6rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
+          <h1 id="hero-title" className="mt-5 text-[clamp(2.5rem,5.4vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
             <span className="block overflow-hidden pb-[0.06em]">
               <span className="hero-rise block text-silver" style={{ animationDelay: "0.1s" }}>{t("hero.line1")}</span>
             </span>

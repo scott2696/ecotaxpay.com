@@ -5,7 +5,8 @@ import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/home/Hero";
 import { AfterPayment, FAQ_IDS, Faq, Features, FinalCta, Global, Pricing } from "@/components/home/Sections";
 import Showcase from "@/components/home/Showcase";
-import Statement from "@/components/home/Statement";
+import { Accuracy, Audience, Comparison, DestinationCards, Problem } from "@/components/home/MoreSections";
+import StickyCta from "@/components/home/StickyCta";
 import type { MessageKey } from "@/i18n/messages/en";
 import { getI18n } from "@/i18n/server";
 import { currentHost } from "@/lib/auth";
@@ -47,7 +48,7 @@ export default async function Home() {
       image: `${site.baseUrl}/media/og.jpg`,
       screenshot: `${site.baseUrl}/media/og.jpg`,
       inLanguage: LANGUAGES,
-      audience: { "@type": "BusinessAudience", audienceType: "Holiday-rental hosts, guest houses, B&Bs and small hotels" },
+      audience: { "@type": "BusinessAudience", audienceType: "Holiday-rental hosts, B&Bs, guest houses and property managers" },
       areaServed: [...COUNTRIES.map((c) => ({ "@type": "Country", name: c.name })), { "@type": "Place", name: "Worldwide (custom tax rates)" }],
       featureList: [
         `Automatic tourist / eco tax calculation for ${COUNTRIES.length} countries, or a custom rate anywhere`,
@@ -88,15 +89,20 @@ export default async function Home() {
       <SiteHeader />
       <main>
         <Hero card={card} />
+        <Problem t={t} />
         <Showcase demo={card} />
         <AfterPayment t={t} demo={card} />
-        <Statement eyebrow={t("statement.eyebrow")} text={t("statement.text")} />
+        <Accuracy t={t} />
+        <DestinationCards t={t} />
         <Features t={t} demo={card} />
+        <Audience t={t} />
+        <Comparison t={t} price={plan.label} />
         <Global t={t} />
         <Pricing t={t} href={primary.href} cta={primary.label} plan={plan} plans={await visitorPlans(locale)} />
         <Faq t={t} />
         <FinalCta t={t} href={primary.href} cta={primary.label} />
       </main>
+      {!host && <StickyCta href={primary.href} label={primary.label} note={t("gate.trialNote")} />}
       <SiteFooter />
     </div>
   );
