@@ -6,7 +6,8 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { appSecret } from "./auth";
 import { site, stripe } from "./config";
 
-export const connectClientId = () => process.env.STRIPE_CONNECT_CLIENT_ID?.trim() || "";
+// The live Connect client ID is public (it appears in every "Connect with Stripe" link); env can override it.
+export const connectClientId = () => process.env.STRIPE_CONNECT_CLIENT_ID?.trim() || "ca_ViGF00KyGiCEZnSj0oLh3V5d2RwRGgd9";
 export const connectWebhookSecret = () => process.env.STRIPE_CONNECT_WEBHOOK_SECRET?.trim() || "";
 /** Shown only once the platform is set up in Stripe (client ID + Connect webhook secret on the server). */
 export const connectAvailable = () => !!(connectClientId() && connectWebhookSecret() && stripe());
