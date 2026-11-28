@@ -67,7 +67,9 @@ export type Country = { code: string; name: string; flag: string; regions: Regio
 // Announced in the Budget; check the legal notice (legislation.mt / MTA) and adjust this
 // date if it starts later. Nights before this date keep the old rate.
 // Set to null to switch the new rates off again.
-export const MALTA_NEW_RATES_FROM: string | null = "2027-01-01";
+// Off: the €10 / €8 rates were announced in Budget 2027 (26 Oct 2026) but are not law yet (MTA, 28 Nov 2026).
+// Set the date once a legal notice is published.
+export const MALTA_NEW_RATES_FROM: string | null = null;
 
 type RatePeriod = { rateCents: number; capPerPersonCents?: number };
 function rateChange(current: RatePeriod, next: RatePeriod, from: string | null): Season[] {
@@ -322,12 +324,12 @@ export const COUNTRIES: Country[] = [
             ],
           ),
         ],
-        notes: "From the new rates, which group B&Bs and guest houses fall into (holiday rental €10 per night, capped at €80 per person, or hotel €8 per night, capped at €64 per person) should be confirmed with the MTA.",
-        verifiedOn: "2026-10-28",
+        notes: "In force since 1 July 2026 (Eco-Contribution Act, Cap. 473, as amended by Act III of 2026). Budget 2027 announced a rise to €10 per night for holiday rentals and €8 for hotels from 1 January 2027; it is not law yet, so the €1.50 rate still applies. We will update this page as soon as a legal notice is published.",
+        verifiedOn: "2026-11-28",
         sources: [
-          "https://mta.com.mt/environmental-contribution/",
-          "https://maintax.org/news/new-eco-contribution-rates/",
-          "https://visitworld.today/blog/4734/malta-to-raise-tourist-tax-fivefold-how-much-will-a-holiday-cost-in-2027",
+          "https://mta.com.mt/services/environmental-contribution/",
+          "https://eco-contribution.com/how-it-works",
+          "https://pixidia.com/en/malta-2027-environmental-contribution-rise-announced/",
         ],
       },
     ],

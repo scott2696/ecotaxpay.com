@@ -1234,7 +1234,7 @@ export const mt: LocaleMessages = {
   "note:pt-porto": "Porto qed tikkunsidra żieda għal €4 (Settembru 2026). L-età eżentata hija rrappurtata kemm taħt it-12 kif ukoll taħt it-13.",
   "note:it-rome": "Il-lukandi f'Ruma jħallsu €4–10 skont l-istilel, u l-guest houses €5–7 skont il-kategorija. Hawn hija ssettjata biss l-aktar rata komuni.",
   "note:gr-all": "Il-lukandi u l-kmamar liċenzjati fil-Greċja jħallsu miżata differenti skont l-istilel (mhux issettjata). Sors wieħed tal-2026 jirrapporta rati aktar baxxi għall-appartamenti (€1.50 / €0.50). Ikkonferma mal-AADE.",
-  "note:mt-all": "Bir-rati l-ġodda, għandu jiġi kkonfermat mal-MTA f'liema grupp jaqgħu l-B&Bs u l-guest houses (kiri għall-btajjel €10 kull lejl, massimu €80 kull persuna, jew lukanda €8 kull lejl, massimu €64 kull persuna).",
+  "note:mt-all": "Fis-seħħ mill-1 ta' Lulju 2026 (Att dwar il-Kontribuzzjoni Ambjentali, Kap. 473, kif emendat bl-Att III tal-2026). Il-Baġit 2027 ħabbar żieda għal €10 kull lejl għall-kiri għall-btajjel u €8 għall-lukandi mill-1 ta' Jannar 2027; għadha mhix liġi, għalhekk għadu japplika l-€1.50. Se naġġornaw din il-paġna hekk kif tiġi ppubblikata n-notifika legali.",
   "note:at-vienna": "5% tal-prezz tal-kamra mingħajr VAT u kolazzjon; 8% mill-1 ta' Lulju 2027 (il-lukandi qed jagħmlu pressjoni biex tibqa' 5%).",
   "note:hr-dubrovnik": "Kull belt Kroata tiffissa r-rata tagħha. Għal postijiet oħra fil-Kroazja, uża 'Destinazzjoni oħra'.",
   "note:cz-prague": "CZK 50 kull persuna kull lejl. Eżenzjoni taħt it-18 skont il-liġi Ċeka tal-miżati lokali. Praga 1 qed titlob żieda; l-ebda waħda ma ġiet adottata sa Novembru 2026.",

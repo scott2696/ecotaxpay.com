@@ -1201,7 +1201,7 @@ export const de: LocaleMessages = {
   "note:pt-porto": "Porto prüft eine Erhöhung auf 4 € (Sept. 2026). Das Befreiungsalter wird sowohl mit unter 12 als auch unter 13 angegeben.",
   "note:it-rome": "Hotels in Rom zahlen je nach Sternen 4–10 €, Gästehäuser je nach Kategorie 5–7 €. Hier ist nur der häufigste Satz eingerichtet.",
   "note:gr-all": "Hotels und lizenzierte Gästezimmer in Griechenland zahlen eine andere, sternebasierte Gebühr (nicht eingerichtet). Eine Quelle von 2026 nennt niedrigere Sätze für Wohnungen (1,50 € / 0,50 €). Bitte bei der AADE prüfen.",
-  "note:mt-all": "Bei den neuen Sätzen sollte mit der MTA geklärt werden, zu welcher Gruppe B&Bs und Gästehäuser gehören (Ferienunterkunft 10 € pro Nacht, max. 80 € pro Person, oder Hotel 8 € pro Nacht, max. 64 € pro Person).",
+  "note:mt-all": "Gültig seit 1. Juli 2026 (Eco-Contribution Act, Kap. 473, geändert durch Act III von 2026). Der Haushalt 2027 kündigte ab 1. Januar 2027 eine Erhöhung auf 10 € pro Nacht für Ferienunterkünfte und 8 € für Hotels an; das ist noch kein Gesetz, daher gilt weiterhin 1,50 €. Wir aktualisieren diese Seite, sobald die rechtliche Bekanntmachung veröffentlicht ist.",
   "note:at-vienna": "5 % des Zimmerpreises ohne MwSt. und Frühstück; 8 % ab 1. Juli 2027 (Hotels setzen sich für ein Einfrieren bei 5 % ein).",
   "note:hr-dubrovnik": "Jede kroatische Gemeinde legt ihren eigenen Satz fest. Für andere Orte in Kroatien „Anderes Reiseziel“ verwenden.",
   "note:cz-prague": "50 CZK pro Person und Nacht. Befreiung unter 18 laut tschechischem Gesetz über Ortsgebühren. Prag 1 drängt auf eine Erhöhung; bis Nov. 2026 keine beschlossen.",

@@ -1201,7 +1201,7 @@ export const es: LocaleMessages = {
   "note:pt-porto": "Oporto está estudiando una subida a 4 € (sept. 2026). La edad exenta figura como menores de 12 y menores de 13.",
   "note:it-rome": "Los hoteles de Roma pagan 4–10 € según las estrellas y las casas de huéspedes 5–7 € según la categoría. Aquí solo está configurada la tarifa más habitual.",
   "note:gr-all": "Los hoteles y las habitaciones con licencia en Grecia pagan otra tasa según estrellas (no configurada). Una fuente de 2026 indica tarifas más bajas para apartamentos (1,50 € / 0,50 €). Confírmalo con la AADE.",
-  "note:mt-all": "Con las nuevas tarifas, conviene confirmar con la MTA en qué grupo entran los B&B y las casas de huéspedes (alquiler vacacional: 10 € por noche, máximo 80 € por persona; u hotel: 8 € por noche, máximo 64 € por persona).",
+  "note:mt-all": "En vigor desde el 1 de julio de 2026 (Ley de Contribución Ecológica, Cap. 473, modificada por la Ley III de 2026). El Presupuesto 2027 anunció una subida a 10 € por noche para alquileres vacacionales y 8 € para hoteles desde el 1 de enero de 2027; aún no es ley, así que sigue aplicándose 1,50 €. Actualizaremos esta página en cuanto se publique el aviso legal.",
   "note:at-vienna": "El 5% del precio de la habitación sin IVA ni desayuno; el 8% desde el 1 de julio de 2027 (los hoteles piden congelarlo en el 5%).",
   "note:hr-dubrovnik": "Cada localidad croata fija su propia tarifa. Para el resto de Croacia, usa «Otro destino».",
   "note:cz-prague": "50 CZK por persona y noche. Exención para menores de 18 según la ley checa de tasas locales. Praga 1 pide una subida; ninguna aprobada a nov. de 2026.",

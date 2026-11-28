@@ -1201,7 +1201,7 @@ export const it: LocaleMessages = {
   "note:pt-porto": "Porto sta valutando un aumento a 4 € (sett. 2026). L'età di esenzione è indicata sia come sotto i 12 sia come sotto i 13 anni.",
   "note:it-rome": "Gli hotel di Roma pagano 4–10 € in base alle stelle e gli affittacamere 5–7 € in base alla categoria. Qui è configurata solo la tariffa più comune.",
   "note:gr-all": "Hotel e camere in affitto con licenza in Grecia pagano una tassa diversa in base alle stelle (non configurata). Una fonte del 2026 riporta tariffe più basse per gli appartamenti (1,50 € / 0,50 €). Verifica con l'AADE.",
-  "note:mt-all": "Con le nuove tariffe, va confermato con l'MTA in quale gruppo rientrano B&B e guest house (affitto turistico 10 € a notte, max 80 € a persona; oppure hotel 8 € a notte, max 64 € a persona).",
+  "note:mt-all": "In vigore dal 1° luglio 2026 (Eco-Contribution Act, Cap. 473, modificato dall'Act III del 2026). Il Bilancio 2027 ha annunciato un aumento a 10 € a notte per gli affitti turistici e 8 € per gli hotel dal 1° gennaio 2027; non è ancora legge, quindi si applica ancora 1,50 €. Aggiorneremo questa pagina appena sarà pubblicato l'avviso legale.",
   "note:at-vienna": "Il 5% del prezzo della camera IVA e colazione escluse; l'8% dal 1° luglio 2027 (gli hotel chiedono di bloccarlo al 5%).",
   "note:hr-dubrovnik": "Ogni comune croato fissa la propria tariffa. Per il resto della Croazia, usa \"Altra destinazione\".",
   "note:cz-prague": "50 CZK a persona a notte. Esenzione per i minori di 18 anni secondo la legge ceca sulle tasse locali. Praga 1 chiede un aumento; nessuno approvato a nov. 2026.",

@@ -1201,7 +1201,7 @@ export const fr: LocaleMessages = {
   "note:pt-porto": "Porto étudie une hausse à 4 € (sept. 2026). L'âge d'exonération est indiqué à la fois comme moins de 12 et moins de 13 ans.",
   "note:it-rome": "Les hôtels de Rome paient 4 à 10 € selon les étoiles, et les maisons d'hôtes 5 à 7 € selon la catégorie. Seul le tarif le plus courant est configuré ici.",
   "note:gr-all": "En Grèce, les hôtels et les chambres agréées paient une autre taxe selon les étoiles (non configurée). Une source de 2026 indique des tarifs plus bas pour les appartements (1,50 € / 0,50 €). Vérifiez auprès de l'AADE.",
-  "note:mt-all": "Avec les nouveaux tarifs, il faut confirmer auprès de la MTA dans quel groupe entrent les B&B et maisons d'hôtes (location de vacances 10 € par nuit, max. 80 € par personne ; ou hôtel 8 € par nuit, max. 64 € par personne).",
+  "note:mt-all": "En vigueur depuis le 1er juillet 2026 (Eco-Contribution Act, chap. 473, modifié par l'Act III de 2026). Le budget 2027 a annoncé une hausse à 10 € par nuit pour les locations de vacances et 8 € pour les hôtels à partir du 1er janvier 2027 ; ce n'est pas encore une loi, donc le taux de 1,50 € s'applique toujours. Nous mettrons cette page à jour dès la publication de l'avis légal.",
   "note:at-vienna": "5 % du prix de la chambre hors TVA et petit-déjeuner ; 8 % à partir du 1er juillet 2027 (les hôtels demandent un gel à 5 %).",
   "note:hr-dubrovnik": "Chaque commune croate fixe son propre tarif. Pour le reste de la Croatie, utilisez « Autre destination ».",
   "note:cz-prague": "50 CZK par personne et par nuit. Exonération des moins de 18 ans selon la loi tchèque sur les taxes locales. Prague 1 réclame une hausse ; aucune adoptée en nov. 2026.",
