@@ -14,11 +14,14 @@ export default function HeaderChrome({
   links,
   actions,
   mobileActions,
+  barActions,
 }: {
   brand: React.ReactNode;
   links: NavLink[];
   actions: React.ReactNode;
   mobileActions: React.ReactNode;
+  /** Always visible in the bar below the desktop breakpoint (Log in / Sign up). */
+  barActions?: React.ReactNode;
 }) {
   const t = useT();
   // On the static site pages live under /es/, /it/…: compare paths without the language prefix
@@ -54,7 +57,7 @@ export default function HeaderChrome({
           hidden && !open ? "-translate-y-full" : ""
         } ${scrolled || open ? "border-b border-[var(--line)] bg-[rgba(5,5,6,0.78)] backdrop-blur-xl" : "border-b border-transparent"}`}
       >
-        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-8 lg:gap-6">
           {brand}
           <nav aria-label={t("nav.main")} className="hidden items-center gap-1 lg:flex">
             {links.map((l) => (
@@ -69,9 +72,11 @@ export default function HeaderChrome({
             ))}
           </nav>
           <div className="hidden items-center gap-2 lg:flex">{actions}</div>
+          <div className="flex items-center gap-1.5 lg:hidden">
+          {barActions}
           <button
             type="button"
-            className="relative flex h-10 w-10 items-center justify-center lg:hidden"
+            className="relative flex h-10 w-10 shrink-0 items-center justify-center"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t("nav.close") : t("nav.menu")}
@@ -80,6 +85,7 @@ export default function HeaderChrome({
             <span className={`absolute h-px w-6 bg-[var(--ink)] transition-transform duration-500 ${open ? "rotate-45" : "-translate-y-[4px]"}`} />
             <span className={`absolute h-px w-6 bg-[var(--ink)] transition-transform duration-500 ${open ? "-rotate-45" : "translate-y-[4px]"}`} />
           </button>
+          </div>
         </div>
       </header>
 

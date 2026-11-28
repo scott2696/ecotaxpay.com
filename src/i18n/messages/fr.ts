@@ -318,6 +318,8 @@ export const fr: LocaleMessages = {
   "form.checkGuestsTitle": "Vérifiez la réservation sur la plateforme.",
   "form.checkGuestsText": "Airbnb, Booking.com et les autres plateformes ne transmettent pas le nombre de voyageurs à Eco Tax Pay. Consultez la réservation et indiquez combien d'adultes et d'enfants séjournent : la taxe est calculée à partir de ces chiffres.",
   "connect.editCalendars": "Modifier les calendriers",
+  "form.guestOptional": "Ajouter les coordonnées du voyageur (nom, e-mail, mobile, référence)",
+  "connect.notConnected": "Aucun calendrier connecté (facultatif)",
   "connect.savedSynced": "Enregistré et synchronisé. Vos réservations sont listées dans Prochains voyageurs.",
   "upcoming.remove": "Retirer",
   "upcoming.removeHint": "Retirer cette réservation de votre liste (ex. une date bloquée par vous ou une réservation annulée).",

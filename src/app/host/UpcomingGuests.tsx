@@ -242,6 +242,11 @@ export default async function UpcomingGuests({
                       <span className={`pill me-1 ${paid ? "pill-success" : "pill-warning"}`}>
                         {paid ? t("status.paid") : t("upcoming.linkSent")}
                       </span>
+                      {!paid && !link.reportedPaidAt && link.status === "pending" && (
+                        <Link href={`/host/new?edit=${link.id}`} className="btn btn-quiet btn-sm btn-icon" title={t("edit.button")} aria-label={t("edit.button")}>
+                          <Icon name="edit" size={14} />
+                        </Link>
+                      )}
                       {!paid && <CopyLink path={`/p/${link.id}`} compact />}
                     </>
                   ) : (

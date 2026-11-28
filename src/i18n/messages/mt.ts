@@ -333,6 +333,8 @@ export const mt: LocaleMessages = {
   "form.checkGuestsTitle": "Iċċekkja l-booking fuq il-pjattaforma.",
   "form.checkGuestsText": "Airbnb, Booking.com u pjattaformi oħra ma jaqsmux in-numru ta' mistednin ma' Eco Tax Pay. Ara r-riżervazzjoni u daħħal kemm adulti u tfal se joqogħdu: it-taxxa tiġi kkalkulata minn dawn in-numri.",
   "connect.editCalendars": "Editja l-kalendarji",
+  "form.guestOptional": "Żid id-dettalji tal-mistieden (isem, email, mobile, referenza)",
+  "connect.notConnected": "L-ebda kalendarju mqabbad (mhux obbligatorju)",
   "connect.savedSynced": "Issejvjat u sinkronizzat. Il-bookings tiegħek jidhru taħt Mistednin li ġejjin.",
   "upcoming.remove": "Neħħi",
   "upcoming.removeHint": "Neħħi dan il-booking mil-lista tiegħek (eż. data li bblokkajt int, jew booking ikkanċellat).",

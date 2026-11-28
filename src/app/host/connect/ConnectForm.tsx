@@ -31,7 +31,8 @@ export default function ConnectForm({ apartments, focus }: { apartments: Apt[]; 
   const [results, setResults] = useState<Record<string, Record<string, Check>>>({});
   const router = useRouter();
   // Once calendars are set up the section stays small: a one-line summary per apartment, "Edit" to open.
-  const [collapsed, setCollapsed] = useState(!focus && apartments.every((a) => Object.values(a.calendars).some(Boolean)));
+  // Stay small as soon as ANY apartment is connected: apartments without a calendar just say so (it's optional).
+  const [collapsed, setCollapsed] = useState(!focus && apartments.some((a) => Object.values(a.calendars).some(Boolean)));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -83,7 +84,7 @@ export default function ConnectForm({ apartments, focus }: { apartments: Apt[]; 
           return (
             <div key={a.id} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-[var(--r-md)] border border-[var(--line)] bg-white/[0.02] px-4 py-3 text-sm">
               <span className="font-medium">{a.name}</span>
-              {rows.length === 0 && <span className="text-[var(--muted)]">{t("props.none")}</span>}
+              {rows.length === 0 && <span className="text-[var(--muted)]">{t("connect.notConnected")}</span>}
               {rows.map(([id]) => {
                 const r = results[a.id]?.[id];
                 return (

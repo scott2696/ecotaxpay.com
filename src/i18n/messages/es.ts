@@ -318,6 +318,8 @@ export const es: LocaleMessages = {
   "form.checkGuestsTitle": "Comprueba la reserva en la plataforma.",
   "form.checkGuestsText": "Airbnb, Booking.com y otras plataformas no comparten el número de huéspedes con Eco Tax Pay. Mira la reserva e indica cuántos adultos y niños se alojan: el impuesto se calcula con estos números.",
   "connect.editCalendars": "Editar calendarios",
+  "form.guestOptional": "Añadir los datos del huésped (nombre, email, móvil, referencia)",
+  "connect.notConnected": "Sin calendario conectado (opcional)",
   "connect.savedSynced": "Guardado y sincronizado. Tus reservas aparecen en Próximos huéspedes.",
   "upcoming.remove": "Quitar",
   "upcoming.removeHint": "Quitar esta reserva de tu lista (p. ej. una fecha que bloqueaste o una reserva cancelada).",

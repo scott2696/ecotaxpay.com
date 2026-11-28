@@ -316,6 +316,8 @@ export const en = {
   "form.checkGuestsTitle": "Check the booking on the platform.",
   "form.checkGuestsText": "Airbnb, Booking.com and other platforms don't share the number of guests with Eco Tax Pay. Look at the reservation and enter how many adults and children are staying: the tax is calculated from these numbers.",
   "connect.editCalendars": "Edit calendars",
+  "form.guestOptional": "Add the guest's details (name, email, mobile, booking reference)",
+  "connect.notConnected": "No calendar connected (optional)",
   "connect.savedSynced": "Saved and synced. Your bookings are listed under Upcoming guests.",
   "upcoming.remove": "Remove",
   "upcoming.removeHint": "Remove this booking from your list (e.g. a date you blocked yourself, or a cancelled booking).",

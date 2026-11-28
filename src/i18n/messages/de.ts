@@ -318,6 +318,8 @@ export const de: LocaleMessages = {
   "form.checkGuestsTitle": "Prüfen Sie die Buchung auf der Plattform.",
   "form.checkGuestsText": "Airbnb, Booking.com und andere Plattformen übermitteln die Gästezahl nicht an Eco Tax Pay. Sehen Sie in der Reservierung nach und geben Sie ein, wie viele Erwachsene und Kinder übernachten: Die Abgabe wird daraus berechnet.",
   "connect.editCalendars": "Kalender bearbeiten",
+  "form.guestOptional": "Gastdaten hinzufügen (Name, E-Mail, Handy, Buchungsnummer)",
+  "connect.notConnected": "Kein Kalender verbunden (optional)",
   "connect.savedSynced": "Gespeichert und synchronisiert. Ihre Buchungen stehen unter Kommende Gäste.",
   "upcoming.remove": "Entfernen",
   "upcoming.removeHint": "Diese Buchung aus Ihrer Liste entfernen (z. B. ein selbst blockiertes Datum oder eine stornierte Buchung).",

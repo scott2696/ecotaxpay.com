@@ -18,8 +18,9 @@ export default async function SiteHeader() {
     { href: "/contact", label: t("nav.contact") },
   ];
   const brand = (
-    <Link href="/" className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-[var(--ink)]" aria-label={site.name}>
-      <Mark /> {site.name}
+    <Link href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[15px] font-semibold tracking-tight text-[var(--ink)]" aria-label={site.name}>
+      {/* Very narrow phones: logo only, so Log in / Sign up always fit in the bar. */}
+      <Mark /> <span className="max-[399px]:sr-only">{site.name}</span>
     </Link>
   );
   const labels = { dashboard: t("nav.dashboard"), login: t("auth.login"), signup: t("auth.signup") };
@@ -29,6 +30,7 @@ export default async function SiteHeader() {
       brand={brand}
       links={links}
       actions={<><LanguagePicker options={languages} />{account}</>}
+      barActions={<AccountLinks loggedIn={!!host} labels={labels} bar />}
       mobileActions={
         <>
           <LanguagePicker options={languages} />

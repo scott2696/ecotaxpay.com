@@ -273,21 +273,27 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
           )}
         </Card>
 
-        <Card step={3} title={t("receipt.guest")}>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Field label={`${t("form.guestName")} ${t("common.optional")}`} hint={t("form.guestNameHint")}>
-              <input className="input" value={guestName} onChange={(e) => setGuestName(e.target.value)} />
-            </Field>
-            <Field label={t("form.bookingRef")} hint={t("form.bookingRefHint")}>
-              <input className="input" value={bookingRef} onChange={(e) => setBookingRef(e.target.value)} />
-            </Field>
-            <Field label={t("form.guestEmail")} hint={t("form.guestEmailHint")}>
-              <input type="email" className="input" value={guestEmail} onChange={(e) => setGuestEmail(e.target.value)} />
-            </Field>
-            <Field label={t("form.guestMobile")} hint={t("form.guestMobileHint")}>
-              <input type="tel" className="input" value={guestPhone} onChange={(e) => setGuestPhone(e.target.value)} placeholder="+356 …" />
-            </Field>
-          </div>
+        <Card step={3} title={`${t("receipt.guest")} ${t("common.optional")}`}>
+          {/* Optional: the guest can add their own details when paying. Folded unless something is already filled in. */}
+          <details className="group" open={!!(prefill.guestName || prefill.guestEmail || prefill.guestPhone || prefill.bookingRef) || undefined}>
+            <summary className="flex cursor-pointer list-none items-center gap-2 text-sm text-[var(--muted)] hover:text-[var(--ink)] [&::-webkit-details-marker]:hidden">
+              <Icon name="chevronRight" size={14} className="transition-transform group-open:rotate-90" /> {t("form.guestOptional")}
+            </summary>
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Field label={`${t("form.guestName")} ${t("common.optional")}`} hint={t("form.guestNameHint")}>
+                <input className="input" value={guestName} onChange={(e) => setGuestName(e.target.value)} />
+              </Field>
+              <Field label={`${t("form.bookingRef")} ${t("common.optional")}`} hint={t("form.bookingRefHint")}>
+                <input className="input" value={bookingRef} onChange={(e) => setBookingRef(e.target.value)} />
+              </Field>
+              <Field label={`${t("form.guestEmail")} ${t("common.optional")}`} hint={t("form.guestEmailHint")}>
+                <input type="email" className="input" value={guestEmail} onChange={(e) => setGuestEmail(e.target.value)} />
+              </Field>
+              <Field label={`${t("form.guestMobile")} ${t("common.optional")}`} hint={t("form.guestMobileHint")}>
+                <input type="tel" className="input" value={guestPhone} onChange={(e) => setGuestPhone(e.target.value)} placeholder="+356 …" />
+              </Field>
+            </div>
+          </details>
         </Card>
       </div>
 

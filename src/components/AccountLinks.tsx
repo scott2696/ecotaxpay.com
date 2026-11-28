@@ -12,10 +12,13 @@ export default function AccountLinks({
   loggedIn: initial,
   labels,
   mobile = false,
+  bar = false,
 }: {
   loggedIn: boolean;
   labels: { dashboard: string; login: string; signup: string };
   mobile?: boolean;
+  /** Phones and tablets: compact buttons always visible in the top bar, next to the menu. */
+  bar?: boolean;
 }) {
   const [loggedIn, setLoggedIn] = useState(initial);
 
@@ -27,6 +30,15 @@ export default function AccountLinks({
       .catch(() => {});
   }, []);
 
+  if (bar)
+    return loggedIn ? (
+      <Link href={appHref("/host")} className="btn-silver h-9 px-3.5 text-[13px]">{labels.dashboard}</Link>
+    ) : (
+      <>
+        <Link href={appHref("/login")} className="btn-ghost h-9 px-3 text-[13px]">{labels.login}</Link>
+        <Link href={appHref("/register")} className="btn-silver h-9 px-3.5 text-[13px]">{labels.signup}</Link>
+      </>
+    );
   if (loggedIn)
     return <Link href={appHref("/host")} className={mobile ? "btn-silver h-12 text-base" : "btn-silver h-10 px-5 text-sm"}>{labels.dashboard}</Link>;
   return mobile ? (
@@ -36,7 +48,7 @@ export default function AccountLinks({
     </>
   ) : (
     <>
-      <Link href={appHref("/login")} className="px-3 py-2 text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)]">{labels.login}</Link>
+      <Link href={appHref("/login")} className="btn-ghost h-10 px-5 text-sm">{labels.login}</Link>
       <Link href={appHref("/register")} className="btn-silver h-10 px-5 text-sm">{labels.signup}</Link>
     </>
   );
