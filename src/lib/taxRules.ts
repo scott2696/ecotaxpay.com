@@ -35,6 +35,8 @@ export type AccommodationType = {
   basis: Basis;
   seasons?: Season[]; // for person_night / unit_night
   percent?: number; // for percent basis, e.g. 12.5
+  /** Night cap for this type only (overrides the region's maxNights), e.g. Milan caps rentals at 14 but not B&Bs. */
+  maxNights?: number;
 };
 
 export type Region = {
@@ -80,7 +82,7 @@ function rateChange(current: RatePeriod, next: RatePeriod, from: string | null):
   ];
 }
 
-type Rate = Pick<AccommodationType, "basis" | "seasons" | "percent">;
+type Rate = Pick<AccommodationType, "basis" | "seasons" | "percent" | "maxNights">;
 /** Several accommodation types that the law taxes the same way. Keep ids stable: saved apartments reference them. */
 function sameRate(rate: Rate, guestLabel: string, types: [id: string, label: string][]): AccommodationType[] {
   return types.map(([id, label]) => ({ id, label, guestLabel, ...rate }));
@@ -273,6 +275,33 @@ export const COUNTRIES: Country[] = [
         notes: "Official tariffs of the Comune di Napoli (Giunta deliberation 89 of 12 March 2026, in force since 1 May 2026): €6.00 for short-term rentals (locazioni brevi) and €5.50 for other non-hotel accommodation, per person per night, up to 14 consecutive nights. Guests aged 14 and under and Naples residents are exempt. Hosts must register on GEIS Portal; platforms with an agreement with the city collect it for bookings made through them.",
         verifiedOn: "2026-11-28",
         sources: ["https://www.comune.napoli.it/articolo_tematico/tributi-locali/imposta-di-soggiorno/imposta-di-soggiorno-2026/"],
+      },
+      {
+        id: "it-milan",
+        name: "Milan",
+        taxName: "Imposta di Soggiorno",
+        currency: "EUR",
+        minTaxableAge: 18,
+        accommodationTypes: [
+          // Rentals and holiday homes: taxed up to 14 consecutive nights (Regolamento art. 4 c.3 and art. 18 c.3).
+          ...sameRate({ basis: "person_night", maxNights: 14, seasons: rateChange({ rateCents: 950 }, { rateCents: 480 }, "2027-01-01") }, "short-term rentals and holiday homes", [
+            ["short-rental", "Short-term rental"],
+            ["room", "Room in a home"],
+            ["apartment", "Apartment (casa vacanze)"],
+          ]),
+          // B&Bs, affittacamere / foresterie lombarde and locande: taxed for the whole stay.
+          ...sameRate({ basis: "person_night", seasons: rateChange({ rateCents: 950 }, { rateCents: 480 }, "2027-01-01") }, "B&Bs and guest houses", [
+            ["bnb", "Bed & breakfast"],
+            ["guesthouse", "Guest house"],
+          ]),
+        ],
+        notes: "Official tariffs of the Comune di Milano: €9.50 per person per night for B&Bs, guest houses (affittacamere, locande), holiday homes and short-term rentals from 1 April 2026 (Giunta deliberation 144/2026), falling to €4.80 from 1 January 2027 (Giunta deliberation 1481 of 12 November 2026). Under-18s are exempt. Short-term rentals and holiday homes are taxed up to 14 consecutive nights; B&Bs and guest houses for the whole stay.",
+        verifiedOn: "2026-11-28",
+        sources: [
+          "https://www.comune.milano.it/documents/20118/1016509/Tariffe+2026+decorrenza+1%C2%B0aprile+2026.pdf",
+          "https://milano.entrateonline.net/",
+          "https://www.comune.milano.it/documents/20118/1270694/Regolamento+Imposta+di+Soggiorno+2026.pdf",
+        ],
       },
     ],
   },

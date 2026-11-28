@@ -12,7 +12,8 @@ export function seasonsInForce(seasons: Season[], isoDate: string): Season[] {
 export function capSummary(region: Region, acc: AccommodationType, onDate: string, t: T = tEn): string | null {
   const cap = seasonsInForce(acc.seasons ?? [], onDate).find((s) => s.capPerPersonCents)?.capPerPersonCents;
   if (cap && acc.basis === "person_night") return t("cap.amount", { amount: money(cap, region.currency, t.locale) });
-  if (region.maxNights) return t.plural("cap.nights", region.maxNights);
+  const nightsCap = acc.maxNights ?? region.maxNights;
+  if (nightsCap) return t.plural("cap.nights", nightsCap);
   return null;
 }
 

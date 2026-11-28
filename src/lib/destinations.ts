@@ -8,6 +8,7 @@ const SLUGS: Record<string, string> = {
   "pt-porto": "porto",
   "it-rome": "rome",
   "it-naples": "naples",
+  "it-milan": "milan",
   "gr-all": "greece",
   "mt-all": "malta",
   "at-vienna": "vienna",

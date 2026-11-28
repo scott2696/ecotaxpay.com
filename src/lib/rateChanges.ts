@@ -8,6 +8,18 @@ export const LAST_FULL_CHECK = "2026-11-28";
 
 export const RATE_CHANGES: RateChange[] = [
   {
+    date: "2026-11-28", regionId: "it-milan", kind: "change",
+    text: {
+      en: "New destination: Milan. €9.50 per person per night for B&Bs, guest houses, holiday homes and short-term rentals (since 1 April 2026), falling to €4.80 from 1 January 2027 under Giunta deliberation 1481/2026. Stays from 1 January are calculated at the new rate automatically.",
+      es: "Nuevo destino: Milán. 9,50 € por persona y noche en B&B, casas de huéspedes, casas vacacionales y alquileres de corta estancia (desde el 1 de abril de 2026), que bajan a 4,80 € desde el 1 de enero de 2027 según el acuerdo 1481/2026. Las estancias desde el 1 de enero se calculan con la nueva tarifa automáticamente.",
+      it: "Nuova destinazione: Milano. 9,50 € a persona per notte per B&B, affittacamere, case vacanze e locazioni brevi (dal 1° aprile 2026), ridotti a 4,80 € dal 1° gennaio 2027 con la delibera di Giunta 1481/2026. I soggiorni dal 1° gennaio sono calcolati automaticamente con la nuova tariffa.",
+      fr: "Nouvelle destination : Milan. 9,50 € par personne et par nuit pour les B&B, chambres d'hôtes, maisons de vacances et locations de courte durée (depuis le 1er avril 2026), ramenés à 4,80 € à partir du 1er janvier 2027 (délibération 1481/2026). Les séjours à partir du 1er janvier sont calculés automatiquement au nouveau tarif.",
+      de: "Neues Reiseziel: Mailand. 9,50 € pro Person und Nacht für B&Bs, Pensionen, Ferienwohnungen und Kurzzeitvermietungen (seit 1. April 2026), ab 1. Januar 2027 gesenkt auf 4,80 € (Beschluss 1481/2026). Aufenthalte ab 1. Januar werden automatisch mit dem neuen Satz berechnet.",
+      mt: "Destinazzjoni ġdida: Milan. €9.50 għal kull persuna kull lejl għal B&Bs, guest houses, djar tal-btajjel u kiri għal żmien qasir (mill-1 ta' April 2026), li jinżlu għal €4.80 mill-1 ta' Jannar 2027 (deliberazzjoni 1481/2026). Is-soġġorni mill-1 ta' Jannar jiġu kkalkulati awtomatikament bir-rata l-ġdida.",
+    },
+    source: "https://milano.entrateonline.net/",
+  },
+  {
     date: "2026-11-28", regionId: "it-naples", kind: "change",
     text: {
       en: "New destination: Naples. Official rates since 1 May 2026: €6.00 per person per night for short-term rentals and €5.50 for B&Bs, guest houses and holiday homes, up to 14 nights; guests aged 14 and under are exempt.",

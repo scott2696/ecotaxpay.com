@@ -167,7 +167,7 @@ function buildLines(
 ): Line[] {
   const cur = region.currency;
   const money = (n: number) => formatMoney(n, cur);
-  const taxedNights = Math.min(nights, region.maxNights ?? nights);
+  const taxedNights = Math.min(nights, acc.maxNights ?? region.maxNights ?? nights);
   const nightsWord = (n: number) => `${n} ${n === 1 ? "night" : "nights"}`;
 
   if (acc.basis === "percent") {
