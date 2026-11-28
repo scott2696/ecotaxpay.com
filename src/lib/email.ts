@@ -277,3 +277,36 @@ export async function sendSubscriptionEndedEmail(to: { email: string; name: stri
     console.error(`[email] subscription-ended for ${to.email} failed`, err);
   }
 }
+
+/** A few days before the free trial ends: what happens next, and how to keep the account. */
+export async function sendTrialEndingEmail(host: { email: string; name: string; locale?: string; subscription: { currentPeriodEnd?: string; cardOnFile?: boolean } }) {
+  const from = process.env.EMAIL_FROM;
+  if (!process.env.RESEND_API_KEY || !from) {
+    console.log(`[email] trial-ending for ${host.email} skipped (RESEND_API_KEY / EMAIL_FROM not set)`);
+    return;
+  }
+  const { t } = await getI18n(host.locale ?? "en");
+  const first = host.name.split(/\s+/)[0] || host.name;
+  const when = host.subscription.currentPeriodEnd ? date(host.subscription.currentPeriodEnd, t.locale, { day: "numeric", month: "long", year: "numeric" }) : "";
+  const card = !!host.subscription.cardOnFile;
+  try {
+    await send({
+      from,
+      to: host.email,
+      reply_to: site.supportEmail,
+      subject: t("email.trialSubject", { date: when }),
+      html: renderEmail({
+        lang: t.locale,
+        eyebrow: t("email.trialEyebrow"),
+        title: t("email.trialSubject", { date: when }),
+        preheader: t(card ? "trial.withCard" : "trial.noCard", { date: when }),
+        body: `${para(escape(t("email.hi", { name: first })))}
+          ${para(escape(t(card ? "email.trialCard" : "email.trialNoCard", { date: when })))}
+          ${card ? "" : button(t("trial.addCard"), `${site.baseUrl}/host/account#subscription`)}
+          ${small(escape(t("email.welcomeHelp", { email: site.supportEmail })))}`,
+      }),
+    });
+  } catch (err) {
+    console.error(`[email] trial-ending for ${host.email} failed`, err);
+  }
+}

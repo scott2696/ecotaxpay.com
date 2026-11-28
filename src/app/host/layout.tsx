@@ -8,7 +8,8 @@ import { hasPaymentMethods } from "@/lib/payMethods";
 import { settleDemoSubscription } from "@/lib/billing";
 import { site } from "@/lib/config";
 import { listPayments, updateHost } from "@/lib/store";
-import { logout } from "./account/actions";
+import { logout, openBillingPortal } from "./account/actions";
+import { date } from "@/i18n/translate";
 import { Mark } from "@/components/SiteHeader";
 import HostMenu from "./HostMenu";
 import { SidebarLinks, TabBar, type NavItem } from "./shell/HostNav";
@@ -93,6 +94,22 @@ export default async function HostLayout({ children }: { children: React.ReactNo
             <Link href="/host/account#methods" className="font-semibold underline underline-offset-2">{t("methods.add")}</Link>
           </div>
         )}
+        {host && host.subscription.status === "trialing" && host.subscription.currentPeriodEnd && (() => {
+          const end = host.subscription.currentPeriodEnd!;
+          const days = Math.max(0, Math.ceil((new Date(end).getTime() - Date.now()) / 86400000));
+          const when = date(end, locale, { day: "numeric", month: "long" });
+          return (
+            <div className="border-b border-[var(--line)] bg-white/[0.03] px-4 py-2.5 text-center text-sm">
+              <span className="font-semibold">{t.plural("trial.daysLeft", days)}</span>{" · "}
+              {host.subscription.cardOnFile ? t("trial.withCard", { date: when }) : t("trial.noCard", { date: when })}{" "}
+              {!host.subscription.cardOnFile && !host.subscription.demo && host.subscription.stripeCustomerId && (
+                <form action={openBillingPortal} className="inline">
+                  <button className="font-semibold underline underline-offset-2">{t("trial.addCard")}</button>
+                </form>
+              )}
+            </div>
+          );
+        })()}
         <div className="pb-28 lg:pb-12">{children}</div>
       </div>
 

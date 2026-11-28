@@ -43,7 +43,8 @@ export default async function Subscribe({ searchParams }: { searchParams: Promis
 
       <form action={subscribe} className="space-y-4">
         <PlanPicker plans={plans} defaultValue={sp.plan} />
-        <button className="btn btn-primary btn-lg w-full">{t(ended ? "gate.again" : "gate.continue")}</button>
+        <button className="btn btn-primary btn-lg w-full">{t(ended ? "gate.again" : host.subscription.trialUsed ? "gate.continue" : "gate.startTrial")}</button>
+        {!ended && !host.subscription.trialUsed && <p className="text-center text-xs text-[var(--muted)]">{t("gate.trialNote")}</p>}
       </form>
       <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
         <PayBadges />

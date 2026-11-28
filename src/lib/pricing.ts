@@ -15,6 +15,9 @@ export const planDef = (id: PlanId) => PLANS.find((p) => p.id === id)!;
 /** The monthly price, the reference for "save x%" on longer plans. */
 export const BASE_PRICE_EUR = PLANS[0].eur;
 
+/** Free trial for new accounts: no card needed; without a payment method the subscription ends with it. */
+export const TRIAL_DAYS = 30;
+
 /** Country → currency, for currencies the ECB publishes a reference rate for. Everything else stays in euro. */
 const COUNTRY_CURRENCY: Record<string, string> = {
   US: "USD", PR: "USD", GB: "GBP", CH: "CHF", LI: "CHF", NO: "NOK", SE: "SEK", DK: "DKK", PL: "PLN", CZ: "CZK", HU: "HUF", RO: "RON",

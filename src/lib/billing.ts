@@ -2,7 +2,7 @@
 // Without a Stripe key (demo mode) it is simulated.
 import type Stripe from "stripe";
 import { isDemoMode, site, stripe } from "./config";
-import { visitorPlan, type Plan, type PlanId } from "./pricing";
+import { TRIAL_DAYS, visitorPlan, type Plan, type PlanId } from "./pricing";
 import { getHostBy, updateHost, type Host, type SubscriptionStatus } from "./store";
 import { alertOwner, formatAmount, planText } from "./ownerAlerts";
 import { trackEvent } from "./tracker";
@@ -60,8 +60,11 @@ export async function startSubscription(host: Host, planId: PlanId = "monthly"):
   // Priced in the host's local currency at today's ECB rate; Stripe keeps that amount for the subscription.
   const plan = await visitorPlan("en", planId);
   const price = { currency: plan.currency, amount: plan.amount, months: plan.months };
+  // One free trial per account, for hosts who never had a subscription.
+  const trial = !host.subscription.trialUsed && !host.subscription.stripeSubscriptionId;
   if (isDemoMode()) {
-    await updateHost(host.id, { subscription: { status: "active", demo: true, currentPeriodEnd: addMonths(plan.months), cancelAtPeriodEnd: false, price } });
+    const end = trial ? new Date(Date.now() + TRIAL_DAYS * 86400000).toISOString() : addMonths(plan.months);
+    await updateHost(host.id, { subscription: { status: trial ? "trialing" : "active", demo: true, currentPeriodEnd: end, cancelAtPeriodEnd: false, price, trialUsed: true, cardOnFile: !trial } });
     return "/host/account?subscribed=1";
   }
   const s = stripe()!;
@@ -77,7 +80,12 @@ export async function startSubscription(host: Host, planId: PlanId = "monthly"):
     customer: customerId,
     client_reference_id: host.id,
     line_items: [{ quantity: 1, price: await planPrice(s, plan) }],
-    subscription_data: { metadata: { hostId: host.id, plan: plan.id } },
+    subscription_data: {
+      metadata: { hostId: host.id, plan: plan.id },
+      // Free trial, no card needed: if no payment method is added by the end, the subscription ends.
+      ...(trial ? { trial_period_days: TRIAL_DAYS, trial_settings: { end_behavior: { missing_payment_method: "cancel" as const } } } : {}),
+    },
+    ...(trial ? { payment_method_collection: "if_required" as const } : {}),
     // Proper invoices for business hosts: billing address and (optional) VAT number, saved on the customer.
     billing_address_collection: "auto",
     tax_id_collection: { enabled: true },
@@ -86,7 +94,9 @@ export async function startSubscription(host: Host, planId: PlanId = "monthly"):
     // Shown just above Stripe's Pay button.
     custom_text: {
       submit: {
-        message: `By subscribing you agree to the ${site.name} Terms & Conditions (${site.baseUrl}/terms) and Privacy Policy (${site.baseUrl}/privacy). ${plan.label} ${RENEWS_EN[plan.id]} until you cancel from your Account page.`,
+        message: trial
+          ? `${TRIAL_DAYS} days free, no card needed. Then ${plan.label} ${RENEWS_EN[plan.id]} if you add a payment method; otherwise your account simply closes at the end of the trial. By continuing you agree to the ${site.name} Terms & Conditions (${site.baseUrl}/terms) and Privacy Policy (${site.baseUrl}/privacy).`
+          : `By subscribing you agree to the ${site.name} Terms & Conditions (${site.baseUrl}/terms) and Privacy Policy (${site.baseUrl}/privacy). ${plan.label} ${RENEWS_EN[plan.id]} until you cancel from your Account page.`,
       },
     },
     locale: "auto",
@@ -139,8 +149,10 @@ export async function applySubscription(sub: Stripe.Subscription) {
       stripeCustomerId: customerId,
       stripeSubscriptionId: sub.id,
       cancelAtPeriodEnd: sub.cancel_at_period_end,
-      currentPeriodEnd: periodEnd ? new Date(periodEnd * 1000).toISOString() : undefined,
+      currentPeriodEnd: (sub.status === "trialing" && sub.trial_end ? sub.trial_end : periodEnd) ? new Date((sub.status === "trialing" && sub.trial_end ? sub.trial_end : periodEnd)! * 1000).toISOString() : undefined,
       demo: false,
+      ...(sub.trial_start ? { trialUsed: true } : {}),
+      cardOnFile: !!sub.default_payment_method,
     },
   });
 }
@@ -193,6 +205,9 @@ export async function confirmSubscriptionCheckout(host: Host, sessionId: string)
 /** In demo mode, a cancelled subscription ends once its month is over. */
 export async function settleDemoSubscription(host: Host): Promise<Host> {
   const s = host.subscription;
+  // A demo trial without a card ends like a real one: the subscription stops.
+  if (s.demo && s.status === "trialing" && !s.cardOnFile && s.currentPeriodEnd && s.currentPeriodEnd < new Date().toISOString())
+    return (await updateHost(host.id, { subscription: { status: "canceled" } })) ?? host;
   if (s.demo && s.cancelAtPeriodEnd && s.currentPeriodEnd && s.currentPeriodEnd < new Date().toISOString())
     return (await updateHost(host.id, { subscription: { status: "canceled" } })) ?? host;
   return host;

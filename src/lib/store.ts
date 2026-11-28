@@ -54,6 +54,10 @@ export type Host = {
     demo?: boolean; // simulated (no Stripe key configured)
     /** What this host pays per period, fixed when they subscribed (e.g. €8 every 3 months). Missing months = monthly. */
     price?: { currency: string; amount: number; months?: number };
+    /** The 30-day free trial has been used (one per account). */
+    trialUsed?: boolean;
+    /** Stripe has a card or other payment method on file for the subscription. */
+    cardOnFile?: boolean;
   };
   /** How guests pay this host directly (shown on the guest's payment page). Never via the platform. */
   paymentMethods?: PaymentMethods;

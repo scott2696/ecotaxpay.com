@@ -3,7 +3,7 @@ import { stripe } from "@/lib/config";
 import { applySubscription, recordSubscriptionPayment } from "@/lib/billing";
 import { confirmStripeSession } from "@/lib/payments";
 import { alertOwner, planText } from "@/lib/ownerAlerts";
-import { sendSubscriptionEndedEmail } from "@/lib/email";
+import { sendSubscriptionEndedEmail, sendTrialEndingEmail } from "@/lib/email";
 
 // Stripe → POST /api/webhook
 // Events: checkout.session.completed, checkout.session.async_payment_succeeded,
@@ -56,6 +56,12 @@ export async function POST(req: Request) {
         await alertOwner({ subject: `Payment failed: ${host.name}`, host, lines: ["Stripe could not charge the card and will retry.", plan] });
         if (sub.status === "unpaid") await sendSubscriptionEndedEmail(host); // retries exhausted: account closed
       }
+      break;
+    }
+    // 3 days before a free trial ends: remind the host (and ask for a payment method if none yet).
+    case "customer.subscription.trial_will_end": {
+      const host = await applySubscription(event.data.object);
+      if (host) await sendTrialEndingEmail(host);
       break;
     }
     // A host's subscription was charged (first payment or renewal): report it to the FTD Tracker.
