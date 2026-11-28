@@ -15,6 +15,7 @@ import type { MessageKey } from "@/i18n/messages/en";
 import { getHost, getPayment, getProperty, issuerFor, type Guide, type PaymentMethods, type PaymentRecord, linkCancelled, DOCUMENT_RETENTION_DAYS } from "@/lib/store";
 import GuestCount from "./GuestCount";
 import PayDirect, { type MethodView } from "./PayDirect";
+import ProofUpload from "./ProofUpload";
 import { capFirst, quoteTitle } from "@/lib/quick";
 
 export const dynamic = "force-dynamic";
@@ -115,6 +116,11 @@ export default async function GuestPage({
           {paysOnArrival(p.paidVia) ? t("guest.cashNoted", { name: issuer.name }) : t("guest.reported", { name: issuer.name })}
         </p>
       )}
+      {!paid && p.reportedPaidAt && !paysOnArrival(p.paidVia) && p.status === "pending" && (
+        <section className="panel panel-pad">
+          <ProofUpload paymentId={p.id} initial={(p.proofs ?? []).map(({ id, fileName, size }) => ({ id, fileName, size }))} compact />
+        </section>
+      )}
 
       {askGuests ? (
         <GuestCount id={p.id} minTaxableAge={q.minTaxableAge} />
@@ -163,6 +169,7 @@ export default async function GuestPage({
           askName={!p.guestName}
           initialPhone={p.guestPhone ? `+${p.guestPhone}` : ""}
           documents={docs && docAsk ? { setting: docs.documents as "optional" | "required", ask: docAsk, uploaded, retentionDays: DOCUMENT_RETENTION_DAYS } : null}
+          proofs={(p.proofs ?? []).map(({ id, fileName, size }) => ({ id, fileName, size }))}
         />
       )}
 

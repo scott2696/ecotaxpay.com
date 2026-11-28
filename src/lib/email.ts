@@ -7,7 +7,7 @@ import { getI18n } from "@/i18n/server";
 import { date, money } from "@/i18n/translate";
 import { guideItems, translateGuide } from "./guide";
 import { paymentReference, paysOnArrival, PHONE_APP_NAMES, type PhoneApp } from "./payMethods";
-import { getProperty, issuerFor, updatePayment, type PaymentRecord } from "./store";
+import { getPayment, getProperty, issuerFor, readUpload, updatePayment, type PaymentRecord } from "./store";
 import { bigAmount, button, esc as escape, link as textLink, panel, para, renderEmail, small, steps } from "./emailLayout";
 
 async function send(body: Record<string, unknown>) {
@@ -129,6 +129,19 @@ export async function sendPasswordResetEmail(to: { email: string; name: string; 
   }
 }
 
+/** The guest's proof-of-payment files, as email attachments (max ~20 MB total). */
+async function proofAttachments(p: PaymentRecord) {
+  const out: { filename: string; content: string }[] = [];
+  let total = 0;
+  for (const d of p.proofs ?? []) {
+    const bytes = await readUpload(p.id, d);
+    if (!bytes || total + bytes.length > 20 * 1024 * 1024) continue;
+    total += bytes.length;
+    out.push({ filename: d.fileName, content: bytes.toString("base64") });
+  }
+  return out;
+}
+
 /** Tells the host a guest says they paid (or will pay cash), so they can check and confirm. */
 export async function sendReportedEmail(p: PaymentRecord) {
   const from = process.env.EMAIL_FROM;
@@ -154,8 +167,10 @@ export async function sendReportedEmail(p: PaymentRecord) {
         preheader: t(onArrival ? "email.reportedCashBody" : "email.reportedBody", { name, amount, method, ref: paymentReference(p) }),
         body: `${bigAmount(amount, method || undefined)}
           ${para(escape(t(onArrival ? "email.reportedCashBody" : "email.reportedBody", { name, amount, method, ref: paymentReference(p) })))}
+          ${p.proofs?.length ? para(`📎 ${escape(t("email.proofAttached", { name, count: String(p.proofs.length) }))}`) : ""}
           ${button(t("email.openDashboard"), `${site.baseUrl}/host`)}`,
       }),
+      attachments: await proofAttachments(p),
     });
   } catch (err) {
     console.error(`[email] reported-payment notice failed for ${p.id}`, err);
@@ -195,5 +210,39 @@ export async function sendWelcomeEmail(to: { email: string; name: string; locale
     });
   } catch (err) {
     console.error(`[email] welcome for ${to.email} failed`, err);
+  }
+}
+
+/** The guest added proof of payment after telling the host they paid: send it to the host. */
+export async function sendProofEmail(paymentId: string) {
+  const from = process.env.EMAIL_FROM;
+  const p = await getPayment(paymentId);
+  if (!p) return;
+  const issuer = await issuerFor(p);
+  if (!process.env.RESEND_API_KEY || !from || !issuer.email || !p.proofs?.length) {
+    console.log(`[email] proof notice skipped for ${p.id}`);
+    return;
+  }
+  const { t } = await getI18n(issuer.locale ?? "en");
+  const amount = money(p.quote.totalCents, p.quote.currency, t.locale);
+  const name = p.guestName || p.guestEmail;
+  try {
+    await send({
+      from,
+      to: issuer.email,
+      subject: t("email.proofSubject", { name, amount }),
+      html: renderEmail({
+        lang: t.locale,
+        eyebrow: t("email.eyebrowReported"),
+        title: t("email.proofSubject", { name, amount }),
+        preheader: t("email.proofAttached", { name, count: String(p.proofs.length) }),
+        body: `${bigAmount(amount, t("pay.reference") + " " + paymentReference(p))}
+          ${para(`📎 ${escape(t("email.proofAttached", { name, count: String(p.proofs.length) }))}`)}
+          ${button(t("email.openDashboard"), `${site.baseUrl}/host`)}`,
+      }),
+      attachments: await proofAttachments(p),
+    });
+  } catch (err) {
+    console.error(`[email] proof notice failed for ${p.id}`, err);
   }
 }

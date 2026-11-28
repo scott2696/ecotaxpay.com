@@ -37,6 +37,7 @@ export default function Privacy() {
           <tr><td>Hosts</td><td>Apartments, arrival guides, calendar links, payment links you create</td><td>Providing the Service</td></tr>
           <tr><td>Guests</td><td>Name, email, optional WhatsApp number, stay dates, number and ages of guests, booking reference, language</td><td>Calculating and collecting the tax, sending the receipt and arrival guide</td></tr>
           <tr><td>Guests (only if the Host asks)</td><td>Identity documents such as passport or ID card images</td><td>The Host&apos;s registration or verification obligations</td></tr>
+          <tr><td>Guests (optional)</td><td>Proof of payment the guest chooses to upload, such as a bank-transfer confirmation or app screenshot (may show the guest&apos;s name, bank and account details)</td><td>Helping the Host match and confirm the guest&apos;s payment</td></tr>
           <tr><td>Anyone</td><td>Contact-form messages</td><td>Answering you</td></tr>
           <tr><td>Anyone</td><td>Technical data (IP address, browser) in server logs</td><td>Security and preventing abuse</td></tr>
         </tbody>
@@ -67,6 +68,7 @@ export default function Privacy() {
       <h2>5. How long we keep it</h2>
       <ul>
         <li>Payment records and receipts: as long as tax and accounting law requires (often 5–10 years), then deleted.</li>
+        <li>Proof-of-payment uploads: only the Host can open them; deleted automatically together with identity documents (see below).</li>
         <li>Identity documents: deleted automatically {DOCUMENT_RETENTION_DAYS} days after the guest&apos;s check-out (for links without stay dates, after the link was created). Hosts can delete them sooner at any time. If a Host must keep a copy for longer by law, the Host downloads and keeps it under their own responsibility.</li>
         <li>Host accounts: while active, then up to 12 months after closure (except records we must keep by law).</li>
         <li>Contact messages: up to 24 months.</li>

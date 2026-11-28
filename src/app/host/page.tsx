@@ -127,6 +127,15 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                   <div className="font-medium">{p.guestName || <span className="text-[var(--muted)]">—</span>}</div>
                   {p.propertyName && <div className="text-xs text-[var(--muted)]">{p.propertyName}</div>}
                   <div className="text-xs text-[var(--muted)]">{[p.guestEmail, p.guestPhone && `+${p.guestPhone}`, p.bookingRef].filter(Boolean).join(" · ")}</div>
+                  {p.proofs && p.proofs.length > 0 && (
+                    <div className="mt-1 flex flex-wrap gap-x-2 text-xs">
+                      {p.proofs.map((d) => (
+                        <a key={d.id} href={`/api/host/documents/${p.id}/${d.id}`} target="_blank" className="link inline-flex items-center gap-1 font-medium text-emerald-300">
+                          <Icon name="paperclip" size={12} /> {t("dash.proof")}
+                        </a>
+                      ))}
+                    </div>
+                  )}
                   {p.documents && p.documents.length > 0 && (
                     <div className="mt-1 flex flex-wrap gap-x-2 text-xs">
                       {p.documents.map((d) => (

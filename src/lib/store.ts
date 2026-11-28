@@ -164,6 +164,8 @@ export type PaymentRecord = {
   propertyId?: string;
   propertyName?: string;
   documents?: GuestDocument[];
+  /** The guest's proof of payment (bank-transfer confirmation, screenshot or PDF), for the host to match. */
+  proofs?: GuestDocument[];
   documentsPurgedAt?: string; // ID documents deleted automatically after the retention period
   amountMismatch?: { paidMinor: number; currency: string }; // guest paid a different amount on Stripe
   quote: Quote; // immutable snapshot of the calculation used
@@ -354,33 +356,40 @@ export async function saveProperty(
 
 export const UPLOAD_DIR = path.join(process.cwd(), "data", "uploads");
 
-export async function addDocument(paymentId: string, doc: GuestDocument, bytes: Buffer, maxDocs: number) {
+type FileList_ = "documents" | "proofs";
+
+export async function addDocument(paymentId: string, doc: GuestDocument, bytes: Buffer, maxDocs: number, list: FileList_ = "documents") {
   return withLock(async () => {
     const db = await load();
     const rec = db.payments.find((p) => p.id === paymentId);
     if (!rec) return null;
-    rec.documents ??= [];
-    if (rec.documents.length >= maxDocs) throw new Error("LIMIT");
+    const files = (rec[list] ??= []);
+    if (files.length >= maxDocs) throw new Error("LIMIT");
     const dir = path.join(UPLOAD_DIR, paymentId);
     await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(path.join(dir, doc.storedAs), bytes);
-    rec.documents.push(doc);
+    files.push(doc);
     await save(db);
-    return rec.documents;
+    return files;
   });
 }
 
-export async function removeDocument(paymentId: string, docId: string) {
+export async function removeDocument(paymentId: string, docId: string, list: FileList_ = "documents") {
   return withLock(async () => {
     const db = await load();
     const rec = db.payments.find((p) => p.id === paymentId);
-    const doc = rec?.documents?.find((d) => d.id === docId);
+    const doc = rec?.[list]?.find((d) => d.id === docId);
     if (!rec || !doc) return null;
-    rec.documents = rec.documents!.filter((d) => d.id !== docId);
+    rec[list] = rec[list]!.filter((d) => d.id !== docId);
     await fs.rm(path.join(UPLOAD_DIR, paymentId, doc.storedAs), { force: true });
     await save(db);
-    return rec.documents;
+    return rec[list];
   });
+}
+
+/** Read an uploaded file (ID document or payment proof) of a payment. */
+export async function readUpload(paymentId: string, doc: GuestDocument): Promise<Buffer | null> {
+  return fs.readFile(path.join(UPLOAD_DIR, paymentId, doc.storedAs)).catch(() => null);
 }
 
 export const newDocId = () => newId();
@@ -398,12 +407,13 @@ export async function purgeExpiredDocuments(now = new Date()): Promise<number> {
     const db = await load();
     let deleted = 0;
     for (const rec of db.payments) {
-      if (!rec.documents?.length) continue;
+      if (!rec.documents?.length && !rec.proofs?.length) continue;
       const end = (rec.quote.manual ? rec.createdAt : rec.quote.checkOut || rec.createdAt).slice(0, 10);
       if (end >= cutoff) continue;
       await fs.rm(path.join(UPLOAD_DIR, rec.id), { recursive: true, force: true });
-      deleted += rec.documents.length;
+      deleted += (rec.documents?.length ?? 0) + (rec.proofs?.length ?? 0);
       rec.documents = [];
+      rec.proofs = [];
       rec.documentsPurgedAt = now.toISOString();
     }
     if (deleted) await save(db);

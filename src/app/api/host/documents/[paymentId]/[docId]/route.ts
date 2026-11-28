@@ -10,7 +10,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ payment
   const { paymentId, docId } = await params;
   const payment = await getPayment(paymentId);
   if (!payment || payment.hostId !== host.id) return new Response("Not found", { status: 404 });
-  const doc = payment.documents?.find((d) => d.id === docId);
+  const doc = [...(payment.documents ?? []), ...(payment.proofs ?? [])].find((d) => d.id === docId);
   if (!doc) return new Response("Not found", { status: 404 });
   const bytes = await fs.readFile(path.join(UPLOAD_DIR, paymentId, doc.storedAs)).catch(() => null);
   if (!bytes) return new Response("File missing", { status: 404 });
