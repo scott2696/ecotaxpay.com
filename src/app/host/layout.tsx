@@ -7,7 +7,7 @@ import { currentHost, isSubscribed } from "@/lib/auth";
 import { hasPaymentMethods } from "@/lib/payMethods";
 import { settleDemoSubscription } from "@/lib/billing";
 import { site } from "@/lib/config";
-import { updateHost } from "@/lib/store";
+import { listPayments, updateHost } from "@/lib/store";
 import { logout } from "./account/actions";
 import { Mark } from "@/components/SiteHeader";
 import HostMenu from "./HostMenu";
@@ -26,8 +26,10 @@ export default async function HostLayout({ children }: { children: React.ReactNo
   if (host && host.locale !== locale) await updateHost(host.id, { locale });
   const languages = await languageOptions();
 
+  // Guests who said they paid and wait for the host to check the bank and confirm.
+  const toConfirm = host ? (await listPayments(host.id)).filter((p) => p.status === "pending" && p.reportedPaidAt && !p.removedAt).length : 0;
   const nav: NavItem[] = [
-    { href: "/host", label: t("nav.dashboard"), icon: "dashboard" },
+    { href: "/host", label: t("nav.dashboard"), icon: "dashboard", badge: toConfirm, badgeLabel: t.plural("nav.toConfirm", toConfirm) },
     { href: "/host/properties", label: t("nav.apartments"), icon: "building" },
     { href: "/host/rates", label: t("nav.rates"), icon: "globe" },
     { href: "/host/account", label: t("nav.account"), icon: "user" },

@@ -65,6 +65,7 @@ export default function CardWalletTip({ hasLink }: { hasLink: boolean }) {
             <li>{t("cardTip.step3")}</li>
           </ol>
           <p className="mt-4 rounded-lg bg-[var(--bg)] p-3 text-xs text-[var(--muted)]">{t("cardTip.note")}</p>
+          <p className="mt-2 rounded-lg bg-[var(--bg)] p-3 text-xs text-[var(--muted)]">{t("cardTip.free")}</p>
           <div className="mt-5 text-end">
             <button type="button" onClick={() => dialog.current?.close()} className="btn btn-primary">
               {t("cardTip.ok")}

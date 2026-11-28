@@ -111,7 +111,6 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
     return [...m].map(([cur, v]) => fm(v, cur)).join(" + ") || fm(0);
   };
   const taxTotal = sumBy((q) => q.taxCents);
-  const feeTotal = sumBy((q) => q.feeCents);
 
   const byRegion = new Map<string, { cents: number; currency: string }>();
   for (const p of paid) {
@@ -363,7 +362,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
         <Stat icon="check" label={t("dash.stat.paid")} value={String(paid.length)} />
         <Stat icon="clock" label={t("dash.stat.awaiting")} value={String(payments.length - paid.length)} />
         <Stat icon="coins" label={t("dash.stat.tax")} value={taxTotal} />
-        <Stat icon="receipt" label={t("dash.stat.fees")} value={feeTotal} />
+        <Stat icon="clock" label={t("dash.stat.toConfirm")} value={String(payments.filter((x) => x.status === "pending" && x.reportedPaidAt).length)} />
       </div>
 
       <div className="mb-10 grid grid-cols-1 gap-6 xl:grid-cols-3">

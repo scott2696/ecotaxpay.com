@@ -40,6 +40,7 @@ export default async function Destinations() {
         ))}
       </ul>
       <p className="mt-8 text-center text-sm text-[var(--muted)]">{t("dest.index.other")}</p>
+      <p className="mt-3 flex flex-wrap items-center justify-center gap-x-2 text-center text-sm text-[var(--muted)]"><Icon name="shield" size={14} /> {t("changes.promiseShort")} <Link href="/destinations/changes" className="link">{t("changes.link")}</Link></p>
     </PageShell>
   );
 }

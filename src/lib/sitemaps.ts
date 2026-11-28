@@ -4,6 +4,7 @@ import { LEGAL_UPDATED } from "@/components/LegalPage";
 import { absolute } from "./seo";
 import { isPublicPath, STATIC_LANGS, STATIC_SITE } from "./urls";
 import { DESTINATIONS, destinationPath } from "./destinations";
+import { LAST_FULL_CHECK } from "./rateChanges";
 
 type Freq = "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
 export type SitemapPage = { path: string; priority: number; changefreq: Freq; updated: string };
@@ -20,6 +21,7 @@ export const SITEMAPS: Record<string, SitemapPage[]> = {
   ],
   destination: [
     { path: "/destinations", priority: 0.8, changefreq: "monthly", updated: DESTINATIONS.map((d) => d.region.verifiedOn).sort().at(-1)! },
+    { path: "/destinations/changes", priority: 0.6, changefreq: "weekly", updated: LAST_FULL_CHECK },
     ...DESTINATIONS.map((d) => ({ path: destinationPath(d), priority: 0.7, changefreq: "monthly" as const, updated: d.region.verifiedOn })),
   ],
   legal: [

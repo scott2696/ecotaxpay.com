@@ -25,7 +25,7 @@ export default async function SiteFooter() {
         </div>
         {cols.map(([title, links]) => (
           <nav key={title} aria-label={title}>
-            <h2 className="text-sm font-semibold">{title}</h2>
+            <p className="text-sm font-semibold">{title}</p>
             <ul className="mt-3 space-y-2 text-sm">
               {links.map(([href, label]) => (
                 <li key={href}>

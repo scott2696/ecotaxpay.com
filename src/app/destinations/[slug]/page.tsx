@@ -152,6 +152,7 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
               <li key={s}><a href={s} target="_blank" rel="noreferrer noopener" className="link break-all">{s.replace(/^https?:\/\//, "")}</a></li>
             ))}
           </ul>
+          <p className="mt-3 flex flex-wrap items-center gap-x-2 text-xs"><Icon name="shield" size={12} /> {t("changes.promiseShort")} <Link href="/destinations/changes" className="link">{t("changes.link")}</Link></p>
           <p className="mt-3 text-xs">{t("dest.disclaimer")}</p>
         </section>
 

@@ -16,7 +16,7 @@ const PORT = 3999;
 const LANGS = ["en", "es", "it", "fr", "de", "mt"];
 // Destination pages: one per built-in destination (slugs from src/lib/destinations.ts).
 const DESTINATION_SLUGS = [...readFileSync("src/lib/destinations.ts", "utf8").matchAll(/"[a-z]{2}-[a-z-]+": "([a-z-]+)"/g)].map((m) => m[1]);
-const PAGES = ["/", "/about", "/contact", "/terms", "/privacy", "/cookies", "/sitemap", "/destinations", ...DESTINATION_SLUGS.map((s) => `/destinations/${s}`)];
+const PAGES = ["/", "/about", "/contact", "/terms", "/privacy", "/cookies", "/sitemap", "/destinations", "/destinations/changes", ...DESTINATION_SLUGS.map((s) => `/destinations/${s}`)];
 const XML = ["/sitemap.xml", "/page-sitemap.xml", "/destination-sitemap.xml", "/legal-sitemap.xml", "/robots.txt"];
 
 const env = {

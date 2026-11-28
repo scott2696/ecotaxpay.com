@@ -4,7 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon, { type IconName } from "@/components/Icon";
 
-export type NavItem = { href: string; label: string; icon: IconName };
+export type NavItem = { href: string; label: string; icon: IconName; /** Waiting count shown as a badge (e.g. payments to confirm). */ badge?: number; badgeLabel?: string };
+
+const Badge = ({ n, label, className = "" }: { n?: number; label?: string; className?: string }) =>
+  n ? <span aria-label={label} title={label} className={`inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-[image:var(--silver)] px-1.5 text-[0.6875rem] font-bold leading-5 text-[#0a0a0b] ${className}`}>{n > 99 ? "99+" : n}</span> : null;
 
 /** "/host" is only active on the dashboard itself; the others also cover their sub-pages. */
 const isActive = (pathname: string, href: string) => (href === "/host" ? pathname === "/host" : pathname.startsWith(href));
@@ -28,6 +31,7 @@ export function SidebarLinks({ items }: { items: NavItem[] }) {
               {on && <span aria-hidden className="absolute -start-3 top-2 bottom-2 w-[3px] rounded-full bg-[image:var(--silver)]" />}
               <Icon name={i.icon} size={17} className={on ? "" : "opacity-80 group-hover:opacity-100"} />
               {i.label}
+              <Badge n={i.badge} label={i.badgeLabel} className="ms-auto" />
             </Link>
           </li>
         );
@@ -49,7 +53,10 @@ export function TabBar({ items, create }: { items: NavItem[]; create: NavItem })
         aria-current={on ? "page" : undefined}
         className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-1 py-2 text-[0.6875rem] font-medium transition-colors ${on ? "text-[var(--ink)]" : "text-[var(--muted)]"}`}
       >
-        <Icon name={i.icon} size={20} strokeWidth={on ? 2 : 1.75} />
+        <span className="relative">
+          <Icon name={i.icon} size={20} strokeWidth={on ? 2 : 1.75} />
+          <Badge n={i.badge} label={i.badgeLabel} className="absolute -end-3 -top-2" />
+        </span>
         <span className="max-w-full truncate px-1">{i.label}</span>
       </Link>
     );
