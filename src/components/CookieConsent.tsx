@@ -23,7 +23,17 @@ function loadChat() {
   const property = process.env.NEXT_PUBLIC_TAWK_PROPERTY_ID;
   const widget = process.env.NEXT_PUBLIC_TAWK_WIDGET_ID || "default";
   if (!property || document.getElementById("tawk-to")) return;
-  (window as unknown as { Tawk_API?: object; Tawk_LoadStart?: Date }).Tawk_API ??= {};
+  const w = window as unknown as { Tawk_API?: { customStyle?: object } };
+  w.Tawk_API ??= {};
+  // Phones: lift the bubble above the app's bottom menu (and the site's sticky button) so it never covers "Account".
+  // (A narrow desktop window or tablet also shows the bottom menu, below 1024px.)
+  const lift = window.innerWidth < 1024 ? 96 : 20;
+  w.Tawk_API.customStyle = {
+    visibility: {
+      desktop: { position: "br", xOffset: 20, yOffset: lift },
+      mobile: { position: "br", xOffset: 12, yOffset: 96 },
+    },
+  };
   (window as unknown as { Tawk_LoadStart?: Date }).Tawk_LoadStart = new Date();
   const s = document.createElement("script");
   s.id = "tawk-to";

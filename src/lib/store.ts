@@ -44,6 +44,8 @@ export type Host = {
   guestPolicy?: string; // cancellation & refund policy shown to guests
   /** Automatic confirmation: the host's own Stripe account notifies us when a guest pays their Payment Link. */
   stripeHook?: { id: string; secret?: string /* encrypted */; connectedAt?: string; lastEventAt?: string; lastResult?: string };
+  /** Automatic confirmation, one click: the host's Stripe account linked with "Connect with Stripe" (read access to their payments only; money still goes to them). */
+  stripeConnect?: { accountId: string; name?: string; connectedAt: string; lastEventAt?: string; lastResult?: string };
   createdAt: string;
   subscription: {
     status: SubscriptionStatus;

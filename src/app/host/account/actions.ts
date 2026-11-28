@@ -1,5 +1,8 @@
 "use server";
 
+import { stripe } from "@/lib/config";
+import { connectClientId } from "@/lib/stripeConnect";
+
 import { sealSecret } from "@/lib/stripeHook";
 import { revalidatePath } from "next/cache";
 import type { SaveResult } from "./MethodsForm";
@@ -156,6 +159,16 @@ export async function saveStripeHook(form: FormData) {
 export async function disconnectStripeHook() {
   const host = await requireHost();
   if (host.stripeHook) await updateHost(host.id, { stripeHook: { id: host.stripeHook.id } });
+  revalidatePath("/host/account");
+  redirect("/host/account#auto-confirm");
+}
+
+/** "Connect with Stripe": unlink the host's Stripe account (Stripe stops sending us their events). */
+export async function disconnectStripeConnect() {
+  const host = await requireHost();
+  const acct = host.stripeConnect?.accountId;
+  if (acct && stripe() && connectClientId()) await stripe()!.oauth.deauthorize({ client_id: connectClientId(), stripe_user_id: acct }).catch(() => undefined);
+  await updateHost(host.id, { stripeConnect: undefined });
   revalidatePath("/host/account");
   redirect("/host/account#auto-confirm");
 }

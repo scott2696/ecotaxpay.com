@@ -11,9 +11,10 @@ import PayBadges, { BRAND_NAMES, CARD_BRANDS, MethodLogo } from "@/components/Pa
 import type { CardBrandId } from "@/lib/store";
 import { formatPlan, visitorPlans } from "@/lib/pricing";
 import PlanPicker from "@/components/PlanPicker";
-import { cancel, changePassword, disconnectStripeHook, openBillingPortal, resume, saveProfile, savePaymentMethods, saveStripeHook, subscribe } from "./actions";
+import { cancel, changePassword, disconnectStripeHook, disconnectStripeConnect, openBillingPortal, resume, saveProfile, savePaymentMethods, saveStripeHook, subscribe } from "./actions";
 import { newHookId } from "@/lib/stripeHook";
 import CopyText from "@/components/CopyText";
+import { connectAvailable } from "@/lib/stripeConnect";
 
 /** Opens the host's own Stripe on "Add event destination" with the two payment events already ticked. */
 const STRIPE_HOOK_LINK = "https://dashboard.stripe.com/workbench/webhooks/create?events=checkout.session.completed%2Ccheckout.session.async_payment_succeeded";
@@ -65,6 +66,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
     await updateHost(host.id, { stripeHook: hook });
   }
   const hookUrl = `${site.baseUrl}/api/hooks/stripe/${hook.id}`;
+  const conn = host.stripeConnect;
 
   return (
     <PageBody>
@@ -258,10 +260,31 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           icon="zap"
           title={t("hook.title")}
           sub={t("hook.sub")}
-          aside={<span className={`pill ${hook?.secret ? "pill-success" : "pill-neutral"}`}>{hook?.secret ? t("hook.on") : t("hook.off")}</span>}
+          aside={<span className={`pill ${hook?.secret || conn ? "pill-success" : "pill-neutral"}`}>{hook?.secret || conn ? t("hook.on") : t("hook.off")}</span>}
         />
         {sp.hookSaved && <p className="note note-success mt-4">{t("hook.saved")}</p>}
         {sp.hookError && <p className="note note-danger mt-4">{t("hook.invalid")}</p>}
+        {sp.stripeConnect === "ok" && <p className="note note-success mt-4">{t("hook.saved")}</p>}
+        {sp.stripeConnect === "error" && <p className="note note-danger mt-4">{t("connect.error")}</p>}
+        {sp.stripeConnect === "taken" && <p className="note note-danger mt-4">{t("connect.taken")}</p>}
+        {conn ? (
+          <div className="mt-4 space-y-3 text-sm">
+            <p className="flex items-center gap-2 font-medium"><Icon name="check" size={15} /> {t("connect.linked", { name: conn.name || conn.accountId })}</p>
+            <p className="text-[var(--muted)]">
+              {conn.lastEventAt ? t("hook.lastEvent", { date: fmt(conn.lastEventAt), result: conn.lastResult ?? "" }) : t("hook.waiting")}
+            </p>
+            <form action={disconnectStripeConnect}>
+              <button className="btn btn-quiet btn-sm">{t("hook.disconnect")}</button>
+            </form>
+          </div>
+        ) : connectAvailable() && !hook?.secret ? (
+          <div className="mt-5">
+            <a href="/api/stripe/connect/start" className="btn btn-primary btn-lg">
+              <Icon name="zap" size={16} /> {t("connect.button")}
+            </a>
+            <p className="mt-2 text-xs text-[var(--muted)]">{t("connect.hint")}</p>
+            <details className="mt-5 text-sm">
+              <summary className="cursor-pointer text-[var(--muted)] underline underline-offset-4">{t("connect.manual")}</summary>
         {hook?.secret ? (
           <div className="mt-4 space-y-3 text-sm">
             <p className="text-[var(--muted)]">
@@ -289,6 +312,40 @@ export default async function Account({ searchParams }: { searchParams: Promise<
               </form>
             </li>
           </ol>
+        )}
+            </details>
+          </div>
+        ) : (
+          <>
+        {hook?.secret ? (
+          <div className="mt-4 space-y-3 text-sm">
+            <p className="text-[var(--muted)]">
+              {hook.lastEventAt ? t("hook.lastEvent", { date: fmt(hook.lastEventAt), result: hook.lastResult ?? "" }) : t("hook.waiting")}
+            </p>
+            <form action={disconnectStripeHook}>
+              <button className="btn btn-quiet btn-sm">{t("hook.disconnect")}</button>
+            </form>
+          </div>
+        ) : (
+          <ol className="mt-5 list-decimal space-y-4 ps-5 text-sm">
+            <li>
+              {t("hook.step1")}
+              <a href={STRIPE_HOOK_LINK} target="_blank" rel="noreferrer noopener" className="btn btn-secondary btn-sm mt-2 flex w-fit">
+                {t("hook.openStripe")} <Icon name="external" size={13} />
+              </a>
+            </li>
+            <li>{t("hook.step2")}<CopyText value={hookUrl} /></li>
+            <li>{t("hook.step3")}</li>
+            <li>
+              {t("hook.step4")}
+              <form action={saveStripeHook} className="mt-2 flex flex-wrap gap-2">
+                <input name="whsec" className="input max-w-sm flex-1 font-mono text-sm" placeholder="whsec_…" autoComplete="off" spellCheck={false} required />
+                <button className="btn btn-primary">{t("hook.connect")}</button>
+              </form>
+            </li>
+          </ol>
+        )}
+          </>
         )}
         <p className="mt-4 flex gap-2 text-xs text-[var(--muted)]"><Icon name="shield" size={13} className="mt-px" /> {t("hook.safety")}</p>
       </section>
