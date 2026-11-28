@@ -3,10 +3,12 @@ import JsonLd from "@/components/JsonLd";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/home/Hero";
+import { CtaBand, registerHref } from "@/components/cta/Cta";
 import { AfterPayment, FAQ_IDS, Faq, Features, FinalCta, Global, Pricing } from "@/components/home/Sections";
 import Showcase from "@/components/home/Showcase";
 import { Accuracy, Audience, Comparison, DestinationCards, Problem } from "@/components/home/MoreSections";
 import StickyCta from "@/components/home/StickyCta";
+import { DESTINATIONS } from "@/lib/destinations";
 import type { MessageKey } from "@/i18n/messages/en";
 import { getI18n } from "@/i18n/server";
 import { currentHost } from "@/lib/auth";
@@ -16,7 +18,7 @@ import { site } from "@/lib/config";
 import { graph, LANGUAGES, pageMeta, pageSchema, siteSchema } from "@/lib/seo";
 import { PLATFORMS } from "@/lib/platforms";
 import { COUNTRIES } from "@/lib/taxRules";
-import { appHref } from "@/lib/urls";
+import { appHref, publicHref } from "@/lib/urls";
 import { visitorPlans } from "@/lib/pricing";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -34,7 +36,7 @@ export default async function Home() {
   const primary = host ? { href: appHref("/host"), label: t("home.toDashboard") } : { href: appHref("/register"), label: t("home.start") };
 
   // Product + FAQ structured data (the FAQ text matches what's shown on the page).
-  const faqText = (id: string) => (id === "cancel" ? [1, 2, 3].map((n) => k(`cancel.step${n}`).replace(/\*\*/g, "")).join(" ") : k(`home.faq.${id}.a`));
+  const faqText = (id: string) => (id === "cancel" ? [1, 2, 3].map((n) => k(`cancel.step${n}`).replace(/\*\*/g, "")).join(" ") : t(`home.faq.${id}.a` as MessageKey, { count: DESTINATIONS.length }));
   const schema = graph(siteSchema(), pageSchema("WebPage", "/", t("home.metaTitle", { brand: site.name }), t("home.metaDescription"), locale), [
     {
       "@type": "SoftwareApplication",
@@ -99,7 +101,22 @@ export default async function Home() {
         <Comparison t={t} price={plan.label} />
         <Global t={t} />
         <Pricing t={t} href={primary.href} cta={primary.label} plan={plan} plans={await visitorPlans(locale)} />
-        <Faq t={t} />
+        <Faq
+          t={t}
+          count={DESTINATIONS.length}
+          contactHref={publicHref("/contact")}
+          cta={
+            <CtaBand
+              eyebrow={t("cta.eyebrow")}
+              title={t("faq.cta.title")}
+              body={t("faq.cta.body")}
+              chips={[t("cta.chip.exact"), t("cta.chip.direct"), t("cta.chip.langs"), t("cta.chip.receipt")]}
+              primary={{ label: t("home.start"), href: registerHref("home-faq") }}
+              secondary={{ label: t("home.how"), href: "#how" }}
+              note={t("gate.trialNote")}
+            />
+          }
+        />
         <FinalCta t={t} href={primary.href} cta={primary.label} />
       </main>
       {!host && <StickyCta href={primary.href} label={primary.label} note={t("gate.trialNote")} />}

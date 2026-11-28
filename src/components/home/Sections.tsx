@@ -208,27 +208,80 @@ export function Pricing({ t, href, cta, plan, plans = [] }: { t: T; href: string
   );
 }
 
-export const FAQ_IDS = ["cost", "airbnb", "quick", "who", "pay", "where", "rateChange", "filing", "calendars", "cancel", "contract"] as const;
+// Homepage FAQ. Questions chosen from Ahrefs question data per market (e.g. "what is tourist tax",
+// "was ist Kurtaxe", "chi paga la tassa di soggiorno", "da che età", "si paga in contanti",
+// "qui est exonéré") plus what hosts ask about the product. Facts: MTA, eco-contribution.com and the
+// city councils' own pages (see each destination's sources).
+export const FAQ_TAX_IDS = ["what", "whoCollects", "calc", "kids", "cap", "malta", "platforms", "cash", "missed", "mistakes"] as const;
+export const FAQ_APP_IDS = ["about", "howWorks", "pay", "quick", "where", "rateChange", "filing", "calendars", "cost", "contract", "cancel"] as const;
+export const FAQ_IDS = [...FAQ_TAX_IDS, ...FAQ_APP_IDS] as const;
 
-export function Faq({ t }: { t: T }) {
+function FaqItem({ t, id, count }: { t: T; id: string; count: number }) {
   return (
-    <section id="faq" className="mx-auto max-w-4xl scroll-mt-20 px-5 py-28 sm:px-8 lg:py-36" aria-labelledby="faq-title">
-      <Eyebrow>{t("home.nav.faq")}</Eyebrow>
-      <h2 id="faq-title" data-reveal className="mt-6 text-[clamp(2.2rem,4.5vw,3.8rem)] font-semibold tracking-[-0.045em] text-silver">{t("home.faqTitle")}</h2>
-      <div className="mt-12 border-t border-[var(--line)]">
-        {FAQ_IDS.map((id) => (
-          <details key={id} className="group border-b border-[var(--line)]" open={id === "cancel" || id === "quick"}>
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-7 text-lg font-medium tracking-tight sm:text-xl">
-              {k(t, `home.faq.${id}.q`)}
-              <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--line-strong)] transition-transform duration-500 group-open:rotate-45" aria-hidden>
-                <span className="absolute h-px w-3 bg-[var(--ink)]" />
-                <span className="absolute h-3 w-px bg-[var(--ink)]" />
-              </span>
-            </summary>
-            <div className="max-w-2xl pb-8 leading-relaxed text-[var(--muted)]">{id === "cancel" ? <CancelGuide /> : k(t, `home.faq.${id}.a`)}</div>
-          </details>
-        ))}
+    <details className="faq-item group rounded-[20px] border border-transparent transition-colors open:border-[var(--line)] open:bg-white/[0.025]">
+      <summary className="flex cursor-pointer list-none items-start justify-between gap-5 px-4 py-5 text-[17px] font-medium leading-snug tracking-tight sm:px-5 sm:text-lg [&::-webkit-details-marker]:hidden">
+        <span>{k(t, `home.faq.${id}.q`)}</span>
+        <span className="relative mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--line-strong)] transition-transform duration-500 group-open:rotate-45 group-open:bg-[image:var(--silver)] group-open:text-[#0a0a0b]" aria-hidden>
+          <span className="absolute h-px w-3 bg-current" />
+          <span className="absolute h-3 w-px bg-current" />
+        </span>
+      </summary>
+      <div className="max-w-2xl px-4 pb-6 leading-relaxed text-[var(--muted)] sm:px-5">
+        {id === "cancel" ? <CancelGuide /> : k(t, `home.faq.${id}.a`, { count })}
       </div>
+    </details>
+  );
+}
+
+export function Faq({ t, count, contactHref, cta }: { t: T; count: number; contactHref: string; cta: React.ReactNode }) {
+  const groups = [
+    { id: "faq-tax", title: t("faq.group.tax"), ids: FAQ_TAX_IDS },
+    { id: "faq-app", title: t("faq.group.app"), ids: FAQ_APP_IDS },
+  ];
+  return (
+    <section id="faq" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-28 sm:px-8 lg:py-36" aria-labelledby="faq-title">
+      <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <Eyebrow>{t("faq.eyebrow")}</Eyebrow>
+          <h2 id="faq-title" data-reveal className="mt-6 text-[clamp(2.2rem,4.2vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-silver">{t("home.faqTitle")}</h2>
+          <p data-reveal className="mt-5 max-w-md leading-relaxed text-[var(--muted)]">{t("faq.intro")}</p>
+          <nav aria-label={t("home.nav.faq")} className="mt-7 flex flex-wrap gap-2">
+            {groups.map((g) => (
+              <a key={g.id} href={`#${g.id}`} className="inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] px-4 py-2 text-sm font-medium transition-colors hover:bg-white/[0.06]">
+                {g.title} <span className="rounded-full bg-white/[0.08] px-2 py-0.5 text-xs tabular-nums text-[var(--muted)]">{g.ids.length}</span>
+              </a>
+            ))}
+          </nav>
+          {/* Visual by Higgsfield (Soul v2), in the site's black-and-silver palette. */}
+          <div data-reveal className="lit relative mt-8 hidden overflow-hidden rounded-[24px] lg:block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/media/cta/faq.jpg" alt="" aria-hidden loading="lazy" decoding="async" className="h-72 w-full object-cover object-center opacity-90" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(8,8,10,0.96))]" aria-hidden />
+            <div className="absolute inset-x-0 bottom-0 p-6">
+              <p className="font-semibold">{t("faq.more")}</p>
+              <p className="mt-1 text-sm text-[var(--muted)]">{t("faq.moreText")}</p>
+              <Link href={contactHref} className="btn-ghost mt-4 h-10 px-5 text-sm">{t("nav.contact")} <Arrow /></Link>
+            </div>
+          </div>
+        </div>
+        <div>
+          {groups.map((g) => (
+            <div key={g.id} id={g.id} className="scroll-mt-24 [&+&]:mt-14">
+              <h3 className="flex items-center gap-3 px-4 text-[13px] font-medium uppercase tracking-[0.22em] text-[var(--muted)] sm:px-5">
+                {g.title} <span className="h-px flex-1 bg-[var(--line)]" aria-hidden />
+              </h3>
+              <div className="mt-3 space-y-1">
+                {g.ids.map((id) => <FaqItem key={id} t={t} id={id} count={count} />)}
+              </div>
+            </div>
+          ))}
+          <p className="mt-8 px-4 text-xs leading-relaxed text-[var(--muted)] sm:px-5">{t("faq.disclaimer")}</p>
+          <div className="lg:hidden">
+            <Link href={contactHref} className="btn-ghost mt-6 h-11 w-full justify-center text-sm">{t("faq.more")} {t("nav.contact")}</Link>
+          </div>
+        </div>
+      </div>
+      {cta}
     </section>
   );
 }
