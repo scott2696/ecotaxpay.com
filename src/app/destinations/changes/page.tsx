@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
+import { CtaBand, howHref, registerHref } from "@/components/cta/Cta";
 import Icon from "@/components/Icon";
 import { getI18n } from "@/i18n/server";
 import { localPlaceName } from "@/i18n/places";
@@ -62,6 +63,15 @@ export default async function RateChanges() {
           );
         })}
       </ol>
+      <CtaBand
+        eyebrow={t("cta.eyebrow")}
+        title={t("cta.changes.title")}
+        body={t("cta.changes.body")}
+        chips={[t("cta.chip.exact"), t("cta.chip.direct"), t("cta.chip.receipt")]}
+        primary={{ label: t("home.start"), href: registerHref("changes-band") }}
+        secondary={{ label: t("home.how"), href: howHref() }}
+        note={t("gate.trialNote")}
+      />
     </PageShell>
   );
 }

@@ -152,32 +152,32 @@ export function destSeo(slug: string, locale: Locale | string, year: number) {
     en: {
       title: fit(`${kw} ${year}: ${alt} rates & calculator`, `${kw} ${year}: rates, exemptions & calculator`),
       desc: `${kw} ${year}: current rates, who pays, exemptions and caps, with official sources and a free calculator. Hosts: collect it before arrival.`,
-      rates: `${kwIn} rates for ${year}`, calc: `${kwIn} calculator`, faq: `${kwIn}: questions and answers`, how: `How much is the ${kwIn}?`, cta: `Collect the ${kwIn} without the paperwork`,
+      rates: `${kwIn} rates for ${year}`, calc: `${kwIn} calculator`, faq: `${kwIn}: questions and answers`, how: `How much is the ${kwIn}?`, cta: `Collect the ${kwIn} without the paperwork`, collect: `How do hosts collect the ${kwIn}?`,
     },
     de: {
       title: fit(`${kw} ${year}: ${alt}, Sätze & Rechner`, `${kw} ${year}: Sätze, Befreiungen & Rechner`),
       desc: `${kw} ${year}: aktuelle Sätze, wer zahlt, Befreiungen, Obergrenzen, offizielle Quellen und kostenloser Rechner. Für Gastgeber: vorab einziehen.`,
-      rates: `${kwIn}: Sätze ${year}`, calc: `${kwIn} berechnen`, faq: `${kwIn}: häufige Fragen`, how: `Wie hoch ist die ${kwIn}?`, cta: `${kwIn} ohne Papierkram einziehen`,
+      rates: `${kwIn}: Sätze ${year}`, calc: `${kwIn} berechnen`, faq: `${kwIn}: häufige Fragen`, how: `Wie hoch ist die ${kwIn}?`, cta: `${kwIn} ohne Papierkram einziehen`, collect: `Wie ziehen Gastgeber die ${kwIn} ein?`,
     },
     it: {
       title: fit(`${kw} ${year} (${alt}): tariffe e calcolo`, `${kw} ${year}: tariffe, esenzioni e calcolo`),
       desc: `${kw} ${year}: tariffe, chi paga, esenzioni e tetti, con fonti ufficiali e calcolo gratuito. Per gli host: incassala prima dell'arrivo.`,
-      rates: `${kwIn}: tariffe ${year}`, calc: `Calcolo della ${lc(kwIn)}`, faq: `${kwIn}: domande frequenti`, how: `Quanto costa la ${lc(kwIn)}?`, cta: `Riscuoti la ${lc(kwIn)} senza burocrazia`,
+      rates: `${kwIn}: tariffe ${year}`, calc: `Calcolo della ${lc(kwIn)}`, faq: `${kwIn}: domande frequenti`, how: `Quanto costa la ${lc(kwIn)}?`, cta: `Riscuoti la ${lc(kwIn)} senza burocrazia`, collect: `Come riscuotono gli host la ${lc(kwIn)}?`,
     },
     fr: {
       title: fit(`${kw} ${year} (${alt}) : tarifs et calcul`, `${kw} ${year} : tarifs, exonérations et calcul`),
       desc: `${kw} ${year} : tarifs, qui paie, exonérations et plafonds, sources officielles et calculateur gratuit. Hôtes : encaissez-la avant l'arrivée.`,
-      rates: `${kwIn} : tarifs ${year}`, calc: `Calculer la ${lc(kwIn)}`, faq: `${kwIn} : questions fréquentes`, how: `Combien coûte la ${lc(kwIn)} ?`, cta: `Encaissez la ${lc(kwIn)} sans paperasse`,
+      rates: `${kwIn} : tarifs ${year}`, calc: `Calculer la ${lc(kwIn)}`, faq: `${kwIn} : questions fréquentes`, how: `Combien coûte la ${lc(kwIn)} ?`, cta: `Encaissez la ${lc(kwIn)} sans paperasse`, collect: `Comment les hôtes encaissent-ils la ${lc(kwIn)} ?`,
     },
     es: {
       title: fit(`${kw} ${year} (${alt}): tarifas y calculadora`, `${kw} ${year}: tarifas, exenciones y calculadora`),
       desc: `${kw} ${year}: tarifas, quién paga, exenciones y topes, con fuentes oficiales y calculadora gratis. Anfitriones: cóbrala antes de la llegada.`,
-      rates: `${kwIn}: tarifas ${year}`, calc: `Calcular la ${lc(kwIn)}`, faq: `${kwIn}: preguntas frecuentes`, how: `¿Cuánto es la ${lc(kwIn)}?`, cta: `Cobra la ${lc(kwIn)} sin papeleo`,
+      rates: `${kwIn}: tarifas ${year}`, calc: `Calcular la ${lc(kwIn)}`, faq: `${kwIn}: preguntas frecuentes`, how: `¿Cuánto es la ${lc(kwIn)}?`, cta: `Cobra la ${lc(kwIn)} sin papeleo`, collect: `¿Cómo cobran los anfitriones la ${lc(kwIn)}?`,
     },
     mt: {
       title: fit(`${kw} ${year} (${alt}): rati u kalkulatur`, `${kw} ${year}: rati, eżenzjonijiet u kalkulatur`),
       desc: `${kw} ${year}: rati, min iħallas, eżenzjonijiet u limiti, b'sorsi uffiċjali u kalkulatur b'xejn. Għall-ospitanti: iġborha qabel il-wasla.`,
-      rates: `${kwIn}: rati ${year}`, calc: `${kwIn}: kalkulatur`, faq: `${kwIn}: mistoqsijiet frekwenti`, how: `Kemm hi ${lc(kwIn)}?`, cta: `Iġbor ${lc(kwIn)} mingħajr karti`,
+      rates: `${kwIn}: rati ${year}`, calc: `${kwIn}: kalkulatur`, faq: `${kwIn}: mistoqsijiet frekwenti`, how: `Kemm hi ${lc(kwIn)}?`, cta: `Iġbor ${lc(kwIn)} mingħajr karti`, collect: `Kif jiġbru l-ospitanti ${lc(kwIn)}?`,
     },
   }[lang];
   // Fallback when the short form is still long: drop the middle words, keep keyword + year + calculator.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
+import { CtaBand, howHref, registerHref } from "@/components/cta/Cta";
 import { getI18n } from "@/i18n/server";
 import { site } from "@/lib/config";
 import { graph, pageMeta, pageSchema, siteSchema } from "@/lib/seo";
@@ -41,6 +42,15 @@ export default async function Contact() {
           )}
         </aside>
       </div>
+      <CtaBand
+        eyebrow={t("cta.eyebrow")}
+        title={t("cta.contact.title")}
+        body={t("cta.contact.body")}
+        chips={[t("cta.chip.exact"), t("cta.chip.direct"), t("cta.chip.receipt")]}
+        primary={{ label: t("home.start"), href: registerHref("contact-band") }}
+        secondary={{ label: t("home.how"), href: howHref() }}
+        note={t("gate.trialNote")}
+      />
     </PageShell>
   );
 }

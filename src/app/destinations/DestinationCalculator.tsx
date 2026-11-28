@@ -7,7 +7,7 @@ import { calculate, LIMITS, QuoteError } from "@/lib/calc";
 import { describeLine } from "@/lib/format";
 
 /** Try the tax for a stay at this destination (runs in the browser, same rules as the app). */
-export default function DestinationCalculator({ regionId, types, currency }: { regionId: string; types: { id: string; label: string; percent: boolean }[]; currency: string }) {
+export default function DestinationCalculator({ regionId, types, currency, ctaHref }: { regionId: string; types: { id: string; label: string; percent: boolean }[]; currency: string; /** Where "Turn this into a payment link" goes (sign-up). */ ctaHref?: string }) {
   const t = useT();
   const [type, setType] = useState(types[0]?.id ?? "");
   const addDays = (iso: string, n: number) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
@@ -104,6 +104,13 @@ export default function DestinationCalculator({ regionId, types, currency }: { r
               <span className="pb-1 text-sm text-[var(--muted)]">{t("dash.col.total")}</span>
               <span className="amount-hero">{money(result.quote.totalCents, result.quote.currency, t.locale)}</span>
             </div>
+            {/* The moment of highest intent: they just worked out what to collect. */}
+            {ctaHref && result.quote.totalCents > 0 && (
+              <div className="mt-5 border-t border-[var(--line)] pt-4">
+                <a href={ctaHref} className="btn-silver flex h-11 w-full justify-center text-sm">{t("cta.calc.btn")} →</a>
+                <p className="mt-2 text-center text-xs text-[var(--muted)]">{t("cta.calc.body", { amount: money(result.quote.totalCents, result.quote.currency, t.locale) })}</p>
+              </div>
+            )}
           </>
         ) : (
           <p className="mt-4 text-sm text-[var(--muted)]">{t("q.invalid")}</p>

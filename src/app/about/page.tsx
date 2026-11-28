@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageShell from "@/components/PageShell";
+import { CtaBand, FeatureCards, destinationsHref, howHref, registerHref } from "@/components/cta/Cta";
 import { getI18n } from "@/i18n/server";
 import { site } from "@/lib/config";
 import { graph, pageMeta, pageSchema, siteSchema } from "@/lib/seo";
-import { appHref } from "@/lib/urls";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -42,14 +41,23 @@ export default async function About() {
             ))}
           </div>
         </section>
-        <section className="rounded-3xl bg-[var(--soft)] p-8 text-center">
-          <h2 className="text-2xl font-semibold">{t("about.cta.title")}</h2>
-          <p className="mt-2 text-[var(--muted)]">{t("about.cta.body")}</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link href={appHref("/register")} className="rounded-xl bg-[var(--accent)] px-6 py-3 font-semibold text-[var(--on-accent)] hover:brightness-110">{t("home.start")}</Link>
-            <Link href="/contact" className="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-6 py-3 font-medium">{t("nav.contact")}</Link>
-          </div>
-        </section>
+        <FeatureCards
+          heading={t("cta.feat.h")}
+          items={[
+            { img: "card", title: t("cta.feat.pay.t"), body: t("cta.feat.pay.b"), label: t("cta.feat.pay.l"), href: registerHref("about-features") },
+            { img: "key", title: t("cta.feat.key.t"), body: t("cta.feat.key.b"), label: t("cta.feat.key.l"), href: howHref() },
+            { img: "globe", title: t("cta.feat.rates.t"), body: t("cta.feat.rates.b"), label: t("cta.feat.rates.l"), href: destinationsHref() },
+          ]}
+        />
+        <CtaBand
+          eyebrow={t("cta.eyebrow")}
+          title={t("cta.about.title")}
+          body={t("cta.about.body")}
+          chips={[t("cta.chip.exact"), t("cta.chip.direct"), t("cta.chip.langs"), t("cta.chip.receipt")]}
+          primary={{ label: t("home.start"), href: registerHref("about-band") }}
+          secondary={{ label: t("nav.contact"), href: "/contact" }}
+          note={t("gate.trialNote")}
+        />
       </div>
     </PageShell>
   );

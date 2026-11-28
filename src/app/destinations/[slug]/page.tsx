@@ -11,9 +11,10 @@ import { regionNote } from "@/lib/format";
 import { localCountryName, localizeRegion } from "@/i18n/places";
 import { destSeo } from "@/lib/destinationSeo";
 import { graph, pageMeta, pageSchema, pageUrl, siteSchema } from "@/lib/seo";
-import { appHref } from "@/lib/urls";
 import type { AccommodationType } from "@/lib/taxRules";
 import DestinationCalculator from "../DestinationCalculator";
+import { CtaBand, FeatureCards, InlineCta, destinationsHref, howHref, registerHref } from "@/components/cta/Cta";
+import StickyCta from "@/components/home/StickyCta";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -64,7 +65,7 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
     { q: seo?.how ?? t("dest.faq.how.q", { tax: r.taxName }), a: explanation.join(" ") },
     { q: t("dest.faq.children.q"), a: r.minTaxableAge ? t("dest.faq.children.exempt", { age: r.minTaxableAge }) : t("dest.faq.children.notExempt") },
     { q: t("dest.faq.cap.q"), a: anyCap ? t("dest.faq.cap.yes", { cap: anyCap }) : t("dest.faq.cap.no") },
-    { q: t("dest.faq.collect.q", { tax: r.taxName, place }), a: t("dest.faq.collect.a", { tax: r.taxName }) },
+    { q: seo?.collect ?? t("dest.faq.collect.q", { tax: r.taxName, place }), a: t("dest.faq.collect.a", { tax: r.taxName }) },
   ];
 
   const schema = graph(
@@ -117,23 +118,28 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
             </table>
           </div>
           {r.notes && <p className="note note-info mt-4"><Icon name="info" size={16} className="mt-0.5" /> {regionNote(r.id, r.notes, t)}</p>}
+          <div className="mt-6">
+            <InlineCta title={t("cta.inline.title")} body={t("cta.inline.body")} label={t("cta.inline.btn")} href={registerHref(`dest-${d.slug}-rates`)} />
+          </div>
         </section>
 
         <section>
           <h2 className="text-2xl font-semibold tracking-tight">{seo?.calc ?? t("dest.calcHeading")}</h2>
           <p className="mt-2 text-[var(--muted)]">{t("dest.calcSub", { tax: r.taxName })}</p>
           <div className="mt-5">
-            <DestinationCalculator regionId={r.id} currency={r.currency} types={r.accommodationTypes.map((a) => ({ id: a.id, label: t.raw(`a:${a.label}`), percent: a.basis === "percent" }))} />
+            <DestinationCalculator ctaHref={registerHref(`dest-${d.slug}-calc`)} regionId={r.id} currency={r.currency} types={r.accommodationTypes.map((a) => ({ id: a.id, label: t.raw(`a:${a.label}`), percent: a.basis === "percent" }))} />
           </div>
         </section>
 
-        <section className="panel panel-pad flex flex-wrap items-center justify-between gap-5">
-          <div className="max-w-md">
-            <h2 className="text-lg font-semibold">{seo?.cta ?? t("dest.cta.title", { tax: r.taxName })}</h2>
-            <p className="mt-1 text-sm text-[var(--muted)]">{t("dest.cta.text")}</p>
-          </div>
-          <a href={appHref("/register")} className="btn btn-primary btn-lg">{t("home.start")} <Icon name="arrowRight" size={16} /></a>
-        </section>
+        <CtaBand
+          eyebrow={t("cta.eyebrow")}
+          title={seo?.cta ?? t("dest.cta.title", { tax: r.taxName })}
+          body={t("dest.cta.text")}
+          chips={[t("cta.chip.exact"), t("cta.chip.direct"), t("cta.chip.langs"), t("cta.chip.receipt")]}
+          primary={{ label: t("cta.dest.btn"), href: registerHref(`dest-${d.slug}-band`) }}
+          secondary={{ label: t("home.how"), href: howHref() }}
+          note={t("gate.trialNote")}
+        />
 
         <section>
           <h2 className="text-2xl font-semibold tracking-tight">{seo?.faq ?? t("dest.faqHeading")}</h2>
@@ -161,6 +167,15 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
           <p className="mt-3 text-xs">{t("dest.disclaimer")}</p>
         </section>
 
+        <FeatureCards
+          heading={t("cta.feat.h")}
+          items={[
+            { img: "card", title: t("cta.feat.pay.t"), body: t("cta.feat.pay.b"), label: t("cta.feat.pay.l"), href: registerHref(`dest-${d.slug}-features`) },
+            { img: "key", title: t("cta.feat.key.t"), body: t("cta.feat.key.b"), label: t("cta.feat.key.l"), href: howHref() },
+            { img: "globe", title: t("cta.feat.rates.t"), body: t("cta.feat.rates.b"), label: t("cta.feat.rates.l"), href: destinationsHref() },
+          ]}
+        />
+
         <section>
           <h2 className="text-base font-semibold">{t("dest.others")}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -170,6 +185,7 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
           </div>
         </section>
       </div>
+      <StickyCta href={registerHref(`dest-${d.slug}-sticky`)} label={t("cta.dest.btn")} note={t("gate.trialNote")} />
     </PageShell>
   );
 }
