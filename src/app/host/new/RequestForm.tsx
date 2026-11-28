@@ -28,7 +28,11 @@ export type PropertyOption = {
 };
 
 /** Host fills in the stay; the guest only ever sees the resulting payment page. */
-export type Prefill = { propertyId?: string; checkIn?: string; checkOut?: string; bookingRef?: string; guestName?: string };
+export type Prefill = {
+  propertyId?: string; checkIn?: string; checkOut?: string; bookingRef?: string; guestName?: string;
+  /** Editing an unpaid link: its id and the rest of what was entered. */
+  editId?: string; adults?: number; childAges?: number[]; nightlyPrice?: string; guestEmail?: string; guestPhone?: string;
+};
 
 export default function RequestForm({ properties, prefill = {}, templates }: { properties: PropertyOption[]; prefill?: Prefill; templates: GuestTemplates }) {
   const t = useT();
@@ -52,13 +56,13 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
     if (v && checkIn) setCheckOut(addDays(v, Math.max(1, nights)));
     setCheckIn(v);
   }
-  const [adults, setAdults] = useState(2);
+  const [adults, setAdults] = useState(prefill.adults ?? 2);
   // Calendar bookings never include the party size: by default the guest enters it on their page.
-  const [childAges, setChildAges] = useState<number[]>([]);
-  const [nightlyPrice, setNightlyPrice] = useState("");
+  const [childAges, setChildAges] = useState<number[]>(prefill.childAges ?? []);
+  const [nightlyPrice, setNightlyPrice] = useState(prefill.nightlyPrice ?? "");
   const [guestName, setGuestName] = useState(prefill.guestName ?? "");
-  const [guestEmail, setGuestEmail] = useState("");
-  const [guestPhone, setGuestPhone] = useState("");
+  const [guestEmail, setGuestEmail] = useState(prefill.guestEmail ?? "");
+  const [guestPhone, setGuestPhone] = useState(prefill.guestPhone ?? "");
   const [bookingRef, setBookingRef] = useState(prefill.bookingRef ?? "");
 
   const [quote, setQuote] = useState<Quote | null>(null);
@@ -120,9 +124,9 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
     setSubmitError(null);
     try {
       const res = await apiFetch("/api/host/requests", {
-        method: "POST",
+        method: prefill.editId ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...stay, propertyId, guestName, guestEmail, guestPhone, bookingRef }),
+        body: JSON.stringify({ ...stay, propertyId, guestName, guestEmail, guestPhone, bookingRef, id: prefill.editId }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
@@ -162,9 +166,10 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
           checkOut={quote.checkOut}
           propertyName={property.name}
           templates={templates}
+          updated={!!prefill.editId}
         />
         <div className="mt-4 flex gap-3">
-          <button type="button" onClick={reset} className="btn btn-primary">
+          <button type="button" onClick={() => (prefill.editId ? (window.location.href = "/host/new") : reset())} className="btn btn-primary">
             <Icon name="plus" size={15} /> {t("form.another")}
           </button>
           <a href="/host" className="btn btn-secondary">
@@ -330,7 +335,7 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
             disabled={!quote || quote.totalCents === 0 || submitting}
             className="btn btn-primary btn-lg mt-6 w-full disabled:cursor-not-allowed"
           >
-            {submitting ? t("form.creating") : quote && quote.totalCents === 0 ? t("form.noTax") : t("form.createFor", { name: property.name })}
+            {submitting ? t("form.creating") : quote && quote.totalCents === 0 ? t("form.noTax") : prefill.editId ? t("edit.save") : t("form.createFor", { name: property.name })}
           </button>
         </div>
       </aside>

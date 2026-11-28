@@ -22,6 +22,8 @@ export default function SendPanel(props: {
   templates: GuestTemplates;
   /** Quick link: no stay or property, so a shorter message. */
   quick?: boolean;
+  /** Shown after editing an existing link. */
+  updated?: boolean;
 }) {
   const t = useT();
   const { guestName, guestEmail, guestPhone, amount, taxName, checkIn, checkOut, propertyName, templates } = props;
@@ -61,8 +63,8 @@ export default function SendPanel(props: {
       <div className="mb-4 flex items-center gap-3">
         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--soft)] text-[var(--accent)]">✓</span>
         <div>
-          <h2 className="font-semibold">{t("send.ready", { amount })}</h2>
-          <p className="text-sm text-[var(--muted)]">{props.quick ? t("send.forQuick") : t("send.forProperty", { property: propertyName, name: first || t("send.yourGuest") })}</p>
+          <h2 className="font-semibold">{t(props.updated ? "edit.done" : "send.ready", { amount })}</h2>
+          <p className="text-sm text-[var(--muted)]">{props.updated ? t("edit.doneSub") : props.quick ? t("send.forQuick") : t("send.forProperty", { property: propertyName, name: first || t("send.yourGuest") })}</p>
         </div>
       </div>
 

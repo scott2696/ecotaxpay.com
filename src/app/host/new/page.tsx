@@ -3,15 +3,16 @@ import { hasPaymentMethods } from "@/lib/payMethods";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import PageHeader, { PageBody } from "@/components/PageHeader";
-import { listProperties } from "@/lib/store";
+import { getPayment, listProperties } from "@/lib/store";
+import { redirect } from "next/navigation";
 import { seasonsInForce } from "@/lib/explain";
 import { resolveProperty } from "@/lib/resolve";
 import { CURATED } from "@/i18n/config";
 import { getI18n, loadMessages } from "@/i18n/server";
 import { makeT } from "@/i18n/translate";
 import type { GuestTemplates } from "../SendPanel";
-import QuickLinkForm from "./QuickLinkForm";
-import RequestForm, { type PropertyOption } from "./RequestForm";
+import QuickLinkForm, { type QuickEdit } from "./QuickLinkForm";
+import RequestForm, { type Prefill, type PropertyOption } from "./RequestForm";
 import { QUICK_CURRENCIES } from "@/lib/quick";
 
 export const dynamic = "force-dynamic";
@@ -22,9 +23,37 @@ const isDate = (v?: string) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefin
 // Opened from "Upcoming guests" with ?property=&checkin=&checkout=&ref= to prefill an imported booking.
 export default async function NewRequest({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
-  const prefill = { propertyId: sp.property, checkIn: isDate(sp.checkin), checkOut: isDate(sp.checkout), bookingRef: sp.ref?.slice(0, 60), guestName: sp.name?.slice(0, 120) };
-  const quick = sp.quick === "1";
+  let prefill: Prefill = { propertyId: sp.property, checkIn: isDate(sp.checkin), checkOut: isDate(sp.checkout), bookingRef: sp.ref?.slice(0, 60), guestName: sp.name?.slice(0, 120) };
+  let quick = sp.quick === "1";
   const host = await requireHost();
+  // ?edit=<id>: correct an unpaid link. Paid, reported-as-paid or someone else's links can't be edited.
+  let quickEdit: QuickEdit | undefined;
+  let editing: { name: string; amount: string } | undefined;
+  if (sp.edit) {
+    const p = await getPayment(sp.edit);
+    if (!p || p.hostId !== host.id || p.removedAt || p.status !== "pending" || p.reportedPaidAt) redirect("/host");
+    const q = p.quote;
+    editing = { name: p.guestName || p.guestEmail || "", amount: String(q.totalCents) };
+    if (q.manual) {
+      quick = true;
+      quickEdit = { id: p.id, amount: (q.totalCents / 100).toFixed(2), currency: q.currency, description: q.taxName ?? "", guestName: p.guestName };
+    } else {
+      quick = false;
+      prefill = {
+        editId: p.id,
+        propertyId: p.propertyId,
+        checkIn: q.checkIn,
+        checkOut: q.checkOut,
+        bookingRef: p.bookingRef,
+        guestName: p.guestName,
+        guestEmail: p.guestEmail,
+        guestPhone: p.guestPhone ? `+${p.guestPhone}` : "",
+        adults: q.adults,
+        childAges: q.childAges,
+        nightlyPrice: p.nightlyPriceCents ? (p.nightlyPriceCents / 100).toFixed(2) : undefined,
+      };
+    }
+  }
   const { t, plan } = await getI18n();
   // The guest message in every hand-translated language, so the host can write to the guest in theirs.
   const templates: GuestTemplates = Object.fromEntries(
@@ -67,7 +96,7 @@ export default async function NewRequest({ searchParams }: { searchParams: Promi
   });
   return (
     <PageBody>
-      <PageHeader back={{ href: "/host", label: t("nav.dashboard") }} title={t("dash.newLink")} description={t("form.pageSub")} />
+      <PageHeader back={{ href: "/host", label: t("nav.dashboard") }} title={editing ? t("edit.title") : t("dash.newLink")} description={editing ? t("edit.sub") : t("form.pageSub")} />
       {!hasPaymentMethods(host) ? (
         <div className="panel flex flex-col items-center p-10 text-center">
           <span className="icon-chip mb-4"><Icon name="wallet" size={17} /></span>
@@ -77,7 +106,7 @@ export default async function NewRequest({ searchParams }: { searchParams: Promi
         </div>
       ) : (
         <>
-          <nav className="seg mb-6 max-w-full" aria-label={t("dash.newLink")}>
+          {!editing && <nav className="seg mb-6 max-w-full" aria-label={t("dash.newLink")}>
             {[
               { href: "/host/new", label: t("quick.tab.full"), active: !quick, icon: "calendar" as const },
               { href: "/host/new?quick=1", label: t("quick.tab.quick"), active: quick, icon: "zap" as const },
@@ -86,9 +115,9 @@ export default async function NewRequest({ searchParams }: { searchParams: Promi
                 <Icon name={tab.icon} size={15} /> {tab.label}
               </Link>
             ))}
-          </nav>
+          </nav>}
           {quick ? (
-            <QuickLinkForm templates={templates} defaultCurrency={(QUICK_CURRENCIES as readonly string[]).includes(plan.currency) ? plan.currency : "EUR"} />
+            <QuickLinkForm edit={quickEdit} templates={templates} defaultCurrency={(QUICK_CURRENCIES as readonly string[]).includes(plan.currency) ? plan.currency : "EUR"} />
           ) : properties.length ? (
             <RequestForm properties={properties} prefill={prefill} templates={templates} />
           ) : (

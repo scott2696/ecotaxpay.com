@@ -172,7 +172,9 @@ export type PaymentRecord = {
   proofs?: GuestDocument[];
   documentsPurgedAt?: string; // ID documents deleted automatically after the retention period
   amountMismatch?: { paidMinor: number; currency: string }; // guest paid a different amount on Stripe
-  quote: Quote; // immutable snapshot of the calculation used
+  quote: Quote; // snapshot of the calculation used (replaced only if the host edits the unpaid link)
+  /** The host corrected the link before it was paid. */
+  editedAt?: string;
   stripeSessionId?: string;
   stripePaymentIntentId?: string;
   paidAt?: string;

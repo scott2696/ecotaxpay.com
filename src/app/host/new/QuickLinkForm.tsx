@@ -11,12 +11,14 @@ import SendPanel, { type GuestTemplates } from "../SendPanel";
 import { apiFetch, errorText } from "@/lib/api";
 
 /** Quick link: the host types the amount and gets a payment link. Nothing else is required. */
-export default function QuickLinkForm({ templates, defaultCurrency }: { templates: GuestTemplates; defaultCurrency: string }) {
+export type QuickEdit = { id: string; amount: string; currency: string; description: string; guestName: string };
+
+export default function QuickLinkForm({ templates, defaultCurrency, edit }: { templates: GuestTemplates; defaultCurrency: string; edit?: QuickEdit }) {
   const t = useT();
-  const [amount, setAmount] = useState("");
-  const [currency, setCurrency] = useState(defaultCurrency);
-  const [description, setDescription] = useState("");
-  const [guestName, setGuestName] = useState("");
+  const [amount, setAmount] = useState(edit?.amount ?? "");
+  const [currency, setCurrency] = useState(edit?.currency ?? defaultCurrency);
+  const [description, setDescription] = useState(edit?.description ?? "");
+  const [guestName, setGuestName] = useState(edit?.guestName ?? "");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [created, setCreated] = useState<{ url: string } | null>(null);
@@ -24,10 +26,11 @@ export default function QuickLinkForm({ templates, defaultCurrency }: { template
   // Most hosts charge in the same currency every time.
   useEffect(() => {
     try {
+      if (edit) return;
       const last = localStorage.getItem("etp:quickCurrency");
       if (last && (QUICK_CURRENCIES as readonly string[]).includes(last)) setCurrency(last);
     } catch {}
-  }, []);
+  }, [edit]);
 
   const decimals = currencyDecimals(currency); // JPY 0, EUR 2…
   const cents = Math.round(Number(amount.replace(",", ".")) * 100);
@@ -41,9 +44,9 @@ export default function QuickLinkForm({ templates, defaultCurrency }: { template
     setError(null);
     try {
       const res = await apiFetch("/api/host/requests", {
-        method: "POST",
+        method: edit ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ quick: true, amount, currency, description, guestName }),
+        body: JSON.stringify({ quick: true, amount, currency, description, guestName, id: edit?.id }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
@@ -72,11 +75,13 @@ export default function QuickLinkForm({ templates, defaultCurrency }: { template
           propertyName=""
           templates={templates}
           quick
+          updated={!!edit}
         />
         <div className="mt-4 flex gap-3">
           <button
             type="button"
             onClick={() => {
+              if (edit) return void (window.location.href = "/host/new?quick=1");
               setCreated(null);
               setAmount("");
               setDescription("");
@@ -140,7 +145,7 @@ export default function QuickLinkForm({ templates, defaultCurrency }: { template
         disabled={!valid || submitting}
         className="btn btn-primary btn-lg mt-6 w-full disabled:cursor-not-allowed"
       >
-        {submitting ? t("form.creating") : valid ? t("quick.create", { amount: money(cents, currency, t.locale) }) : t("quick.createEmpty")}
+        {submitting ? t("form.creating") : valid && edit ? t("edit.save") : valid ? t("quick.create", { amount: money(cents, currency, t.locale) }) : t("quick.createEmpty")}
       </button>
     </form>
   );

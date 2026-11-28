@@ -208,6 +208,12 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                         email={p.guestEmail || undefined}
                         text={tg(p.locale)("remind.text", { name: p.guestName ? ` ${p.guestName}` : "", amount: fm(p.quote.totalCents, p.quote.currency) })}
                       />
+                      {/* Wrong amount, dates or guests? Correct it: the guest's link stays the same. */}
+                      {!p.reportedPaidAt && (
+                        <a href={`/host/new?edit=${p.id}`} className="btn btn-quiet btn-sm btn-icon" aria-label={t("edit.button")} title={t("edit.button")}>
+                          <Icon name="edit" size={14} />
+                        </a>
+                      )}
                       <span className="md:hidden"><CopyLink path={`/p/${p.id}`} /></span>
                       <span className="max-md:hidden"><CopyLink path={`/p/${p.id}`} compact /></span>
                       {/* Cash / card at check-in: confirm straight away. Transfers and apps: ask to check the bank first. */}
