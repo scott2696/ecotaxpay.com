@@ -2,10 +2,11 @@
 
 import QRCode from "qrcode";
 import { useEffect, useState } from "react";
+import Icon from "@/components/Icon";
 import { useT } from "@/i18n/client";
 
 /** The guest message in each hand-translated language (the host picks the guest's language). */
-export type GuestTemplates = Record<string, { label: string; message: string; subject: string; quickMessage: string; quickMessageAnon: string; defaultTax: string }>;
+export type GuestTemplates = Record<string, { label: string; message: string; subject: string; quickMessage: string; quickMessageAnon: string; defaultTax: string; /** Sign-off: the host's business or own name. */ host?: string }>;
 
 /** Link + ready-to-send message for the guest (copy, WhatsApp, email, QR), in the guest's language. */
 export default function SendPanel(props: {
@@ -31,9 +32,10 @@ export default function SendPanel(props: {
   const first = guestName.trim().split(/\s+/)[0] || "";
   const fmt = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang === "en" ? "en-GB" : lang, { day: "numeric", month: "long", timeZone: "UTC" });
   const tax = taxName || tpl.defaultTax;
+  // No name yet (e.g. a calendar booking): "Hello {name}," becomes "Hello," in every language.
   const fill = (s: string) =>
-    s.replace(/\{(\w+)\}/g, (m, k: string) =>
-      ({ name: first, property: propertyName, from: checkIn && fmt(checkIn), to: checkOut && fmt(checkOut), tax, amount, url } as Record<string, string>)[k] ?? m);
+    (first ? s : s.replace(/ \{name\}/g, "")).replace(/\{(\w+)\}/g, (m, k: string) =>
+      ({ name: first, property: propertyName, from: checkIn && fmt(checkIn), to: checkOut && fmt(checkOut), tax, amount, url, host: tpl.host ?? "" } as Record<string, string>)[k] ?? m).replace(/\n{3,}/g, "\n\n").trim();
   const subject = fill(tpl.subject).replace(/^./, (c) => c.toLocaleUpperCase());
   const message = fill(props.quick ? (first ? tpl.quickMessage : tpl.quickMessageAnon) : tpl.message);
 
@@ -73,25 +75,23 @@ export default function SendPanel(props: {
         </select>
       </label>
 
-      <div className="flex gap-2">
-        <input className="input font-mono text-xs" readOnly value={url} onFocus={(e) => e.target.select()} />
-        <button type="button" onClick={() => copy(url, "link")} className="btn btn-primary shrink-0">
-          {copied === "link" ? t("common.copied") : t("common.copyLink")}
-        </button>
-      </div>
-
-      <div className="mt-5">
+      {/* The ready-to-send message (with the link inside) comes first: copy, paste, done. */}
+      <div>
         <div className="mb-1.5 text-sm font-medium">{t("send.messageTitle")}</div>
-        <textarea readOnly className="input h-auto min-h-28 py-2 text-sm leading-relaxed" value={message} onFocus={(e) => e.target.select()} dir="auto" />
+        <p className="mb-2 text-xs text-[var(--muted)]">{t("send.messageHint")}</p>
+        <textarea readOnly className="input h-auto min-h-56 py-3 text-sm leading-relaxed" value={message} onFocus={(e) => e.target.select()} dir="auto" />
       </div>
-
       <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-        <button type="button" className={btn} onClick={() => copy(message, "msg")}>
-          {copied === "msg" ? t("common.copied") : t("send.copyMessage")}
+        <button type="button" className="btn btn-primary btn-lg sm:col-span-3" onClick={() => copy(message, "msg")}>
+          <Icon name={copied === "msg" ? "check" : "copy"} size={16} /> {copied === "msg" ? t("common.copied") : t("send.copyMessage")}
         </button>
         <a className={btn} href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>
         <a className={btn} href={mailto}>{t("common.email")}</a>
+        <button type="button" className={btn} onClick={() => copy(url, "link")}>
+          {copied === "link" ? t("common.copied") : t("send.copyLinkOnly")}
+        </button>
       </div>
+      <input className="input mt-3 font-mono text-xs text-[var(--muted)]" readOnly value={url} onFocus={(e) => e.target.select()} aria-label={t("common.copyLink")} />
 
       {qr && (
         <div className="mt-5 flex items-center gap-4 rounded-lg bg-[var(--bg)] p-4">

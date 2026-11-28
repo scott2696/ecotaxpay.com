@@ -64,7 +64,7 @@ export async function startSubscription(host: Host, planId: PlanId = "monthly"):
   const trial = !host.subscription.trialUsed && !host.subscription.stripeSubscriptionId;
   if (isDemoMode()) {
     const end = trial ? new Date(Date.now() + TRIAL_DAYS * 86400000).toISOString() : addMonths(plan.months);
-    await updateHost(host.id, { subscription: { status: trial ? "trialing" : "active", demo: true, currentPeriodEnd: end, cancelAtPeriodEnd: false, price, trialUsed: true, cardOnFile: !trial } });
+    await updateHost(host.id, { subscription: { status: trial ? "trialing" : "active", demo: true, currentPeriodEnd: end, cancelAtPeriodEnd: false, price, trialUsed: true, cardOnFile: true } });
     return "/host/account?subscribed=1";
   }
   const s = stripe()!;
@@ -82,10 +82,10 @@ export async function startSubscription(host: Host, planId: PlanId = "monthly"):
     line_items: [{ quantity: 1, price: await planPrice(s, plan) }],
     subscription_data: {
       metadata: { hostId: host.id, plan: plan.id },
-      // Free trial, no card needed: if no payment method is added by the end, the subscription ends.
-      ...(trial ? { trial_period_days: TRIAL_DAYS, trial_settings: { end_behavior: { missing_payment_method: "cancel" as const } } } : {}),
+      // Free trial with the card taken at sign-up: nothing is charged for 30 days, then the plan is
+      // charged automatically unless the host cancels before the trial ends.
+      ...(trial ? { trial_period_days: TRIAL_DAYS } : {}),
     },
-    ...(trial ? { payment_method_collection: "if_required" as const } : {}),
     // Proper invoices for business hosts: billing address and (optional) VAT number, saved on the customer.
     billing_address_collection: "auto",
     tax_id_collection: { enabled: true },
@@ -95,7 +95,7 @@ export async function startSubscription(host: Host, planId: PlanId = "monthly"):
     custom_text: {
       submit: {
         message: trial
-          ? `${TRIAL_DAYS} days free, no card needed. Then ${plan.label} ${RENEWS_EN[plan.id]} if you add a payment method; otherwise your account simply closes at the end of the trial. By continuing you agree to the ${site.name} Terms & Conditions (${site.baseUrl}/terms) and Privacy Policy (${site.baseUrl}/privacy).`
+          ? `${TRIAL_DAYS} days free: nothing is charged today. Unless you cancel before the trial ends, your card is then charged ${plan.label} ${RENEWS_EN[plan.id]} until you cancel from your Account page. By continuing you agree to the ${site.name} Terms & Conditions (${site.baseUrl}/terms) and Privacy Policy (${site.baseUrl}/privacy).`
           : `By subscribing you agree to the ${site.name} Terms & Conditions (${site.baseUrl}/terms) and Privacy Policy (${site.baseUrl}/privacy). ${plan.label} ${RENEWS_EN[plan.id]} until you cancel from your Account page.`,
       },
     },

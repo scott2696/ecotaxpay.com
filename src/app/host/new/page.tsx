@@ -40,6 +40,7 @@ export default async function NewRequest({ searchParams }: { searchParams: Promi
             quickMessage: tt("send.messageQuick"),
             quickMessageAnon: tt("send.messageQuickAnon"),
             defaultTax: tt("quick.defaultTax"),
+            host: host.businessName || host.name,
           },
         ];
       }),
