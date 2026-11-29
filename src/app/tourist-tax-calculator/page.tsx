@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import CopyText from "@/components/CopyText";
-import { CtaBand, howHref, registerHref } from "@/components/cta/Cta";
+import { CtaBand, TopCta, howHref, registerHref } from "@/components/cta/Cta";
 import MultiCalculator from "@/components/tools/MultiCalculator";
-import StickyCta from "@/components/home/StickyCta";
 import { getI18n } from "@/i18n/server";
 import { calcDests } from "@/lib/calcDests";
 import { site } from "@/lib/config";
@@ -31,6 +30,7 @@ export default async function TouristTaxCalculator() {
   );
   return (
     <PageShell title={t("tool.calc.h1", { year })} lead={t("tool.calc.lead", { count: DESTINATIONS.length })} schema={schema}>
+      <TopCta text={t("tool.calc.ctaTitle")} label={t("home.start")} href={registerHref("calculator-top")} />
       <section className="panel panel-pad">
         <MultiCalculator dests={calcDests(t, locale)} ctaHref={registerHref("calculator")} initial="malta" />
       </section>
@@ -47,6 +47,13 @@ export default async function TouristTaxCalculator() {
         </ol>
       </section>
 
+
+      <section id="embed" className="scroll-mt-24">
+        <h2 className="text-2xl font-semibold tracking-tight">{t("tool.embed.h")}</h2>
+        <p className="mt-3 leading-relaxed text-[var(--muted)]">{t("tool.embed.body")}</p>
+        <CopyText value={embed} />
+        <p className="mt-2 text-xs text-[var(--muted)]">{t("tool.embed.hint")}</p>
+      </section>
       <CtaBand
         eyebrow={t("cta.eyebrow")}
         title={t("tool.calc.ctaTitle")}
@@ -56,14 +63,6 @@ export default async function TouristTaxCalculator() {
         secondary={{ label: t("home.how"), href: howHref() }}
         note={t("gate.trialNote")}
       />
-
-      <section id="embed" className="scroll-mt-24">
-        <h2 className="text-2xl font-semibold tracking-tight">{t("tool.embed.h")}</h2>
-        <p className="mt-3 leading-relaxed text-[var(--muted)]">{t("tool.embed.body")}</p>
-        <CopyText value={embed} />
-        <p className="mt-2 text-xs text-[var(--muted)]">{t("tool.embed.hint")}</p>
-      </section>
-      <StickyCta href={registerHref("calculator-sticky")} label={t("home.start")} note={t("gate.trialNote")} />
     </PageShell>
   );
 }

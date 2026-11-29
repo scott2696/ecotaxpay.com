@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
-import { CtaBand, howHref, registerHref } from "@/components/cta/Cta";
-import StickyCta from "@/components/home/StickyCta";
+import { CtaBand, TopCta, howHref, registerHref } from "@/components/cta/Cta";
 import Icon from "@/components/Icon";
 import { getI18n } from "@/i18n/server";
 import { DESTINATIONS, destinationPath, placeName } from "@/lib/destinations";
@@ -26,6 +25,7 @@ export default async function Destinations() {
       lead={t("dest.index.lead", { count: DESTINATIONS.length, year })}
       schema={graph(siteSchema(), pageSchema("WebPage", "/destinations", t("dest.index.h1", { year, count: DESTINATIONS.length }), t("dest.index.metaDescription", { count: DESTINATIONS.length, year }), locale))}
     >
+      <TopCta text={t("cta.index.title")} label={t("home.start")} href={registerHref("index-top")} />
       <h2 className="mb-4 text-2xl font-semibold tracking-tight">{t("dest.index.listHeading", { year })}</h2>
       <ul className="stagger grid grid-cols-1 gap-3 sm:grid-cols-2">
         {DESTINATIONS.map((d0) => ({ ...d0, region: localizeRegion(d0.region, locale) })).map((d) => (
@@ -43,15 +43,6 @@ export default async function Destinations() {
         ))}
       </ul>
       <p className="mt-8 text-center text-sm text-[var(--muted)]">{t("dest.index.other")}</p>
-      <CtaBand
-        eyebrow={t("cta.eyebrow")}
-        title={t("cta.index.title")}
-        body={t("cta.index.body")}
-        chips={[t("cta.chip.exact"), t("cta.chip.direct"), t("cta.chip.langs"), t("cta.chip.receipt")]}
-        primary={{ label: t("home.start"), href: registerHref("index-band") }}
-        secondary={{ label: t("home.how"), href: howHref() }}
-        note={t("gate.trialNote")}
-      />
       {/* What the tax is, who pays and who collects it: answers the "what is…" searches in each language. */}
       <section className="mt-14 grid gap-8 md:grid-cols-2">
         <div>
@@ -68,7 +59,15 @@ export default async function Destinations() {
         </div>
       </section>
       <p className="mt-3 flex flex-wrap items-center justify-center gap-x-2 text-center text-sm text-[var(--muted)]"><Icon name="shield" size={14} /> {t("changes.promiseShort")} <Link href="/destinations/changes" className="link">{t("changes.link")}</Link></p>
-      <StickyCta href={registerHref("index-sticky")} label={t("home.start")} note={t("gate.trialNote")} />
+      <CtaBand
+        eyebrow={t("cta.eyebrow")}
+        title={t("cta.index.title")}
+        body={t("cta.index.body")}
+        chips={[t("cta.chip.exact"), t("cta.chip.direct"), t("cta.chip.langs"), t("cta.chip.receipt")]}
+        primary={{ label: t("home.start"), href: registerHref("index-band") }}
+        secondary={{ label: t("home.how"), href: howHref() }}
+        note={t("gate.trialNote")}
+      />
     </PageShell>
   );
 }

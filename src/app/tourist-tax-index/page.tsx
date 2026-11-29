@@ -3,7 +3,7 @@ import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import CopyText from "@/components/CopyText";
 import Icon from "@/components/Icon";
-import { CtaBand, howHref, registerHref } from "@/components/cta/Cta";
+import { CtaBand, TopCta, howHref, registerHref } from "@/components/cta/Cta";
 import { getI18n } from "@/i18n/server";
 import { localizeRegion } from "@/i18n/places";
 import { date, money } from "@/i18n/translate";
@@ -56,6 +56,7 @@ export default async function TouristTaxIndex() {
 
   return (
     <PageShell title={t("index.h1", { year: INDEX_EDITION })} lead={t("index.lead", { count: rows.length })} schema={schema}>
+      <TopCta text={t("index.ctaTitle")} label={t("home.start")} href={registerHref("index-data-top")} />
       <section className="grid gap-3 sm:grid-cols-3">
         {[
           { label: t("index.k.top"), value: `${name(top)} · ${fmt(top.cents2026, "EUR")}` },
@@ -122,6 +123,7 @@ export default async function TouristTaxIndex() {
         </div>
       </section>
 
+      <p className="text-center text-sm text-[var(--muted)]"><Link href={howHref()} className="link">{t("home.how")}</Link></p>
       <CtaBand
         eyebrow={t("cta.eyebrow")}
         title={t("index.ctaTitle")}
@@ -131,7 +133,6 @@ export default async function TouristTaxIndex() {
         secondary={{ label: t("tool.calc.short"), href: "/tourist-tax-calculator" }}
         note={t("gate.trialNote")}
       />
-      <p className="text-center text-sm text-[var(--muted)]"><Link href={howHref()} className="link">{t("home.how")}</Link></p>
     </PageShell>
   );
 }

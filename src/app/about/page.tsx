@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import { DESTINATIONS } from "@/lib/destinations";
-import { CtaBand, FeatureCards, destinationsHref, howHref, registerHref } from "@/components/cta/Cta";
+import { CtaBand, FeatureCards, TopCta, destinationsHref, howHref, registerHref } from "@/components/cta/Cta";
 import { getI18n } from "@/i18n/server";
 import { site } from "@/lib/config";
 import { graph, pageMeta, pageSchema, siteSchema } from "@/lib/seo";
@@ -22,6 +22,7 @@ export default async function About() {
       lead={t("about.lead")}
       schema={graph(siteSchema(), pageSchema("AboutPage", "/about", t("about.title"), t("about.metaDescription"), locale))}
     >
+      <TopCta text={t("cta.about.title")} label={t("home.start")} href={registerHref("about-top")} />
       <div className="space-y-12">
         <section>
           <h2 className="text-2xl font-semibold">{t("about.why.title")}</h2>

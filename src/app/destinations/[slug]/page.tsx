@@ -16,8 +16,7 @@ import type { AccommodationType } from "@/lib/taxRules";
 import DestinationCalculator from "../DestinationCalculator";
 import CountryHub from "./CountryHub";
 import { HUBS, hubBySlug, hubDestinations, hubForCountry } from "@/lib/hubs";
-import { CtaBand, FeatureCards, InlineCta, destinationsHref, howHref, registerHref } from "@/components/cta/Cta";
-import StickyCta from "@/components/home/StickyCta";
+import { CtaBand, FeatureCards, TopCta, destinationsHref, howHref, registerHref } from "@/components/cta/Cta";
 import { GUIDE_LINKS, GUIDE_SLUGS, guidePath } from "@/lib/maltaGuides";
 
 export const dynamicParams = false;
@@ -124,6 +123,8 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
           <span>{c.flag} {place}</span>
         </nav>
 
+        <TopCta text={t("cta.inline.title")} label={t("cta.dest.btn")} href={registerHref(`dest-${d.slug}-top`)} />
+
         <section aria-labelledby="key-facts" className="lit rounded-[22px] p-5 sm:p-6">
           <h2 id="key-facts" className="text-xs font-medium uppercase tracking-[0.22em] text-[var(--muted)]">{t("dest.facts.h")}</h2>
           <p className="mt-3 text-lg font-semibold leading-snug">
@@ -177,9 +178,6 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
             </table>
           </div>
           {r.notes && <p className="note note-info mt-4"><Icon name="info" size={16} className="mt-0.5" /> {regionNote(r.id, r.notes, t)}</p>}
-          <div className="mt-6">
-            <InlineCta title={t("cta.inline.title")} body={t("cta.inline.body")} label={t("cta.inline.btn")} href={registerHref(`dest-${d.slug}-rates`)} />
-          </div>
         </section>
 
         <section>
@@ -189,16 +187,6 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
             <DestinationCalculator ctaHref={registerHref(`dest-${d.slug}-calc`)} regionId={r.id} currency={r.currency} types={r.accommodationTypes.map((a) => ({ id: a.id, label: t.raw(`a:${a.label}`), percent: a.basis === "percent" }))} />
           </div>
         </section>
-
-        <CtaBand
-          eyebrow={t("cta.eyebrow")}
-          title={seo?.cta ?? t("dest.cta.title", { tax: r.taxName })}
-          body={t("dest.cta.text")}
-          chips={[t("cta.chip.exact"), t("cta.chip.direct"), t("cta.chip.langs"), t("cta.chip.receipt")]}
-          primary={{ label: t("cta.dest.btn"), href: registerHref(`dest-${d.slug}-band`) }}
-          secondary={{ label: t("home.how"), href: howHref() }}
-          note={t("gate.trialNote")}
-        />
 
         <section>
           <h2 className="text-2xl font-semibold tracking-tight">{seo?.faq ?? t("dest.faqHeading")}</h2>
@@ -226,6 +214,15 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
           <p className="mt-3 text-xs">{t("dest.disclaimer")}</p>
         </section>
 
+        <section>
+          <h2 className="text-base font-semibold">{t("dest.others")}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {DESTINATIONS.filter((o) => o.slug !== d.slug).map((o) => (
+              <Link key={o.slug} href={destinationPath(o)} className="btn btn-secondary btn-sm">{o.country.flag} {destSeo(o.slug, locale, year)?.kwIn ?? placeName(localizeRegion(o.region, locale))}</Link>
+            ))}
+          </div>
+        </section>
+
         <FeatureCards
           heading={t("cta.feat.h")}
           items={[
@@ -235,16 +232,16 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
           ]}
         />
 
-        <section>
-          <h2 className="text-base font-semibold">{t("dest.others")}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {DESTINATIONS.filter((o) => o.slug !== d.slug).map((o) => (
-              <Link key={o.slug} href={destinationPath(o)} className="btn btn-secondary btn-sm">{o.country.flag} {destSeo(o.slug, locale, year)?.kwIn ?? placeName(localizeRegion(o.region, locale))}</Link>
-            ))}
-          </div>
-        </section>
+        <CtaBand
+          eyebrow={t("cta.eyebrow")}
+          title={seo?.cta ?? t("dest.cta.title", { tax: r.taxName })}
+          body={t("dest.cta.text")}
+          chips={[t("cta.chip.exact"), t("cta.chip.direct"), t("cta.chip.langs"), t("cta.chip.receipt")]}
+          primary={{ label: t("cta.dest.btn"), href: registerHref(`dest-${d.slug}-band`) }}
+          secondary={{ label: t("home.how"), href: howHref() }}
+          note={t("gate.trialNote")}
+        />
       </div>
-      <StickyCta href={registerHref(`dest-${d.slug}-sticky`)} label={t("cta.dest.btn")} note={t("gate.trialNote")} />
     </PageShell>
   );
 }

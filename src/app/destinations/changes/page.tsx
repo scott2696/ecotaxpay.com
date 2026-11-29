@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
-import { CtaBand, howHref, registerHref } from "@/components/cta/Cta";
+import { CtaBand, TopCta, howHref, registerHref } from "@/components/cta/Cta";
 import Icon from "@/components/Icon";
 import { getI18n } from "@/i18n/server";
 import { localPlaceName } from "@/i18n/places";
@@ -33,6 +33,7 @@ export default async function RateChanges() {
       lead={t("changes.lead")}
       schema={graph(siteSchema(), pageSchema("WebPage", "/destinations/changes", t("changes.title"), t("changes.metaDescription"), locale))}
     >
+      <TopCta text={t("cta.changes.title")} label={t("home.start")} href={registerHref("changes-top")} />
       <section className="panel panel-pad mb-8">
         <h2 className="flex items-center gap-2 text-lg font-semibold"><Icon name="shield" size={18} /> {t("changes.promiseTitle")}</h2>
         <p className="mt-2 text-[var(--muted)]">{t("changes.promise", { email: site.supportEmail })}</p>

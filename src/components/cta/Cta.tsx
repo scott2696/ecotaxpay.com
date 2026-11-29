@@ -43,6 +43,16 @@ export function CtaBand({
 }
 
 /** Slim contextual nudge inside content (e.g. right after a rates table). */
+/** One small call to action under the page title of information pages (the big ones sit at the bottom). */
+export function TopCta({ text, label, href }: { text: string; label: string; href: string }) {
+  return (
+    <aside className="mb-10 flex flex-col items-start gap-2 rounded-2xl border border-[var(--line)] bg-white/[0.025] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:rounded-full sm:py-2 sm:ps-5 sm:pe-2">
+      <p className="text-[13px] leading-snug text-[var(--ink)]/80 sm:text-sm">{text}</p>
+      <a href={href} className="btn-silver h-8 shrink-0 px-3.5 text-[12.5px] sm:h-9 sm:px-4 sm:text-[13px]">{label} <Icon name="arrowRight" size={13} /></a>
+    </aside>
+  );
+}
+
 export function InlineCta({ title, body, label, href }: { title: string; body: string; label: string; href: string }) {
   return (
     <aside className="lit flex flex-col gap-4 rounded-[22px] p-5 sm:flex-row sm:items-center sm:p-6">

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageShell from "@/components/PageShell";
-import { CtaBand, registerHref } from "@/components/cta/Cta";
+import { CtaBand, TopCta, registerHref } from "@/components/cta/Cta";
 import { getI18n } from "@/i18n/server";
 import { date } from "@/i18n/translate";
 import { site } from "@/lib/config";
@@ -78,7 +78,9 @@ export default async function MaltaGuide({ params }: Props) {
         {mt ? "Iċċekkjat" : "Checked"} {checked} · {mt ? "sorsi uffiċjali hawn taħt" : "official sources below"}
       </p>
 
-      <article className="mt-10 space-y-12">
+      <div className="mt-8"><TopCta text={g.cta.title} label={t("home.start")} href={registerHref(`malta-${slug}-top`)} /></div>
+
+      <article className="space-y-12">
         {g.sections.map((s) => (
           <section key={s.h2}>
             <h2 className="text-2xl font-semibold tracking-tight">{s.h2}</h2>
@@ -112,16 +114,6 @@ export default async function MaltaGuide({ params }: Props) {
         </section>
       </article>
 
-      <CtaBand
-        eyebrow={t("cta.eyebrow")}
-        title={g.cta.title}
-        body={g.cta.body}
-        chips={[t("cta.chip.exact"), t("cta.chip.direct"), t("cta.chip.langs"), t("cta.chip.receipt")]}
-        primary={{ label: t("home.start"), href: registerHref(`malta-${slug}`) }}
-        secondary={{ label: mt ? "Il-gwida tal-eco tax ta' Malta" : "Malta eco tax guide", href: maltaHref }}
-        note={t("gate.trialNote")}
-      />
-
       <section className="mt-12 grid gap-8 sm:grid-cols-2">
         <div>
           <h2 className="text-lg font-semibold">{mt ? "Gwidi oħra għall-hosts f'Malta" : "More guides for Malta hosts"}</h2>
@@ -141,6 +133,16 @@ export default async function MaltaGuide({ params }: Props) {
           <p className="mt-3 text-xs text-[var(--muted)]">{t("faq.disclaimer")}</p>
         </div>
       </section>
+
+      <CtaBand
+        eyebrow={t("cta.eyebrow")}
+        title={g.cta.title}
+        body={g.cta.body}
+        chips={[t("cta.chip.exact"), t("cta.chip.direct"), t("cta.chip.langs"), t("cta.chip.receipt")]}
+        primary={{ label: t("home.start"), href: registerHref(`malta-${slug}`) }}
+        secondary={{ label: mt ? "Il-gwida tal-eco tax ta' Malta" : "Malta eco tax guide", href: maltaHref }}
+        note={t("gate.trialNote")}
+      />
     </PageShell>
   );
 }

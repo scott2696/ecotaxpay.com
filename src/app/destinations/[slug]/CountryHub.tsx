@@ -1,8 +1,7 @@
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import Icon from "@/components/Icon";
-import StickyCta from "@/components/home/StickyCta";
-import { CtaBand, howHref, registerHref } from "@/components/cta/Cta";
+import { CtaBand, TopCta, howHref, registerHref } from "@/components/cta/Cta";
 import MultiCalculator from "@/components/tools/MultiCalculator";
 import { getI18n } from "@/i18n/server";
 import { localCountryName, localizeRegion } from "@/i18n/places";
@@ -45,6 +44,7 @@ export default async function CountryHub({ hub }: { hub: Hub }) {
         <Icon name="chevronRight" size={13} />
         <span>{hub.country.flag} {country}</span>
       </nav>
+      <TopCta text={t("hub.ctaTitle", { country })} label={t("home.start")} href={registerHref(`hub-${hub.slug}-top`)} />
       <section>
         <h2 className="text-2xl font-semibold tracking-tight">{t("hub.ratesH", { country, year })}</h2>
         <div className="panel mt-4 overflow-x-auto">
@@ -76,6 +76,9 @@ export default async function CountryHub({ hub }: { hub: Hub }) {
           <MultiCalculator dests={calc} ctaHref={registerHref(`hub-${hub.slug}-calc`)} initial={calc[0]?.slug} />
         </div>
       </section>
+      <p className="text-sm text-[var(--muted)]">
+        <Link href="/tourist-tax-calculator" className="link">{t("tool.calc.short")}</Link> · <Link href="/tourist-tax-index" className="link">{t("index.link")}</Link> · <Link href="/destinations" className="link">{t("tool.calc.allRates")}</Link>
+      </p>
       <CtaBand
         eyebrow={t("cta.eyebrow")}
         title={t("hub.ctaTitle", { country })}
@@ -85,10 +88,6 @@ export default async function CountryHub({ hub }: { hub: Hub }) {
         secondary={{ label: t("home.how"), href: howHref() }}
         note={t("gate.trialNote")}
       />
-      <p className="text-sm text-[var(--muted)]">
-        <Link href="/tourist-tax-calculator" className="link">{t("tool.calc.short")}</Link> · <Link href="/tourist-tax-index" className="link">{t("index.link")}</Link> · <Link href="/destinations" className="link">{t("tool.calc.allRates")}</Link>
-      </p>
-      <StickyCta href={registerHref(`hub-${hub.slug}-sticky`)} label={t("home.start")} note={t("gate.trialNote")} />
     </PageShell>
   );
 }
