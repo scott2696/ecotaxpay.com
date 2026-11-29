@@ -8,6 +8,8 @@ import { AfterPayment, FAQ_IDS, Faq, Features, FinalCta, Global, Pricing } from 
 import Showcase from "@/components/home/Showcase";
 import { Accuracy, Audience, Comparison, DestinationCards, Problem } from "@/components/home/MoreSections";
 import StickyCta from "@/components/home/StickyCta";
+import { Malta2027, MaltaAudience, MaltaCalculator, MaltaComparison, MaltaCompliance, maltaCopyFor, MaltaFacts, MaltaFaq, MaltaGuests, MaltaProblem, MaltaTrust } from "@/components/home/Malta";
+import { isMaltaHome } from "@/lib/maltaHome";
 import { DESTINATIONS } from "@/lib/destinations";
 import type { MessageKey } from "@/i18n/messages/en";
 import { getI18n } from "@/i18n/server";
@@ -22,8 +24,9 @@ import { appHref, publicHref } from "@/lib/urls";
 import { visitorPlans } from "@/lib/pricing";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getI18n();
-  const meta = pageMeta("/", t("home.metaTitle", { brand: site.name }), t("home.metaDescription"));
+  const { t, locale, plan } = await getI18n();
+  const m = isMaltaHome(locale) ? maltaCopyFor(t, plan.label).meta : null;
+  const meta = pageMeta("/", m?.title ?? t("home.metaTitle", { brand: site.name }), m?.desc ?? t("home.metaDescription"));
   return { ...meta, openGraph: { ...meta.openGraph, images: [{ url: "/media/og.jpg", width: 1200, height: 630 }] } };
 }
 
@@ -31,13 +34,15 @@ export default async function Home() {
   const host = await currentHost();
   const { t, locale, plan } = await getI18n();
   // Sample stay for the visitor's country (?country=ES previews another one).
-  const card = demoCard(await visitorCountry(), t);
+  // English and Maltese homepages are Malta-first (approved blueprint, 29 Nov 2026); the others stay Europe-first.
+  const malta = isMaltaHome(locale) ? maltaCopyFor(t, plan.label) : null;
+  const card = demoCard(malta ? "MT" : await visitorCountry(), t);
   const k = (key: string) => t(key as MessageKey);
   const primary = host ? { href: appHref("/host"), label: t("home.toDashboard") } : { href: appHref("/register"), label: t("home.start") };
 
   // Product + FAQ structured data (the FAQ text matches what's shown on the page).
   const faqText = (id: string) => (id === "cancel" ? [1, 2, 3].map((n) => k(`cancel.step${n}`).replace(/\*\*/g, "")).join(" ") : t(`home.faq.${id}.a` as MessageKey, { count: DESTINATIONS.length }));
-  const schema = graph(siteSchema(), pageSchema("WebPage", "/", t("home.metaTitle", { brand: site.name }), t("home.metaDescription"), locale), [
+  const schema = graph(siteSchema(), pageSchema("WebPage", "/", malta?.meta.title ?? t("home.metaTitle", { brand: site.name }), malta?.meta.desc ?? t("home.metaDescription"), locale), [
     {
       "@type": "SoftwareApplication",
       "@id": `${site.baseUrl}/#app`,
@@ -45,7 +50,7 @@ export default async function Home() {
       applicationCategory: "BusinessApplication",
       applicationSubCategory: "Tourist tax collection for holiday rentals",
       operatingSystem: "Web browser (desktop and mobile)",
-      description: t("home.metaDescription"),
+      description: malta?.meta.desc ?? t("home.metaDescription"),
       url: site.baseUrl,
       image: `${site.baseUrl}/media/og.jpg`,
       screenshot: `${site.baseUrl}/media/og.jpg`,
@@ -81,44 +86,70 @@ export default async function Home() {
     },
     {
       "@type": "FAQPage",
-      mainEntity: FAQ_IDS.map((id) => ({ "@type": "Question", name: k(`home.faq.${id}.q`), acceptedAnswer: { "@type": "Answer", text: faqText(id) } })),
+      mainEntity: malta
+        ? malta.faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } }))
+        : FAQ_IDS.map((id) => ({ "@type": "Question", name: k(`home.faq.${id}.q`), acceptedAnswer: { "@type": "Answer", text: faqText(id) } })),
     },
   ]);
+
+  const faqCta = (
+    <CtaBand
+      eyebrow={t("cta.eyebrow")}
+      title={t("faq.cta.title")}
+      body={t("faq.cta.body")}
+      chips={[t("cta.chip.exact"), t("cta.chip.direct"), t("cta.chip.langs"), t("cta.chip.receipt")]}
+      primary={{ label: t("home.start"), href: registerHref("home-faq") }}
+      secondary={{ label: t("home.how"), href: "#how" }}
+      note={t("gate.trialNote")}
+    />
+  );
 
   return (
     <div className="bg-[var(--bg)]">
       <JsonLd data={schema} />
       <SiteHeader />
-      <main>
-        <Hero card={card} />
-        <Problem t={t} />
-        <Showcase demo={card} />
-        <AfterPayment t={t} demo={card} />
-        <Accuracy t={t} />
-        <DestinationCards t={t} />
-        <Features t={t} demo={card} />
-        <Audience t={t} />
-        <Comparison t={t} price={plan.label} />
-        <Global t={t} />
-        <Pricing t={t} href={primary.href} cta={primary.label} plan={plan} plans={await visitorPlans(locale)} />
-        <Faq
-          t={t}
-          count={DESTINATIONS.length}
-          contactHref={publicHref("/contact")}
-          cta={
-            <CtaBand
-              eyebrow={t("cta.eyebrow")}
-              title={t("faq.cta.title")}
-              body={t("faq.cta.body")}
-              chips={[t("cta.chip.exact"), t("cta.chip.direct"), t("cta.chip.langs"), t("cta.chip.receipt")]}
-              primary={{ label: t("home.start"), href: registerHref("home-faq") }}
-              secondary={{ label: t("home.how"), href: "#how" }}
-              note={t("gate.trialNote")}
-            />
-          }
-        />
-        <FinalCta t={t} href={primary.href} cta={primary.label} />
-      </main>
+      {malta ? (
+        <main>
+          <Hero card={card} copy={{ ...malta.hero, secondary: { label: malta.hero.secondary, href: "#after-title" } }} />
+          <MaltaFacts c={malta} />
+          <MaltaProblem c={malta} />
+          <Showcase demo={card} title={[malta.how.title1, malta.how.title2]} />
+          <AfterPayment t={t} demo={card} title={[malta.sees.title1, malta.sees.title2]} />
+          <MaltaCalculator c={malta} t={t} />
+          <Malta2027 c={malta} />
+          <MaltaAudience c={malta} t={t} />
+          <Features t={t} demo={card} title={[malta.features.title1, malta.features.title2]} />
+          <MaltaComparison c={malta} />
+          <Pricing t={t} href={primary.href} cta={primary.label} plan={plan} plans={await visitorPlans(locale)} title={[malta.pricing.title1, malta.pricing.title2]} />
+          <MaltaCompliance c={malta} />
+          <MaltaTrust c={malta} />
+          <MaltaGuests c={malta} />
+          <MaltaFaq c={malta} t={t} cta={faqCta} />
+          <DestinationCards t={t} title={malta.beyond.title} body={malta.beyond.body} />
+          <FinalCta t={t} href={primary.href} cta={primary.label} copy={malta.final} />
+        </main>
+      ) : (
+        <main>
+          <Hero card={card} />
+          <Problem t={t} />
+          <Showcase demo={card} />
+          <AfterPayment t={t} demo={card} />
+          <Accuracy t={t} />
+          <DestinationCards t={t} />
+          <Features t={t} demo={card} />
+          <Audience t={t} />
+          <Comparison t={t} price={plan.label} />
+          <Global t={t} />
+          <Pricing t={t} href={primary.href} cta={primary.label} plan={plan} plans={await visitorPlans(locale)} />
+          <Faq
+            t={t}
+            count={DESTINATIONS.length}
+            contactHref={publicHref("/contact")}
+            cta={faqCta}
+          />
+          <FinalCta t={t} href={primary.href} cta={primary.label} />
+        </main>
+      )}
       {!host && <StickyCta href={primary.href} label={primary.label} note={t("gate.trialNote")} />}
       <SiteFooter />
     </div>

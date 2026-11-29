@@ -19,7 +19,7 @@ const Eyebrow = ({ children }: { children: React.ReactNode }) => (
 );
 
 /** Features: an asymmetric, lit grid instead of identical cards. */
-export function Features({ t, demo }: { t: T; demo: DemoCard }) {
+export function Features({ t, demo, title }: { t: T; demo: DemoCard; title?: [string, string] }) {
   // Visitors outside the eurozone see their own destination first, and only percentage rates, never euro amounts.
   const eur = (cents: number) => money(cents, "EUR", t.locale);
   const pct = (n: number) => `${n.toLocaleString(t.locale)}%`;
@@ -37,7 +37,7 @@ export function Features({ t, demo }: { t: T; demo: DemoCard }) {
     <section className="mx-auto max-w-7xl px-5 py-28 sm:px-8 lg:py-40" aria-labelledby="features-title">
       <Eyebrow>{t("home.featuresTitle")}</Eyebrow>
       <h2 id="features-title" data-reveal className="mt-6 max-w-3xl text-[clamp(2.2rem,4.6vw,4rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
-        <span className="text-silver">{t("feat.title1")}</span> <span className="font-serif-italic text-silver-soft">{t("feat.title2")}</span>
+        <span className="text-silver">{title?.[0] ?? t("feat.title1")}</span> <span className="font-serif-italic text-silver-soft">{title?.[1] ?? t("feat.title2")}</span>
       </h2>
 
       <div className="mt-16 grid gap-4 md:grid-cols-6">
@@ -126,7 +126,7 @@ export function Global({ t }: { t: T }) {
 
 const INCLUDED = ["apartments", "links", "calendars", "receipts", "export"] as const;
 
-export function Pricing({ t, href, cta, plan, plans = [] }: { t: T; href: string; cta: string; plan: Plan; plans?: Plan[] }) {
+export function Pricing({ t, href, cta, plan, plans = [], title }: { t: T; href: string; cta: string; plan: Plan; plans?: Plan[]; title?: [string, string] }) {
   // Split "$3.30" / "3,30 €" into symbol and number, so the number can be set large.
   const parts = new Intl.NumberFormat(t.locale === "en" ? "en-GB" : t.locale, {
     style: "currency",
@@ -145,7 +145,7 @@ export function Pricing({ t, href, cta, plan, plans = [] }: { t: T; href: string
         <div>
           <Eyebrow>{t("home.nav.pricing")}</Eyebrow>
           <h2 id="pricing-title" data-reveal className="mt-6 text-[clamp(2.4rem,5vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
-            <span className="text-silver">{t("price.title1")}</span> <span className="font-serif-italic text-silver-soft">{t("price.title2")}</span>
+            <span className="text-silver">{title?.[0] ?? t("price.title1")}</span> <span className="font-serif-italic text-silver-soft">{title?.[1] ?? t("price.title2")}</span>
           </h2>
           <p data-reveal className="mt-6 max-w-md text-lg text-[var(--muted)]">{t("home.pricingNote")}</p>
           <p data-reveal className="mt-4 max-w-md text-[var(--muted)]">{t("price.useCase")}</p>
@@ -287,7 +287,7 @@ export function Faq({ t, count, contactHref, cta }: { t: T; count: number; conta
 }
 
 /** Closing call to action over the black-marble corridor. */
-export function FinalCta({ t, href, cta }: { t: T; href: string; cta: string }) {
+export function FinalCta({ t, href, cta, copy }: { t: T; href: string; cta: string; copy?: { title1: string; title2: string; body: string } }) {
   return (
     <section className="grain relative isolate overflow-hidden" aria-labelledby="final-title">
       <picture>
@@ -297,10 +297,10 @@ export function FinalCta({ t, href, cta }: { t: T; href: string; cta: string }) 
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[var(--bg)] via-[rgba(5,5,6,0.35)] to-[var(--bg)]" />
       <div className="mx-auto flex min-h-[80vh] max-w-5xl flex-col items-center justify-center px-5 py-32 text-center">
         <h2 id="final-title" data-reveal className="text-[clamp(2.8rem,8vw,7rem)] font-semibold leading-[0.95] tracking-[-0.055em]">
-          <span className="block text-silver">{t("final.title1")}</span>
-          <span className="block font-serif-italic text-silver-soft">{t("final.title2")}</span>
+          <span className="block text-silver">{copy?.title1 ?? t("final.title1")}</span>
+          <span className="block font-serif-italic text-silver-soft">{copy?.title2 ?? t("final.title2")}</span>
         </h2>
-        <p data-reveal className="mt-8 max-w-lg text-lg text-[var(--muted)]">{t("final.body")}</p>
+        <p data-reveal className="mt-8 max-w-lg text-lg text-[var(--muted)]">{copy?.body ?? t("final.body")}</p>
         <div data-reveal className="mt-10 flex flex-wrap justify-center gap-3">
           <Link href={href} className="btn-silver h-14 px-8 text-[15px]">{cta} <Arrow /></Link>
           <Link href="/contact" className="btn-ghost h-14 px-7 text-[15px]">{t("nav.contact")}</Link>
@@ -311,13 +311,13 @@ export function FinalCta({ t, href, cta }: { t: T; href: string; cta: string }) 
 }
 
 /** After payment: the three things every guest receives automatically. */
-export function AfterPayment({ t, demo: d }: { t: T; demo: DemoCard }) {
+export function AfterPayment({ t, demo: d, title }: { t: T; demo: DemoCard; title?: [string, string] }) {
   const card = "lit flex flex-col overflow-hidden rounded-[28px] p-6 sm:p-7";
   return (
     <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32" aria-labelledby="after-title">
       <Eyebrow>{t("after.eyebrow")}</Eyebrow>
       <h2 id="after-title" data-reveal className="mt-6 max-w-3xl text-[clamp(2.2rem,4.6vw,4rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
-        <span className="text-silver">{t("after.title1")}</span> <span className="font-serif-italic text-silver-soft">{t("after.title2")}</span>
+        <span className="text-silver">{title?.[0] ?? t("after.title1")}</span> <span className="font-serif-italic text-silver-soft">{title?.[1] ?? t("after.title2")}</span>
       </h2>
       <p data-reveal className="mt-6 max-w-xl text-lg text-[var(--muted)]">{t("after.intro")}</p>
 

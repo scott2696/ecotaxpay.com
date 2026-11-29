@@ -60,13 +60,14 @@ export function Accuracy({ t }: { t: T }) {
 }
 
 /** Destination cards linking to the rate pages. */
-export function DestinationCards({ t }: { t: T }) {
+export function DestinationCards({ t, title, body }: { t: T; title?: string; body?: string }) {
   const today = new Date().toISOString().slice(0, 10);
   const list = DESTINATIONS.slice(0, 9).map((d) => ({ ...d, region: localizeRegion(d.region, t.locale) }));
   return (
     <section className="mx-auto max-w-7xl px-5 py-28 sm:px-8 lg:py-32" aria-labelledby="dest-home-title">
       <Eyebrow>{t("destHome.eyebrow")}</Eyebrow>
-      <Title id="dest-home-title">{t("destHome.title", { count: DESTINATIONS.length })}</Title>
+      <Title id="dest-home-title">{title ?? t("destHome.title", { count: DESTINATIONS.length })}</Title>
+      {body && <p data-reveal className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{body}</p>}
       <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((d) => (
           <li key={d.slug} data-reveal>

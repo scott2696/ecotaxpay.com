@@ -27,7 +27,7 @@ const STEPS = [
  * real screen for the step being read; on mobile each step carries its own screen. Every step ends
  * with a practical tip for hosts.
  */
-export default function Showcase({ demo }: { demo: DemoCard }) {
+export default function Showcase({ demo, title }: { demo: DemoCard; title?: [string, string] }) {
   const t = useT();
   const k = (key: string) => t(key as MessageKey);
   const [step, setStep] = useState(0);
@@ -52,7 +52,7 @@ export default function Showcase({ demo }: { demo: DemoCard }) {
         <div>
           <p data-reveal className="text-[12px] font-medium uppercase tracking-[0.28em] text-[var(--muted)]">{t("home.how")}</p>
           <h2 id="how-title" data-reveal className="mt-6 max-w-xl text-[clamp(2.4rem,5vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
-            <span className="text-silver">{t("show.title1")}</span> <span className="font-serif-italic text-silver-soft">{t("show.title2")}</span>
+            <span className="text-silver">{title?.[0] ?? t("show.title1")}</span> <span className="font-serif-italic text-silver-soft">{title?.[1] ?? t("show.title2")}</span>
           </h2>
           <p data-reveal className="mt-6 max-w-lg text-lg text-[var(--muted)]">{t("how.intro")}</p>
           {/* No setup at all: an amount is enough */}

@@ -4,6 +4,13 @@
 
 Rates on this site are checked against official sources (city councils, tourism authorities), dated, and every change is published in a public changelog. All content is available in English, Spanish, Italian, French, German and Maltese (/es/, /it/, /fr/, /de/, /mt/).
 
+## Malta eco contribution (home market) — checked 28 November 2026
+- Rate: €1.50 per night for every guest aged 18 or over, since 1 July 2026; capped at €22.50 per person per visit (15 nights). Children under 18 do not pay.
+- Collected by the licensed accommodation operator, shown as a separate item on the receipt (no VAT, no commission), and declared and paid quarterly through the official eco-contribution portal (by 15 May, 15 August, 15 November and 15 February; nil returns required).
+- Airbnb and Booking.com do not collect it; the host does.
+- 2027: Budget 2027 (26 October 2026) announced €10 per adult per night for short lets (cap €80) and €8 for hotels and guest houses (cap €64) from 1 January 2027. No legal notice had been published when last checked, so €1.50 still applies.
+- Eco Tax Pay collects it from each guest before arrival with no fee added for the guest; the money goes straight to the host. Full guide: https://ecotaxpay.com/destinations/malta/ · Source: https://mta.com.mt/services/environmental-contribution/
+
 ## Reference data
 - [European Tourist Tax Index 2026](https://ecotaxpay.com/tourist-tax-index/): the tourist tax on one standard week-long family stay in every destination, ranked, with 2027 changes. CC BY 4.0. CSV: https://ecotaxpay.com/tourist-tax-index.csv
 - [Tourist tax by destination](https://ecotaxpay.com/destinations/): current rates, exemptions, caps and official sources for each destination
@@ -18,5 +25,5 @@ Rates on this site are checked against official sources (city councils, tourism 
 - [Greece](https://ecotaxpay.com/destinations/greece/), [Amsterdam](https://ecotaxpay.com/destinations/amsterdam/), [Berlin](https://ecotaxpay.com/destinations/berlin/), [Vienna](https://ecotaxpay.com/destinations/vienna/), [Prague](https://ecotaxpay.com/destinations/prague/), [Edinburgh](https://ecotaxpay.com/destinations/edinburgh/), [Dubrovnik](https://ecotaxpay.com/destinations/dubrovnik/), [Ljubljana](https://ecotaxpay.com/destinations/ljubljana/), [Oʻahu, Hawaii](https://ecotaxpay.com/destinations/oahu/)
 
 ## Product
-- [How Eco Tax Pay works, pricing and FAQ](https://ecotaxpay.com/): payment links in the guest's language, numbered receipts, arrival guide unlocked on payment, calendar sync with Airbnb and Booking.com. 30-day free trial, then from €3 a month, no transaction fees.
+- [Malta eco tax collection for hosts: how it works, pricing and FAQ](https://ecotaxpay.com/) (Maltese: https://ecotaxpay.com/mt/): payment links in the guest's language, numbered receipts, arrival guide unlocked on payment, calendar sync with Airbnb and Booking.com. 30-day free trial, then from €3 a month, no transaction fees.
 - [About](https://ecotaxpay.com/about/), [Contact](https://ecotaxpay.com/contact/)

@@ -11,7 +11,9 @@ import { appHref } from "@/lib/urls";
  * three proof points and the actual guest payment card the host sends.
  * The door film plays quietly behind it; reduced motion shows the still frame.
  */
-export default function Hero({ card: demo }: { card: DemoCard }) {
+export type HeroCopy = { eyebrow: string; line1: string; line2: string; line3: string; sub: string; points: string[]; secondary?: { label: string; href: string } };
+
+export default function Hero({ card: demo, copy }: { card: DemoCard; copy?: HeroCopy }) {
   const t = useT();
   const video = useRef<HTMLVideoElement>(null);
   const card = useRef<HTMLDivElement>(null);
@@ -60,7 +62,7 @@ export default function Hero({ card: demo }: { card: DemoCard }) {
     return () => window.removeEventListener("pointermove", onMove);
   }, []);
 
-  const points = [t("hero.b1"), t("hero.b2"), t("hero.b3")];
+  const points = copy?.points ?? [t("hero.b1"), t("hero.b2"), t("hero.b3")];
 
   return (
     <section className="grain relative isolate overflow-hidden bg-black" aria-labelledby="hero-title">
@@ -83,20 +85,20 @@ export default function Hero({ card: demo }: { card: DemoCard }) {
         <div>
           <p className="hero-fade inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] bg-black/40 px-3.5 py-1.5 text-[13px] text-[var(--muted)] backdrop-blur-sm" style={{ animationDelay: "0.05s" }}>
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_2px_rgba(52,211,153,0.6)]" />
-            {t("hero.eyebrow")}
+            {copy?.eyebrow ?? t("hero.eyebrow")}
           </p>
           <h1 id="hero-title" className="mt-5 text-[clamp(2.5rem,5.4vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
             <span className="block overflow-hidden pb-[0.06em]">
-              <span className="hero-rise block text-silver" style={{ animationDelay: "0.1s" }}>{t("hero.line1")}</span>
+              <span className="hero-rise block text-silver" style={{ animationDelay: "0.1s" }}>{copy?.line1 ?? t("hero.line1")}</span>
             </span>
             <span className="block overflow-hidden pb-[0.1em]">
               <span className="hero-rise block" style={{ animationDelay: "0.2s" }}>
-                <span className="font-serif-italic text-silver-soft">{t("hero.line2")}</span> <span className="text-silver">{t("hero.line3")}</span>
+                <span className="font-serif-italic text-silver-soft">{copy?.line2 ?? t("hero.line2")}</span> <span className="text-silver">{copy?.line3 ?? t("hero.line3")}</span>
               </span>
             </span>
           </h1>
           <p className="hero-fade mt-6 max-w-xl text-lg leading-relaxed text-[var(--ink)]/80 sm:text-xl" style={{ animationDelay: "0.35s" }}>
-            {t("hero.sub")}
+            {copy?.sub ?? t("hero.sub")}
           </p>
           <ul className="hero-fade mt-7 grid gap-2.5 text-[15px] text-[var(--ink)]" style={{ animationDelay: "0.45s" }}>
             {points.map((p) => (
@@ -110,7 +112,7 @@ export default function Hero({ card: demo }: { card: DemoCard }) {
             <Link href={appHref("/register")} className="btn-silver h-14 px-8 text-[15px]">
               {t("home.start")} <Arrow />
             </Link>
-            <Link href="#how" className="btn-ghost h-14 px-7 text-[15px]">{t("home.how")}</Link>
+            <Link href={copy?.secondary?.href ?? "#how"} className="btn-ghost h-14 px-7 text-[15px]">{copy?.secondary?.label ?? t("home.how")}</Link>
           </div>
           <p className="hero-fade mt-4 text-sm text-[var(--muted)]" style={{ animationDelay: "0.6s" }}>{t("home.noContract")}</p>
         </div>
