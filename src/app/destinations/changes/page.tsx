@@ -11,6 +11,7 @@ import { DESTINATIONS, destinationPath } from "@/lib/destinations";
 import { LAST_FULL_CHECK, RATE_CHANGES, type Lang } from "@/lib/rateChanges";
 import { graph, pageMeta, pageSchema, siteSchema } from "@/lib/seo";
 import { findRegion } from "@/lib/taxRules";
+import { isOfficialSource } from "@/lib/touristTaxIndex";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -56,7 +57,7 @@ export default async function RateChanges() {
               <p className="mt-2">{c.text[lang]}</p>
               {c.source && (
                 <a href={c.source} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs text-[var(--muted)] underline underline-offset-4 hover:text-[var(--ink)]">
-                  {t("changes.source")} <Icon name="external" size={11} />
+                  {isOfficialSource(c.source) ? t("changes.source") : t("dest.sourcesHeading")} <Icon name="external" size={11} />
                 </a>
               )}
             </li>

@@ -10,6 +10,7 @@ import { capSummary, explainRules, rateSummary } from "@/lib/explain";
 import { regionNote } from "@/lib/format";
 import { localCountryName, localizeRegion } from "@/i18n/places";
 import { destSeo } from "@/lib/destinationSeo";
+import { bestSource, isOfficialSource } from "@/lib/touristTaxIndex";
 import { graph, pageMeta, pageSchema, pageUrl, siteSchema } from "@/lib/seo";
 import type { AccommodationType } from "@/lib/taxRules";
 import DestinationCalculator from "../DestinationCalculator";
@@ -71,6 +72,12 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
   }));
   const main = r.accommodationTypes[0];
   const explanation = explainRules(r, main, today, t);
+  // Key facts (answer-first, for readers and for search/AI citations): next legislated change, if any.
+  const nextChange = r.accommodationTypes
+    .flatMap((a) => (a.seasons ?? []).filter((x) => x.validFrom && x.validFrom > today).map((x) => ({ a, from: x.validFrom! })))
+    .sort((x, y) => x.from.localeCompare(y.from))[0];
+  const fmtLongDate = (iso: string) => date(`${iso}T12:00:00Z`, locale, { day: "numeric", month: "long", year: "numeric" });
+  const source = bestSource(r.sources ?? []);
   const anyCap = rows.find((x) => x.cap)?.cap;
 
   const faqs = [
@@ -115,6 +122,28 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
           <Icon name="chevronRight" size={13} />
           <span>{c.flag} {place}</span>
         </nav>
+
+        <section aria-labelledby="key-facts" className="lit rounded-[22px] p-5 sm:p-6">
+          <h2 id="key-facts" className="text-xs font-medium uppercase tracking-[0.22em] text-[var(--muted)]">{t("dest.facts.h")}</h2>
+          <p className="mt-3 text-lg font-semibold leading-snug">
+            {t("dest.facts.summary", { topic: seo?.kwIn ?? r.taxName, year, rate: rows[0].rate, type: rows[0].label })}
+          </p>
+          <dl className="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+            <div><dt className="text-[var(--muted)]">{t("dest.facts.who")}</dt><dd className="mt-0.5 font-medium">{rows[0].who}</dd></div>
+            <div><dt className="text-[var(--muted)]">{t("dest.facts.cap")}</dt><dd className="mt-0.5 font-medium">{anyCap ?? t("dest.faq.cap.no")}</dd></div>
+            <div><dt className="text-[var(--muted)]">{t("dest.facts.collect")}</dt><dd className="mt-0.5 font-medium">{t("dest.facts.collectA")}</dd></div>
+            <div>
+              <dt className="text-[var(--muted)]">{t("dest.facts.next")}</dt>
+              <dd className="mt-0.5 font-medium">
+                {nextChange ? t("dest.facts.nextA", { date: fmtLongDate(nextChange.from), rate: rateSummary(r, nextChange.a, nextChange.from, t) }) : t("dest.facts.nextNone")}
+              </dd>
+            </div>
+          </dl>
+          <p className="mt-4 text-xs text-[var(--muted)]">
+            {t("dest.facts.checked", { date: fmtLongDate(r.verifiedOn) })}{" "}
+            {source && <a href={source} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-[var(--ink)]">{isOfficialSource(source) ? t("changes.source") : t("dest.sourcesHeading")}</a>}
+          </p>
+        </section>
 
         <section>
           <h2 className="text-2xl font-semibold tracking-tight">{seo?.rates ?? t("dest.ratesHeading", { year })}</h2>

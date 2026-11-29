@@ -60,6 +60,7 @@ export function indexRows(): IndexRow[] {
 
 /** Prefer a government / city-council source when the destination lists one. */
 const OFFICIAL = /(\.gov\.|\.gov\/|gov\.hr|\.gv\.at|comune\.|ajuntament|gencat|atib\.es|praha\.eu|berlin\.de|amsterdam\.nl|hawaii\.gov|honolulu\.gov|mta\.com\.mt|lisboa\.pt|porto\.pt|aade\.gr|entrateonline)/;
+export const isOfficialSource = (url: string) => OFFICIAL.test(url);
 export const bestSource = (sources: string[]) => sources.find((u) => OFFICIAL.test(u)) ?? sources[0] ?? "";
 
 /** CSV for journalists and researchers. */
