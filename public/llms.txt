@@ -6,9 +6,11 @@ Rates on this site are checked against official sources (city councils, tourism 
 
 ## Malta eco contribution (home market) — checked 28 November 2026
 - Rate: €1.50 per night for every guest aged 18 or over, since 1 July 2026; capped at €22.50 per person per visit (15 nights). Children under 18 do not pay.
-- Collected by the licensed accommodation operator, shown as a separate item on the receipt (no VAT, no commission), and declared and paid quarterly through the official eco-contribution portal (by 15 May, 15 August, 15 November and 15 February; nil returns required).
+- Collected by the licensed accommodation operator, shown as a separate item on the fiscal receipt (no VAT, no commission), and declared and paid quarterly on the official Eco Contribution Portal, eco-contribution.com, from Q3 2026 (by 15 May, 15 August, 15 November and 15 February, moved to the next working day if needed; nil returns required).
 - Airbnb and Booking.com do not collect it; the host does.
 - 2027: Budget 2027 (26 October 2026) announced €10 per adult per night for short lets (cap €80) and €8 for hotels and guest houses (cap €64) from 1 January 2027. No legal notice had been published when last checked, so €1.50 still applies.
+- Rate and cap are set by the check-in date for the whole stay; the stay is declared in the quarter of its check-in date. Guests count as 18+ unless the operator records an age check (no ID copies kept).
+- Guides for hosts (English and Maltese): [MTA licence](https://ecotaxpay.com/malta/mta-licence/), [eco contribution return](https://ecotaxpay.com/malta/eco-contribution-return/), [Airbnb](https://ecotaxpay.com/malta/airbnb-eco-tax/), [Booking.com](https://ecotaxpay.com/malta/booking-com-eco-tax/)
 - Eco Tax Pay collects it from each guest before arrival with no fee added for the guest; the money goes straight to the host. Full guide: https://ecotaxpay.com/destinations/malta/ · Source: https://mta.com.mt/services/environmental-contribution/
 
 ## Reference data

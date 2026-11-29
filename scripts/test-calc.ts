@@ -1,7 +1,7 @@
 // Run: npm test
 import assert from "node:assert/strict";
 import { calculate, QuoteError } from "../src/lib/calc";
-import { COUNTRIES } from "../src/lib/taxRules";
+import { COUNTRIES, MALTA_NEW_RATES_FROM } from "../src/lib/taxRules";
 import { checkCalendarUrl, parseIcs, toStays } from "../src/lib/calendar";
 import { customRegion, parseCustomTax, type CustomTax } from "../src/lib/custom";
 
@@ -12,18 +12,20 @@ const q = (o: Partial<Parameters<typeof calculate>[0]>) =>
     noFee,
   );
 
-// Balearic high season: 2 adults × 7 × €2 = €28
-assert.equal(q({}).taxCents, 2800);
+// Balearics: every amount + 10% VAT on top (official ITS tariff table).
+const vat = (c: number) => Math.round(c * 1.1);
+// Balearic high season: 2 adults × 7 × €2 = €28 (+ VAT = €30.80)
+assert.equal(q({}).taxCents, vat(2800));
 // Child under 16 exempt, 16-year-old pays
-assert.equal(q({ childAges: [5, 16] }).taxCents, 3 * 7 * 200);
+assert.equal(q({ childAges: [5, 16] }).taxCents, vat(3 * 7 * 200));
 // 10 nights: 8 full + 2 at 50% → 2 × (8×200 + 2×100) = 3600
-assert.equal(q({ nights: 10 }).taxCents, 3600);
+assert.equal(q({ nights: 10 }).taxCents, vat(3600));
 // Low season: 2 × 7 × €0.50 = €7
-assert.equal(q({ checkIn: "2026-01-10" }).taxCents, 700);
+assert.equal(q({ checkIn: "2026-01-10" }).taxCents, vat(700));
 // Straddles season change (Oct 29 → Nov 2): 3 high + 1 low
-assert.equal(q({ checkIn: "2026-10-29", nights: 4 }).taxCents, 2 * (3 * 200 + 50));
+assert.equal(q({ checkIn: "2026-10-29", nights: 4 }).taxCents, vat(2 * (3 * 200 + 50)));
 // Wrap-around season over new year
-assert.equal(q({ checkIn: "2026-12-30", nights: 3 }).taxCents, 2 * 3 * 50);
+assert.equal(q({ checkIn: "2026-12-30", nights: 3 }).taxCents, vat(2 * 3 * 50));
 
 // Lisbon: capped at 7 nights, under 13 exempt
 const lis = calculate({ regionId: "pt-lisbon", accommodationTypeId: "any", checkIn: "2026-05-01", nights: 10, adults: 2, childAges: [12] }, noFee);
@@ -44,18 +46,22 @@ assert.equal(mt({ childAges: [17] }).taxCents, 2 * 5 * 150);
 assert.equal(mt({ nights: 20 }).taxCents, 2 * 2250);
 assert.equal(mt({ accommodationTypeId: "hotel" }).taxCents, 2 * 5 * 150);
 
-// Malta from 1 Jan 2027: holiday rentals €10 (cap €80 pp), hotels €8 (cap €64 pp)
+// Malta 2027 (Budget 2027: holiday rentals €10, cap €80; hotels €8, cap €64) — applies only once
+// MALTA_NEW_RATES_FROM is set (when the legal notice is published). Until then 2027 stays stay at €1.50.
 const mt27 = (o: object) => mt({ checkIn: "2027-02-01", ...o });
-assert.equal(mt27({ accommodationTypeId: "apartment" }).taxCents, 2 * 5 * 1000);
-assert.equal(mt27({ accommodationTypeId: "hotel" }).taxCents, 2 * 5 * 800);
-assert.equal(mt27({ accommodationTypeId: "apartment", nights: 12 }).taxCents, 2 * 8000);
-assert.equal(mt27({ accommodationTypeId: "hotel", nights: 12 }).taxCents, 2 * 6400);
-assert.equal(mt27({ accommodationTypeId: "hotel", childAges: [10] }).taxCents, 2 * 5 * 800);
-// Stay over New Year: nights before 1 Jan at €1.50, later nights at the new rate…
-assert.equal(mt({ checkIn: "2026-12-31", nights: 2, accommodationTypeId: "apartment" }).taxCents, 2 * (150 + 1000));
-assert.equal(mt({ checkIn: "2026-12-31", nights: 2, accommodationTypeId: "hotel" }).taxCents, 2 * (150 + 800));
-// …but the per-person cap is the one in force at check-in (€22.50 for check-ins in 2026)
-assert.equal(mt({ checkIn: "2026-12-30", nights: 5, accommodationTypeId: "apartment" }).taxCents, 2 * 2250);
+if (MALTA_NEW_RATES_FROM) {
+  assert.equal(mt27({ accommodationTypeId: "apartment" }).taxCents, 2 * 5 * 1000);
+  assert.equal(mt27({ accommodationTypeId: "hotel" }).taxCents, 2 * 5 * 800);
+  assert.equal(mt27({ accommodationTypeId: "apartment", nights: 12 }).taxCents, 2 * 8000);
+  assert.equal(mt27({ accommodationTypeId: "hotel", nights: 12 }).taxCents, 2 * 6400);
+  assert.equal(mt27({ accommodationTypeId: "hotel", childAges: [10] }).taxCents, 2 * 5 * 800);
+} else {
+  assert.equal(mt27({ accommodationTypeId: "apartment" }).taxCents, 2 * 5 * 150);
+}
+// The rate and cap in force on the check-in date apply to the whole stay (official portal rule):
+// a stay from 31 Dec over New Year is charged at the old rate for every night.
+assert.equal(mt({ checkIn: "2026-12-31", nights: 2, accommodationTypeId: "apartment" }).taxCents, 2 * 2 * 150);
+assert.equal(mt({ checkIn: "2026-12-30", nights: 20, accommodationTypeId: "apartment" }).taxCents, 2 * 2250);
 
 COUNTRIES.push({ code: "XC", name: "Cap", flag: "", regions: [{ id: "xx-cap", name: "C", taxName: "T", currency: "EUR", verifiedOn: "", sources: [],
   accommodationTypes: [{ id: "a", label: "A", basis: "person_night", seasons: [{ from: "01-01", to: "12-31", rateCents: 1000, capPerPersonCents: 8000 }] }] }] });

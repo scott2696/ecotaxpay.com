@@ -1795,4 +1795,76 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://ecotaxpay.com/malta/mta-licence/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/malta/mta-licence/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/malta/mta-licence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/malta/mta-licence/"/>
+    <lastmod>2026-11-29T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/mt/malta/mta-licence/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/malta/mta-licence/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/malta/mta-licence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/malta/mta-licence/"/>
+    <lastmod>2026-11-29T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/malta/eco-contribution-return/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/malta/eco-contribution-return/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/malta/eco-contribution-return/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/malta/eco-contribution-return/"/>
+    <lastmod>2026-11-29T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/mt/malta/eco-contribution-return/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/malta/eco-contribution-return/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/malta/eco-contribution-return/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/malta/eco-contribution-return/"/>
+    <lastmod>2026-11-29T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/malta/airbnb-eco-tax/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/malta/airbnb-eco-tax/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/malta/airbnb-eco-tax/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/malta/airbnb-eco-tax/"/>
+    <lastmod>2026-11-29T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/mt/malta/airbnb-eco-tax/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/malta/airbnb-eco-tax/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/malta/airbnb-eco-tax/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/malta/airbnb-eco-tax/"/>
+    <lastmod>2026-11-29T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/malta/booking-com-eco-tax/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/malta/booking-com-eco-tax/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/malta/booking-com-eco-tax/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/malta/booking-com-eco-tax/"/>
+    <lastmod>2026-11-29T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/mt/malta/booking-com-eco-tax/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/malta/booking-com-eco-tax/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/malta/booking-com-eco-tax/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/malta/booking-com-eco-tax/"/>
+    <lastmod>2026-11-29T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

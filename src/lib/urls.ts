@@ -19,8 +19,8 @@ export const appHref = (path: string) => (APP_URL ? `${APP_URL}${path}` : path);
 
 /** The public pages, also served as static files on the public domain. */
 export const PUBLIC_PATHS = ["/", "/about", "/contact", "/terms", "/privacy", "/cookies", "/sitemap", "/destinations", "/tourist-tax-calculator", "/tourist-tax-index", "/embed/calculator"];
-/** Destination pages (/destinations/<slug>) are public too. */
-export const isPublicPath = (p: string) => PUBLIC_PATHS.includes(p) || p.startsWith("/destinations/");
+/** Destination pages (/destinations/<slug>) and Malta host guides (/malta/<slug>) are public too. */
+export const isPublicPath = (p: string) => PUBLIC_PATHS.includes(p) || p.startsWith("/destinations/") || p.startsWith("/malta/");
 
 /** Languages with their own static copy (/es/, /it/, …); English is at the root. */
 export const STATIC_LANGS = ["en", "es", "it", "fr", "de", "mt"];

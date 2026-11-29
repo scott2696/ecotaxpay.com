@@ -195,7 +195,7 @@ function buildLines(
   // Group nights that share the same rate + multiplier into one line.
   const groups = new Map<string, { rate: number; mult: number; label?: string; count: number }>();
   for (let i = 0; i < taxedNights; i++) {
-    const season = seasonFor(acc.seasons ?? [], addDays(input.checkIn, i));
+    const season = seasonFor(acc.seasons ?? [], region.rateByCheckIn ? input.checkIn : addDays(input.checkIn, i));
     const mult = region.longStay && i + 1 >= region.longStay.fromNight ? region.longStay.multiplier : 1;
     const key = `${season.rateCents}|${mult}|${season.label ?? ""}`;
     const g = groups.get(key) ?? { rate: season.rateCents ?? 0, mult, label: season.label, count: 0 };

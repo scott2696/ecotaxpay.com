@@ -18,6 +18,7 @@ import CountryHub from "./CountryHub";
 import { HUBS, hubBySlug, hubDestinations, hubForCountry } from "@/lib/hubs";
 import { CtaBand, FeatureCards, InlineCta, destinationsHref, howHref, registerHref } from "@/components/cta/Cta";
 import StickyCta from "@/components/home/StickyCta";
+import { GUIDE_LINKS, GUIDE_SLUGS, guidePath } from "@/lib/maltaGuides";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -144,6 +145,17 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
             {source && <a href={source} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-[var(--ink)]">{isOfficialSource(source) ? t("changes.source") : t("dest.sourcesHeading")}</a>}
           </p>
         </section>
+
+        {r.id === "mt-all" && (
+          // Malta host guides (English and Maltese; other languages link to the English guide).
+          <nav aria-label={locale === "mt" ? "Gwidi għall-hosts" : "Guides for Malta hosts"} className="flex flex-wrap gap-2">
+            {GUIDE_SLUGS.map((g) => (
+              <Link key={g} href={guidePath(g)} className="inline-flex items-center rounded-full border border-[var(--line-strong)] px-4 py-2 text-sm font-medium transition-colors hover:bg-white/[0.06]">
+                {GUIDE_LINKS[locale === "mt" ? "mt" : "en"][g]}
+              </Link>
+            ))}
+          </nav>
+        )}
 
         <section>
           <h2 className="text-2xl font-semibold tracking-tight">{seo?.rates ?? t("dest.ratesHeading", { year })}</h2>

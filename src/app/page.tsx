@@ -121,7 +121,7 @@ export default async function Home() {
           <Features t={t} demo={card} title={[malta.features.title1, malta.features.title2]} />
           <MaltaComparison c={malta} />
           <Pricing t={t} href={primary.href} cta={primary.label} plan={plan} plans={await visitorPlans(locale)} title={[malta.pricing.title1, malta.pricing.title2]} />
-          <MaltaCompliance c={malta} />
+          <MaltaCompliance c={malta} lang={locale === "mt" ? "mt" : "en"} />
           <MaltaTrust c={malta} />
           <MaltaGuests c={malta} />
           <MaltaFaq c={malta} t={t} cta={faqCta} />

@@ -7,14 +7,16 @@ import { DESTINATIONS, destinationPath } from "./destinations";
 import { LAST_FULL_CHECK } from "./rateChanges";
 import { HUBS, hubDestinations } from "./hubs";
 import { INDEX_UPDATED } from "./touristTaxIndex";
+import { GUIDE_CHECKED, GUIDE_LOCALES, GUIDE_SLUGS, guidePath } from "./maltaGuides";
 
 type Freq = "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
-export type SitemapPage = { path: string; priority: number; changefreq: Freq; updated: string };
+/** `langs`: only these languages have the page (Malta guides: English and Maltese). */
+export type SitemapPage = { path: string; priority: number; changefreq: Freq; updated: string; langs?: readonly string[] };
 
 /** `updated`: when the page's content last changed (YYYY-MM-DD; legal pages follow LEGAL_UPDATED). */
 export const SITEMAPS: Record<string, SitemapPage[]> = {
   page: [
-    { path: "/", priority: 1, changefreq: "weekly", updated: "2026-11-22" },
+    { path: "/", priority: 1, changefreq: "weekly", updated: "2026-11-29" },
     { path: "/register", priority: 0.8, changefreq: "monthly", updated: "2026-11-22" },
     { path: "/about", priority: 0.7, changefreq: "monthly", updated: "2026-11-22" },
     { path: "/contact", priority: 0.6, changefreq: "monthly", updated: "2026-11-20" },
@@ -28,6 +30,7 @@ export const SITEMAPS: Record<string, SitemapPage[]> = {
     { path: "/destinations/changes", priority: 0.6, changefreq: "weekly", updated: LAST_FULL_CHECK },
     ...HUBS.map((h) => ({ path: `/destinations/${h.slug}`, priority: 0.7, changefreq: "monthly" as const, updated: hubDestinations(h).map((d) => d.region.verifiedOn).sort().at(-1)! })),
     ...DESTINATIONS.map((d) => ({ path: destinationPath(d), priority: 0.7, changefreq: "monthly" as const, updated: d.region.verifiedOn })),
+    ...GUIDE_SLUGS.map((g) => ({ path: guidePath(g), priority: 0.7, changefreq: "monthly" as const, updated: GUIDE_CHECKED, langs: GUIDE_LOCALES })),
   ],
   legal: [
     { path: "/terms", priority: 0.3, changefreq: "yearly", updated: LEGAL_UPDATED },
@@ -70,9 +73,9 @@ export function sitemapFor(name: keyof typeof SITEMAPS) {
   const items = SITEMAPS[name]
     .filter((p) => !STATIC_SITE || isPublicPath(p.path))
     .flatMap((p) =>
-      langs.map((lang) => {
+      langs.filter((l) => !p.langs || p.langs.includes(l)).map((lang) => {
         const alternates = STATIC_SITE
-          ? [...STATIC_LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${esc(localized(l, p.path))}"/>`), `    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(localized("en", p.path))}"/>`].join("\n") + "\n"
+          ? [...STATIC_LANGS.filter((l) => !p.langs || p.langs.includes(l)).map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${esc(localized(l, p.path))}"/>`), `    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(localized("en", p.path))}"/>`].join("\n") + "\n"
           : "";
         return `  <url>\n    <loc>${esc(localized(lang, p.path))}</loc>\n${alternates}    <lastmod>${iso(p.updated)}</lastmod>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority.toFixed(1)}</priority>\n  </url>`;
       }),

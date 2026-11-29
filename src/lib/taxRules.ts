@@ -53,6 +53,8 @@ export type Region = {
   maxNights?: number;
   /** Multiplier applied from night `fromNight` onwards (e.g. 50% from the 9th night). */
   longStay?: { fromNight: number; multiplier: number };
+  /** The rate in force on the check-in date applies to the whole stay (Malta: official portal rule), instead of night by night. */
+  rateByCheckIn?: boolean;
   /** VAT added on top of the tax (percent), e.g. 10 in the Balearic Islands. */
   vatPercent?: number;
   /** Guests aged fromAge–toAge (inclusive) pay a fraction, e.g. Croatia: 12–17 pay 50%. */
@@ -400,6 +402,7 @@ export const COUNTRIES: Country[] = [
         taxName: "Eco Contribution",
         currency: "EUR",
         minTaxableAge: 18,
+        rateByCheckIn: true,
         accommodationTypes: [
           // Short lets: €1.50 → €10 (cap €80) from MALTA_NEW_RATES_FROM.
           ...sameRate(

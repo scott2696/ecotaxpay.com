@@ -7,6 +7,7 @@ import { registerHref } from "@/components/cta/Cta";
 import { DESTINATIONS, destinationPath } from "@/lib/destinations";
 import { seasonsInForce } from "@/lib/explain";
 import { maltaCopy, type MaltaCopy, type MaltaVars } from "@/lib/maltaHome";
+import { GUIDE_LINKS, GUIDE_SLUGS, guidePath } from "@/lib/maltaGuides";
 import { findRegion, MALTA_NEW_RATES_FROM } from "@/lib/taxRules";
 import { publicHref } from "@/lib/urls";
 import { Arrow } from "./Hero";
@@ -191,14 +192,14 @@ export function MaltaComparison({ c }: { c: MaltaCopy }) {
   );
 }
 
-export function MaltaCompliance({ c }: { c: MaltaCopy }) {
+export function MaltaCompliance({ c, lang }: { c: MaltaCopy; lang: "en" | "mt" }) {
   return (
     <section className="border-y border-[var(--line)] bg-white/[0.015]" aria-labelledby="mt-comply-title">
       <div className={wrap}>
         <Eyebrow>{c.compliance.eyebrow}</Eyebrow>
         <Title id="mt-comply-title">{c.compliance.title}</Title>
         <p data-reveal className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{c.compliance.body}</p>
-        <ul className="mt-12 grid gap-4 md:grid-cols-2">
+        <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {c.compliance.items.map((i) => (
             <li key={i.title} data-reveal className="lit rounded-[24px] p-6">
               <h3 className="text-lg font-semibold tracking-tight">{i.title}</h3>
@@ -206,7 +207,12 @@ export function MaltaCompliance({ c }: { c: MaltaCopy }) {
             </li>
           ))}
         </ul>
-        <Link data-reveal href={maltaPath()} className="btn-ghost mt-8 inline-flex h-12 px-6 text-[15px]">{c.compliance.cta} <Arrow /></Link>
+        <div data-reveal className="mt-8 flex flex-wrap items-center gap-3">
+          <Link href={publicHref(guidePath("eco-contribution-return"))} className="btn-ghost inline-flex h-12 px-6 text-[15px]">{c.compliance.cta} <Arrow /></Link>
+          {GUIDE_SLUGS.filter((g) => g !== "eco-contribution-return").map((g) => (
+            <Link key={g} href={publicHref(guidePath(g))} className="link text-[15px]">{GUIDE_LINKS[lang][g]}</Link>
+          ))}
+        </div>
       </div>
     </section>
   );
