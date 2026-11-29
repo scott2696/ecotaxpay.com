@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
+import { DESTINATIONS } from "@/lib/destinations";
 import { CtaBand, FeatureCards, destinationsHref, howHref, registerHref } from "@/components/cta/Cta";
 import { getI18n } from "@/i18n/server";
 import { site } from "@/lib/config";
@@ -29,6 +30,28 @@ export default async function About() {
         <section>
           <h2 className="text-2xl font-semibold">{t("about.what.title")}</h2>
           <p className="mt-3 text-[var(--muted)]">{t("about.what.p1")}</p>
+        </section>
+        <section id="method" className="scroll-mt-24">
+          <h2 className="text-2xl font-semibold">{t("about.method.title")}</h2>
+          <ol className="mt-4 list-decimal space-y-2 ps-5 leading-relaxed text-[var(--muted)]">
+            {[1, 2, 3, 4].map((n) => <li key={n}>{t(`about.method.s${n}` as "about.method.s1")}</li>)}
+          </ol>
+          <p className="mt-3 text-sm"><a href="/destinations/changes" className="link">{t("changes.link")}</a> · <a href="/tourist-tax-index" className="link">{t("index.link")}</a></p>
+        </section>
+        <section>
+          <h2 className="text-2xl font-semibold">{t("about.facts.title")}</h2>
+          <dl className="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+            {[
+              [t("about.facts.company"), site.company],
+              [t("about.facts.address"), site.companyAddress.replace(/\n/g, ", ")],
+              [t("about.facts.coverage"), t("about.facts.coverageV", { count: DESTINATIONS.length })],
+              [t("about.facts.languages"), "English, Español, Italiano, Français, Deutsch, Malti"],
+              [t("about.facts.contact"), site.supportEmail],
+              [t("about.facts.model"), t("about.facts.modelV")],
+            ].map(([k, v]) => (
+              <div key={k}><dt className="text-[var(--muted)]">{k}</dt><dd className="mt-0.5 font-medium">{v}</dd></div>
+            ))}
+          </dl>
         </section>
         <section>
           <h2 className="text-2xl font-semibold">{t("about.values.title")}</h2>
