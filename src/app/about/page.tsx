@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import { DESTINATIONS } from "@/lib/destinations";
 import { CtaBand, FeatureCards, destinationsHref, howHref, registerHref } from "@/components/cta/Cta";
@@ -36,7 +37,7 @@ export default async function About() {
           <ol className="mt-4 list-decimal space-y-2 ps-5 leading-relaxed text-[var(--muted)]">
             {[1, 2, 3, 4].map((n) => <li key={n}>{t(`about.method.s${n}` as "about.method.s1")}</li>)}
           </ol>
-          <p className="mt-3 text-sm"><a href="/destinations/changes" className="link">{t("changes.link")}</a> · <a href="/tourist-tax-index" className="link">{t("index.link")}</a></p>
+          <p className="mt-3 text-sm"><Link href="/destinations/changes" className="link">{t("changes.link")}</Link> · <Link href="/tourist-tax-index" className="link">{t("index.link")}</Link></p>
         </section>
         <section>
           <h2 className="text-2xl font-semibold">{t("about.facts.title")}</h2>
