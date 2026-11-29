@@ -147,6 +147,8 @@ export type Property = {
   calendars?: Record<string, string | undefined>;
   /** Host-defined tax when regionId === "custom" (destination not in the built-in list). */
   customTax?: CustomTax;
+  /** Licence / registration number (Malta: MTA licence number, needed for each stay on the eco contribution return). */
+  licenceNumber?: string;
   createdAt: string;
   updatedAt: string;
 };

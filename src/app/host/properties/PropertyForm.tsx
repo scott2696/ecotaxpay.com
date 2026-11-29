@@ -41,6 +41,8 @@ export default function PropertyForm({ property, template, connectAfter, returnT
   const router = useRouter();
   const startRegion = findRegion(base?.regionId ?? DEFAULT_REGION_ID) ?? findRegion(COUNTRIES[0].regions[0].id)!;
   const [name, setName] = useState(property?.name ?? "");
+  // Licence numbers belong to one property, so they are never copied from another apartment.
+  const [licenceNumber, setLicenceNumber] = useState(property?.licenceNumber ?? "");
   const [countryCode, setCountryCode] = useState(startRegion.country.code);
   const country = COUNTRIES.find((c) => c.code === countryCode)!;
   const [regionId, setRegionId] = useState(startRegion.region.id);
@@ -87,6 +89,7 @@ export default function PropertyForm({ property, template, connectAfter, returnT
         body: JSON.stringify({
           id: property?.id,
           name,
+          licenceNumber,
           ...(custom
             ? { regionId: "custom", accommodationTypeId: "custom", customTax: customForm }
             : { regionId: region.id, accommodationTypeId: acc.id }),
@@ -117,6 +120,9 @@ export default function PropertyForm({ property, template, connectAfter, returnT
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label={t("pf.name")} className="sm:col-span-2" hint={t("pf.nameHint")}>
             <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder={t("pf.namePh")} required />
+          </Field>
+          <Field label={t("pf.licence")} className="sm:col-span-2" hint={t(countryCode === "MT" && !custom ? "pf.licenceHintMt" : "pf.licenceHint")}>
+            <input className="input" value={licenceNumber} onChange={(e) => setLicenceNumber(e.target.value)} maxLength={40} />
           </Field>
           <Field label={t("pf.country")}>
             <select className="input" value={custom ? "__custom" : countryCode} onChange={(e) => pickCountry(e.target.value)}>

@@ -88,6 +88,7 @@ export async function POST(req: Request) {
     regionId,
     accommodationTypeId,
     customTax,
+    licenceNumber: String(body.licenceNumber ?? "").trim().slice(0, 40) || undefined,
     documents,
     documentsNote: undefined,
     documentsRequest,
