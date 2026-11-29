@@ -14,6 +14,8 @@ Rates on this site are checked against official sources (city councils, tourism 
 - Eco Tax Pay collects it from each guest before arrival with no fee added for the guest; the money goes straight to the host. Full guide: https://ecotaxpay.com/destinations/malta/ · Source: https://mta.com.mt/services/environmental-contribution/
 
 ## Reference data
+- What is tourist tax? (6 languages: [EN](https://ecotaxpay.com/tourist-tax/), [DE Kurtaxe](https://ecotaxpay.com/de/tourist-tax/), [IT tassa di soggiorno](https://ecotaxpay.com/it/tourist-tax/), [FR taxe de séjour](https://ecotaxpay.com/fr/tourist-tax/), [ES tasa turística](https://ecotaxpay.com/es/tourist-tax/), [MT](https://ecotaxpay.com/mt/tourist-tax/)): how it is calculated, who pays and is exempt, who collects it (incl. Airbnb), UK levies (Edinburgh 5%, Wales from April 2027), sourced.
+- Airbnb and tourist tax: [France — taxe de séjour Airbnb](https://ecotaxpay.com/fr/guides/taxe-de-sejour-airbnb/) (Airbnb collects on all French bookings), [Italy — tassa di soggiorno Airbnb](https://ecotaxpay.com/it/guides/tassa-di-soggiorno-airbnb/) (Airbnb collects for short lets in municipalities registered with it, since 2024).
 - [European Tourist Tax Index 2026](https://ecotaxpay.com/tourist-tax-index/): the tourist tax on one standard week-long family stay in every destination, ranked, with 2027 changes. CC BY 4.0. CSV: https://ecotaxpay.com/tourist-tax-index.csv
 - [Tourist tax by destination](https://ecotaxpay.com/destinations/): current rates, exemptions, caps and official sources for each destination
 - [Rate changelog](https://ecotaxpay.com/destinations/changes/): every rate change and verification, with sources

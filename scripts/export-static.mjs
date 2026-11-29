@@ -18,12 +18,14 @@ const LANGS = ["en", "es", "it", "fr", "de", "mt"];
 const DESTINATION_SLUGS = [...readFileSync("src/lib/destinations.ts", "utf8").matchAll(/"[a-z]{2}-[a-z-]+": "([a-z-]+)"/g)].map((m) => m[1]);
 // Country hubs (src/lib/hubs.ts) and tools.
 const HUB_SLUGS = ["italy", "spain", "portugal"];
-const PAGES = ["/", "/about", "/contact", "/terms", "/privacy", "/cookies", "/sitemap", "/destinations", "/destinations/changes", "/tourist-tax-calculator", "/tourist-tax-index", "/embed/calculator", ...DESTINATION_SLUGS.map((s) => `/destinations/${s}`), ...HUB_SLUGS.map((s) => `/destinations/${s}`)];
+const PAGES = ["/", "/about", "/contact", "/terms", "/privacy", "/cookies", "/sitemap", "/destinations", "/destinations/changes", "/tourist-tax", "/tourist-tax-calculator", "/tourist-tax-index", "/embed/calculator", ...DESTINATION_SLUGS.map((s) => `/destinations/${s}`), ...HUB_SLUGS.map((s) => `/destinations/${s}`)];
 // Malta host guides exist in English and Maltese only (Malta searches are in English; other languages would duplicate them).
 const GUIDE_SLUGS = ["mta-licence", "eco-contribution-return", "airbnb-eco-tax", "booking-com-eco-tax"];
 const GUIDE_PAGES = GUIDE_SLUGS.map((s) => `/malta/${s}`);
 const GUIDE_LANGS = ["en", "mt"];
-const langsFor = (p) => (GUIDE_PAGES.includes(p) ? GUIDE_LANGS : LANGS);
+// Airbnb guides exist in one language each (French and Italian searches).
+const LANG_GUIDES = { "/guides/taxe-de-sejour-airbnb": ["fr"], "/guides/tassa-di-soggiorno-airbnb": ["it"] };
+const langsFor = (p) => LANG_GUIDES[p] ?? (GUIDE_PAGES.includes(p) ? GUIDE_LANGS : LANGS);
 const XML = ["/sitemap.xml", "/page-sitemap.xml", "/destination-sitemap.xml", "/legal-sitemap.xml", "/robots.txt", "/tourist-tax-index.csv"];
 
 const env = {
@@ -52,7 +54,7 @@ const pageAddress = (lang, p) => {
   return `${SITE}${path.endsWith("/") ? path : `${path}/`}`;
 };
 const LOCAL = `http://localhost:${PORT}`;
-const patternFor = (lang) => [...PAGES, ...(GUIDE_LANGS.includes(lang) ? GUIDE_PAGES : [])].filter((p) => p !== "/").map((p) => p.slice(1)).join("|");
+const patternFor = (lang) => [...PAGES, ...(GUIDE_LANGS.includes(lang) ? GUIDE_PAGES : []), ...Object.keys(LANG_GUIDES).filter((g) => LANG_GUIDES[g].includes(lang))].filter((p) => p !== "/").map((p) => p.slice(1)).join("|");
 
 /** Point links to public pages at this language's copy (in the HTML and in Next's page data). */
 function localizeLinks(html, lang) {
@@ -69,7 +71,7 @@ function headLinks(html, lang, p) {
   const canonical = pageAddress(lang, p);
   html = html.replace(/<link rel="canonical" href="[^"]*"\/?>/, `<link rel="canonical" href="${canonical}"/>`);
   html = html.replace(/<meta property="og:url" content="[^"]*"\/?>/, `<meta property="og:url" content="${canonical}"/>`);
-  const alts = [...langsFor(p).map((l) => `<link rel="alternate" hreflang="${l}" href="${pageAddress(l, p)}"/>`), `<link rel="alternate" hreflang="x-default" href="${pageAddress("en", p)}"/>`].join("");
+  const alts = [...langsFor(p).map((l) => `<link rel="alternate" hreflang="${l}" href="${pageAddress(l, p)}"/>`), ...(langsFor(p).includes("en") ? [`<link rel="alternate" hreflang="x-default" href="${pageAddress("en", p)}"/>`] : [])].join("");
   html = html.replace("</head>", `${alts}</head>`);
   // Structured data: this language's page node points at this language's address.
   if (lang !== "en") {
@@ -103,7 +105,7 @@ async function main() {
     await mkdir(OUT, { recursive: true });
 
     for (const lang of LANGS)
-      for (const p of [...PAGES, ...GUIDE_PAGES].filter((x) => langsFor(x).includes(lang))) {
+      for (const p of [...PAGES, ...GUIDE_PAGES, ...Object.keys(LANG_GUIDES)].filter((x) => langsFor(x).includes(lang))) {
         const res = await fetch(`${LOCAL}${p === "/" ? "/" : `${p}/`}`, { headers: { cookie: `lang=${lang}; tz=Europe/Malta` }, redirect: "manual" });
         if (!res.ok) throw new Error(`${p} (${lang}) → ${res.status}`);
         let html = (await res.text()).replaceAll(LOCAL, SITE);

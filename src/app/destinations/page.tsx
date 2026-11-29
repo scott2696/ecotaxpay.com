@@ -49,6 +49,7 @@ export default async function Destinations() {
           <h2 className="text-xl font-semibold tracking-tight">{t("dest.index.what.h")}</h2>
           <p className="mt-3 leading-relaxed text-[var(--muted)]">{t("dest.index.what.p1")}</p>
           <p className="mt-3 leading-relaxed text-[var(--muted)]">{t("dest.index.what.p2")}</p>
+          <p className="mt-3"><Link href="/tourist-tax" className="link">{t("explainer.more")}</Link></p>
         </div>
         <div>
           <h2 className="text-xl font-semibold tracking-tight">{t("dest.index.who.h")}</h2>

@@ -1867,4 +1867,18 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://ecotaxpay.com/fr/guides/taxe-de-sejour-airbnb/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ecotaxpay.com/fr/guides/taxe-de-sejour-airbnb/"/>
+    <lastmod>2026-11-29T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/it/guides/tassa-di-soggiorno-airbnb/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ecotaxpay.com/it/guides/tassa-di-soggiorno-airbnb/"/>
+    <lastmod>2026-11-29T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

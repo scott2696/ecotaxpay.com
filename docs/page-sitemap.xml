@@ -236,6 +236,84 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ecotaxpay.com/tourist-tax/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ecotaxpay.com/es/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ecotaxpay.com/it/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ecotaxpay.com/fr/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/tourist-tax/"/>
+    <lastmod>2026-11-29T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/es/tourist-tax/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ecotaxpay.com/es/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ecotaxpay.com/it/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ecotaxpay.com/fr/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/tourist-tax/"/>
+    <lastmod>2026-11-29T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/it/tourist-tax/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ecotaxpay.com/es/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ecotaxpay.com/it/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ecotaxpay.com/fr/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/tourist-tax/"/>
+    <lastmod>2026-11-29T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/fr/tourist-tax/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ecotaxpay.com/es/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ecotaxpay.com/it/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ecotaxpay.com/fr/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/tourist-tax/"/>
+    <lastmod>2026-11-29T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/de/tourist-tax/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ecotaxpay.com/es/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ecotaxpay.com/it/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ecotaxpay.com/fr/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/tourist-tax/"/>
+    <lastmod>2026-11-29T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/mt/tourist-tax/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ecotaxpay.com/es/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ecotaxpay.com/it/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ecotaxpay.com/fr/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/tourist-tax/"/>
+    <lastmod>2026-11-29T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://ecotaxpay.com/tourist-tax-calculator/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/tourist-tax-calculator/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://ecotaxpay.com/es/tourist-tax-calculator/"/>

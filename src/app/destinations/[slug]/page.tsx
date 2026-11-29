@@ -147,6 +147,10 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
           </p>
         </section>
 
+        {c.code === "IT" && locale === "it" && (
+          <p className="text-sm"><Link href="/guides/tassa-di-soggiorno-airbnb" className="link">Tassa di soggiorno e Airbnb: chi la riscuote e cosa resta all&apos;host</Link></p>
+        )}
+
         {r.id === "mt-all" && (
           // Malta host guides (English and Maltese; other languages link to the English guide).
           <nav aria-label={locale === "mt" ? "Gwidi għall-hosts" : "Guides for Malta hosts"} className="flex flex-wrap gap-2">
