@@ -17,6 +17,8 @@ export function describeLine(line: Line, currency: string, t: T): string {
       return `${d.pct.toLocaleString(t.locale)}% × ${m(d.price)} × ${nights(d.nights)}`;
     case "cap":
       return t("line.cap", { who: who(d.people, d.reduced), amount: m(d.cap) });
+    case "vat":
+      return t("line.vat", { pct: d.pct.toLocaleString(t.locale) });
     case "unit":
       return `${t("line.property")} × ${nights(d.nights)} × ${m(d.rate)}${d.season ? ` (${t.raw(`season:${d.season}`)})` : ""}`;
     case "person": {

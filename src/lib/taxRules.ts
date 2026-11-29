@@ -53,6 +53,8 @@ export type Region = {
   maxNights?: number;
   /** Multiplier applied from night `fromNight` onwards (e.g. 50% from the 9th night). */
   longStay?: { fromNight: number; multiplier: number };
+  /** VAT added on top of the tax (percent), e.g. 10 in the Balearic Islands. */
+  vatPercent?: number;
   /** Guests aged fromAge–toAge (inclusive) pay a fraction, e.g. Croatia: 12–17 pay 50%. */
   childReduction?: { fromAge: number; toAge: number; multiplier: number };
   accommodationTypes: AccommodationType[];
@@ -115,19 +117,21 @@ export const COUNTRIES: Country[] = [
         taxName: "Sustainable Tourism Tax (Ecotasa / ITS)",
         currency: "EUR",
         minTaxableAge: 16,
+        // Official: half price from the 9th day of a stay in the same establishment, and 10% VAT on top.
         longStay: { fromNight: 9, multiplier: 0.5 },
+        vatPercent: 10,
         accommodationTypes: [
           ...sameRate(
             { basis: "person_night", seasons: [
               { from: "05-01", to: "10-31", rateCents: 200, label: "High season" },
               { from: "11-01", to: "04-30", rateCents: 50, label: "Low season" },
             ] },
-            "holiday rentals, tourist apartments and 3★ hotels",
+            "holiday rentals, tourist apartments (1–3 keys) and 1–3★ hotels",
             [
               ["apartment", "Apartment / tourist apartment"],
               ["holiday-rental", "Holiday house / villa"],
               ["room", "Room in a home"],
-              ["hotel-3", "3★ hotel"],
+              ["hotel-3", "1–3★ hotel"],
             ],
           ),
           ...sameRate(
@@ -135,34 +139,34 @@ export const COUNTRIES: Country[] = [
               { from: "05-01", to: "10-31", rateCents: 300, label: "High season" },
               { from: "11-01", to: "04-30", rateCents: 75, label: "Low season" },
             ] },
-            "4★ hotels",
-            [["hotel-4", "4★ / 4★ superior hotel"]],
+            "4★ and 3★ superior hotels",
+            [["hotel-4", "4★ / 3★ superior hotel"]],
           ),
           ...sameRate(
             { basis: "person_night", seasons: [
               { from: "05-01", to: "10-31", rateCents: 400, label: "High season" },
               { from: "11-01", to: "04-30", rateCents: 100, label: "Low season" },
             ] },
-            "5★ hotels",
-            [["hotel-5", "5★ / 5★ grand luxury hotel"]],
+            "5★, 5★ grand luxury and 4★ superior hotels",
+            [["hotel-5", "5★ / 4★ superior hotel"]],
           ),
           ...sameRate(
             { basis: "person_night", seasons: [
               { from: "05-01", to: "10-31", rateCents: 100, label: "High season" },
               { from: "11-01", to: "04-30", rateCents: 25, label: "Low season" },
             ] },
-            "guest houses, hostels and 1–2★ hotels",
+            "hostales, guest houses, campsites and youth hostels",
             [
               ["guesthouse", "Guest house (hostal)"],
-              ["hostel", "Hostel / 1–2★ hotel"],
+              ["hostel", "Youth hostel (albergue)"],
             ],
           ),
         ],
-        notes: "Sources disagree on whether 10% VAT is added on top of these rates. Check with ATIB.",
-        verifiedOn: "2026-11-28",
+        notes: "Official tariffs of the Govern de les Illes Balears (Agència d'Estratègia Turística): per person aged 16+ per day, high season 1 May–31 October, low season 1 November–30 April; 50% less from the 9th day in the same establishment; 10% VAT is added on top.",
+        verifiedOn: "2026-11-29",
         sources: [
-          "https://chekin.com/en/blog/complete-guide-tourist-tax-in-spain/",
-          "https://www.mallorca.com/en/advice/property/taxes-law/taxes-mallorca",
+          "https://illessostenibles.travel/es/calculadora-its",
+          "https://www.atib.es/DescargaDocs/Manual%20viviendas%20turisticas.pdf",
         ],
       },
       {
@@ -172,17 +176,23 @@ export const COUNTRIES: Country[] = [
         currency: "EUR",
         minTaxableAge: 17,
         maxNights: 7,
-        accommodationTypes: sameRate({ basis: "person_night", seasons: [{ from: "01-01", to: "12-31", rateCents: 950 }] }, "tourist apartments and rooms", [
+        // €4.50 Catalan tax (Llei 5/2017 art. 34, as amended by Llei 2/2026) + Barcelona surcharge (ordinance, BOPB 2-2-2026):
+        // €5 from 1 Apr 2026, €6 from 1 Apr 2027, €7 from 1 Apr 2028, €8 from 1 Apr 2029.
+        accommodationTypes: sameRate({ basis: "person_night", seasons: [
+          { from: "01-01", to: "12-31", rateCents: 950, validUntil: "2027-04-01" },
+          { from: "01-01", to: "12-31", rateCents: 1050, validFrom: "2027-04-01", validUntil: "2028-04-01" },
+          { from: "01-01", to: "12-31", rateCents: 1150, validFrom: "2028-04-01", validUntil: "2029-04-01" },
+          { from: "01-01", to: "12-31", rateCents: 1250, validFrom: "2029-04-01" },
+        ] }, "tourist apartments and rooms", [
           ["apartment", "Tourist apartment (HUT)"],
           ["house", "Holiday house / villa"],
           ["room", "Room in a home"],
         ]),
-        notes: "€4.50 Catalan tax + €5.00 Barcelona surcharge (from April 2026). The surcharge rises €1 each year to €8 in 2029. Hotels pay different rates (not set up). Sources disagree on the exempt age (under 16 or under 17).",
-        verifiedOn: "2026-11-28",
+        notes: "Official: €4.50 Catalan tourist tax for tourist-use homes (Barcelona city rate from 1 April 2026, Llei 2/2026) plus the Barcelona city surcharge of €5.00 (1 April 2026 – 31 March 2027), rising to €6, €7 and €8 on 1 April 2027, 2028 and 2029 (municipal ordinance, BOPB 2 February 2026). Guests aged 16 or under are exempt; up to 7 nights per person. Hotels pay different rates (not set up).",
+        verifiedOn: "2026-11-29",
         sources: [
-          "https://www.hostaway.com/vacation-rental-guide/tourist-tax/spain/barcelona/",
-          "https://chekin.com/en/blog/complete-guide-to-the-tourist-tax-in-catalonia/",
-          "https://www.idealista.com/en/news/financial-advice-in-spain/2026/04/02/886033-barcelona-s-tourist-tax-is-now-double-here-s-what-to-know",
+          "https://economia.gencat.cat/web/.content/70_tributs/Normativa/Refoses/IEET.pdf",
+          "https://ajuntament.barcelona.cat/hisenda/sites/default/files/normativa/2026-02/2.2-ordenanca-recarrec-turistic.pdf",
         ],
       },
     ],
@@ -200,9 +210,11 @@ export const COUNTRIES: Country[] = [
         minTaxableAge: 13,
         maxNights: 7,
         accommodationTypes: sameRate({ basis: "person_night", seasons: allYear(400) }, "any accommodation", EVERY_TYPE),
-        verifiedOn: "2026-11-28",
+        notes: "Official: Taxa Municipal Turística de Dormida of €4 per guest per night since 1 September 2024, up to 7 nights per stay; guests under 13 are exempt, as are stays for medical treatment (Câmara Municipal de Lisboa, Aviso 18684/2024).",
+        verifiedOn: "2026-11-29",
         sources: [
-          "https://www.idealista.pt/en/news/legal-advice-in-portugal/2025/08/05/70982-tourist-tax-in-portugal-2025-rates-for-lisbon-the-algarve-madeira",
+          "https://www.lisboa.pt/cidade-informa/noticias/detalhe/taxa-turistica-de-dormida-sobe-para-4-euros",
+          "https://www.lisboa.pt/fileadmin/info_administrativa/normativas/taxas_precos/DR_n165_2s_aviso_18684_2024_2_26_08_2024_alteracao_reg_geral_taxas_precos_outras_receitas.pdf",
         ],
       },
       {
@@ -213,9 +225,13 @@ export const COUNTRIES: Country[] = [
         minTaxableAge: 13,
         maxNights: 7,
         accommodationTypes: sameRate({ basis: "person_night", seasons: allYear(300) }, "any accommodation", EVERY_TYPE),
-        notes: "Porto is reviewing an increase to €4 (Sept 2026). The exempt age is reported as both under 12 and under 13.",
-        verifiedOn: "2026-11-28",
-        sources: ["https://supercasa.pt/en-gb/noticias/porto-pode-aumentar-taxa-turistica-para-quatro-anos/n9072"],
+        notes: "Official: Taxa Municipal Turística of €3 per guest per night since 1 December 2024, up to 7 consecutive nights (€21); children aged 12 and under are exempt, as are medical stays and people with a disability of 60% or more (Câmara Municipal do Porto). The city has said it is reviewing the regulation; no new rate has been adopted.",
+        verifiedOn: "2026-11-29",
+        sources: [
+          "https://atividadeseconomicas.cm-porto.pt/alojamento-local/taxa-municipal-turistica-do-porto",
+          "https://atividadeseconomicas.cm-porto.pt/files/uploads/cms/tmt_folhetos2024_EN.pdf",
+          "https://taxaturistica.cm-porto.pt/Content/documents/Regulamento.pdf",
+        ],
       },
     ],
   },
@@ -362,9 +378,13 @@ export const COUNTRIES: Country[] = [
             [["detached-80", "Detached house / villa over 80 m²"]],
           ),
         ],
-        notes: "Hotels and licensed rooms-to-let in Greece pay a different, star-based fee (not set up). One 2026 source reports lower apartment rates (€1.50 / €0.50). Confirm with AADE.",
-        verifiedOn: "2026-11-28",
-        sources: ["https://greekcitytimes.com/2025/01/08/greece-climate-resilience-fee/"],
+        notes: "Official: Law 5162/2024 (Government Gazette A' 198, 5 Dec 2024), art. 24, in force since 1 January 2025: per room or apartment per day, short-term rentals €8 (April–October) and €2 (November–March); detached houses over 80 m² €15 and €4. Hotels and licensed rooms-to-let pay different, star-based amounts (not set up). Declared and paid to AADE.",
+        verifiedOn: "2026-11-29",
+        sources: [
+          "https://stegasi.gov.gr/programs/epivoli-telous-anthektikotitas-stis-vrachychronies-misthoseis/",
+          "https://migration.gov.gr/wp-content/uploads/2025/03/nomos_5162_2024.pdf",
+          "https://www.aade.gr/sites/default/files/2025-09/FAQs_braxixronias_misthosis1_0.pdf",
+        ],
       },
     ],
   },
@@ -538,9 +558,12 @@ export const COUNTRIES: Country[] = [
           "any accommodation",
           EVERY_TYPE,
         ),
-        notes: "Percentage of the room price excluding VAT. Rises to 16% on 1 January 2027 (approved), then +1 point a year to 20%.",
-        verifiedOn: "2026-11-28",
-        sources: ["https://nltimes.nl/2026/11/12/amsterdam-approves-sharp-tourist-tax-increase-despite-objections-businesses"],
+        notes: "Official: 12.5% of the overnight price excluding VAT in 2026 (Gemeente Amsterdam). The rise to 16% from 1 January 2027 was reported as approved by the city council on 12 November 2026; the official 2027 ordinance had not yet been published when we checked, and we will confirm it once it is.",
+        verifiedOn: "2026-11-29",
+        sources: [
+          "https://www.amsterdam.nl/belastingen/toeristenbelasting/",
+          "https://nltimes.nl/2026/11/12/amsterdam-approves-sharp-tourist-tax-increase-despite-objections-businesses",
+        ],
       },
     ],
   },

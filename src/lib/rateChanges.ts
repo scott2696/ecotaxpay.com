@@ -8,6 +8,42 @@ export const LAST_FULL_CHECK = "2026-11-28";
 
 export const RATE_CHANGES: RateChange[] = [
   {
+    date: "2026-11-29", regionId: "es-balearic", kind: "correction",
+    text: {
+      en: "Checked against the Balearic Government's official tariff table: 10% VAT is now added on top of the tax, stays are charged half from the 9th day, 1–2★ hotels pay €2 (not €1) and 4★ superior hotels €4 (not €3). Holiday-rental rates are unchanged: €2 per person per day in high season, €0.50 in low season.",
+      es: "Comprobado con la tabla oficial del Govern balear: ahora se añade un 10 % de IVA sobre el impuesto, las estancias pagan la mitad desde el 9.º día, los hoteles de 1–2★ pagan 2 € (no 1 €) y los de 4★ superior 4 € (no 3 €). Las viviendas turísticas no cambian: 2 € por persona y día en temporada alta y 0,50 € en baja.",
+      it: "Verificato con la tabella ufficiale del Govern delle Baleari: ora si aggiunge l'IVA del 10% sull'imposta, i soggiorni pagano la metà dal 9° giorno, gli hotel 1–2★ pagano 2 € (non 1 €) e i 4★ superior 4 € (non 3 €). Invariate le case vacanze: 2 € a persona al giorno in alta stagione e 0,50 € in bassa.",
+      fr: "Vérifié avec la grille officielle du gouvernement des Baléares : 10 % de TVA s'ajoutent désormais à la taxe, les séjours paient moitié prix à partir du 9e jour, les hôtels 1–2★ paient 2 € (et non 1 €) et les 4★ supérieur 4 € (et non 3 €). Locations de vacances inchangées : 2 € par personne et par jour en haute saison, 0,50 € en basse saison.",
+      de: "Mit der offiziellen Tariftabelle der Balearenregierung abgeglichen: Auf die Steuer kommen jetzt 10 % MwSt., ab dem 9. Tag gilt der halbe Satz, 1–2★-Hotels zahlen 2 € (nicht 1 €) und 4★-Superior-Hotels 4 € (nicht 3 €). Ferienwohnungen unverändert: 2 € pro Person und Tag in der Hochsaison, 0,50 € in der Nebensaison.",
+      mt: "Iċċekkjat mat-tabella uffiċjali tal-Gvern Baleariku: issa jiżdied 10% VAT fuq it-taxxa, is-soġġorni jħallsu nofs mid-9 jum, il-lukandi 1–2★ iħallsu €2 (mhux €1) u l-4★ superior €4 (mhux €3). Ir-rati tal-kiri għall-btajjel ma nbidlux: €2 għal kull persuna kull jum fl-istaġun għoli u €0.50 fil-baxx.",
+    },
+    source: "https://illessostenibles.travel/es/calculadora-its",
+  },
+  {
+    date: "2026-11-29", regionId: "es-barcelona", kind: "change",
+    text: {
+      en: "Confirmed with the official Catalan law and Barcelona's surcharge ordinance: €9.50 per person per night for tourist apartments now (€4.50 + €5 surcharge), rising to €10.50 on 1 April 2027, €11.50 in 2028 and €12.50 in 2029. Guests aged 16 or under are exempt. The scheduled rises are now applied automatically.",
+      es: "Confirmado con la ley catalana y la ordenanza del recargo de Barcelona: 9,50 € por persona y noche en viviendas turísticas (4,50 € + 5 € de recargo), que sube a 10,50 € el 1 de abril de 2027, 11,50 € en 2028 y 12,50 € en 2029. Exentos los menores de 16 años o menos. Las subidas ya se aplican automáticamente.",
+      it: "Confermato con la legge catalana e l'ordinanza della maggiorazione di Barcellona: 9,50 € a persona per notte negli alloggi turistici (4,50 € + 5 € di maggiorazione), che sale a 10,50 € il 1° aprile 2027, 11,50 € nel 2028 e 12,50 € nel 2029. Esenti fino a 16 anni. Gli aumenti sono già applicati automaticamente.",
+      fr: "Confirmé avec la loi catalane et l'ordonnance de la surtaxe de Barcelone : 9,50 € par personne et par nuit pour les logements touristiques (4,50 € + 5 € de surtaxe), puis 10,50 € au 1er avril 2027, 11,50 € en 2028 et 12,50 € en 2029. Exonérés : 16 ans ou moins. Les hausses sont désormais appliquées automatiquement.",
+      de: "Mit dem katalanischen Gesetz und der Barceloner Zuschlagssatzung bestätigt: 9,50 € pro Person und Nacht für Ferienwohnungen (4,50 € + 5 € Zuschlag), ab 1. April 2027 10,50 €, 2028 11,50 € und 2029 12,50 €. Befreit bis einschließlich 16 Jahre. Die Erhöhungen werden jetzt automatisch angewendet.",
+      mt: "Ikkonfermat bil-liġi Katalana u l-ordinanza tas-surcharge ta' Barċellona: €9.50 għal kull persuna kull lejl għal djar turistiċi (€4.50 + €5 surcharge), li titla' għal €10.50 fl-1 ta' April 2027, €11.50 fl-2028 u €12.50 fl-2029. Eżentati: 16-il sena jew inqas. Iż-żidiet issa jiġu applikati awtomatikament.",
+    },
+    source: "https://ajuntament.barcelona.cat/hisenda/sites/default/files/normativa/2026-02/2.2-ordenanca-recarrec-turistic.pdf",
+  },
+  {
+    date: "2026-11-29", regionId: null, kind: "check",
+    text: {
+      en: "Greece, Lisbon, Porto and Amsterdam re-checked against official sources (Greek Law 5162/2024, Lisbon and Porto city councils, Gemeente Amsterdam): no rate changes. Amsterdam's 2027 rise to 16% is pending official publication.",
+      es: "Grecia, Lisboa, Oporto y Ámsterdam revisados con fuentes oficiales (Ley griega 5162/2024, ayuntamientos de Lisboa y Oporto, Gemeente Amsterdam): sin cambios de tarifa. La subida de Ámsterdam al 16 % en 2027 está pendiente de publicación oficial.",
+      it: "Grecia, Lisbona, Porto e Amsterdam ricontrollate su fonti ufficiali (Legge greca 5162/2024, comuni di Lisbona e Porto, Gemeente Amsterdam): nessuna variazione. L'aumento di Amsterdam al 16% nel 2027 è in attesa di pubblicazione ufficiale.",
+      fr: "Grèce, Lisbonne, Porto et Amsterdam revérifiées auprès des sources officielles (loi grecque 5162/2024, mairies de Lisbonne et Porto, Gemeente Amsterdam) : aucun changement. La hausse d'Amsterdam à 16 % en 2027 attend sa publication officielle.",
+      de: "Griechenland, Lissabon, Porto und Amsterdam an offiziellen Quellen neu geprüft (griechisches Gesetz 5162/2024, Städte Lissabon und Porto, Gemeente Amsterdam): keine Änderungen. Amsterdams Erhöhung auf 16 % für 2027 wartet auf die amtliche Veröffentlichung.",
+      mt: "Il-Greċja, Lisbona, Porto u Amsterdam reġgħu ġew iċċekkjati ma' sorsi uffiċjali (Liġi Griega 5162/2024, il-kunsilli ta' Lisbona u Porto, Gemeente Amsterdam): l-ebda bidla. Iż-żieda ta' Amsterdam għal 16% fl-2027 għadha qed tistenna l-pubblikazzjoni uffiċjali.",
+    },
+    source: "https://stegasi.gov.gr/programs/epivoli-telous-anthektikotitas-stis-vrachychronies-misthoseis/",
+  },
+  {
     date: "2026-11-28", regionId: "it-florence", kind: "change",
     text: {
       en: "New destination: Florence. €6.00 per person per night for holiday rentals, B&Bs, guest houses and holiday homes (since 1 February 2025), up to 7 nights; children are exempt until their 12th birthday.",

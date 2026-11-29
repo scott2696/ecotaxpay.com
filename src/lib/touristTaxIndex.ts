@@ -15,7 +15,7 @@ export const INDEX_STAY = {
   nightlyPriceCents: 15000,
 };
 export const INDEX_EDITION = "2026";
-export const INDEX_UPDATED = "2026-11-28";
+export const INDEX_UPDATED = "2026-11-29";
 
 /** Holiday-rental type to use in each destination: the first match, else the first type listed. */
 const PREFERRED = ["apartment", "short-rental", "house", "other", "room"];
@@ -59,7 +59,7 @@ export function indexRows(): IndexRow[] {
 }
 
 /** Prefer a government / city-council source when the destination lists one. */
-const OFFICIAL = /(\.gov\.|\.gov\/|gov\.hr|\.gv\.at|comune\.|ajuntament|gencat|atib\.es|praha\.eu|berlin\.de|amsterdam\.nl|hawaii\.gov|honolulu\.gov|mta\.com\.mt|lisboa\.pt|porto\.pt|aade\.gr|entrateonline)/;
+const OFFICIAL = /(\.gov\.|\.gov\/|gov\.hr|\.gv\.at|comune\.|ajuntament|gencat|atib\.es|praha\.eu|berlin\.de|amsterdam\.nl|hawaii\.gov|honolulu\.gov|mta\.com\.mt|lisboa\.pt|porto\.pt|aade\.gr|entrateonline|illessostenibles\.travel|caib\.es|atib\.es)/;
 export const isOfficialSource = (url: string) => OFFICIAL.test(url);
 export const bestSource = (sources: string[]) => sources.find((u) => OFFICIAL.test(u)) ?? sources[0] ?? "";
 

@@ -119,6 +119,7 @@ export const en = {
   "line.people.other": "{count} people",
   "line.reduced": "{count} aged {from}–{to} ({pct}%)",
   "line.cap": "{who} × {amount} (maximum per person per stay)",
+  "line.vat": "{pct}% VAT",
   "line.property": "1 property",
   "line.longStay": "{pct}% off from night {n}",
   "notes.childFree.one": "{count} child under {age} is exempt.",

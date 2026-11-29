@@ -16,7 +16,8 @@ export type LineDetail =
   | { kind: "person"; people: number; nights: number; rate: number; season?: string; longStayPct?: number; fromNight?: number; reduced?: { from: number; to: number; pct: number } }
   | { kind: "unit"; nights: number; rate: number; season?: string }
   | { kind: "percent"; pct: number; price: number; nights: number }
-  | { kind: "cap"; people: number; cap: number; reduced?: { from: number; to: number; pct: number } };
+  | { kind: "cap"; people: number; cap: number; reduced?: { from: number; to: number; pct: number } }
+  | { kind: "vat"; pct: number };
 
 /** `description` is English (CSV exports, old records); `detail` is used to show it in the reader's language. */
 export type Line = { description: string; amountCents: number; detail?: LineDetail };
@@ -121,6 +122,11 @@ export function calculate(
   const exemptGuests = adults + input.childAges.length - taxableGuests;
 
   const lines = buildLines(region, acc, input, nights, { full, reduced });
+  // VAT charged on top of the tax itself (e.g. Balearic Islands: +10%), shown as its own line.
+  if (region.vatPercent) {
+    const base = lines.reduce((s, l) => s + l.amountCents, 0);
+    if (base > 0) lines.push({ description: `${region.vatPercent}% VAT`, amountCents: Math.round((base * region.vatPercent) / 100), detail: { kind: "vat", pct: region.vatPercent } });
+  }
   const taxCents = lines.reduce((s, l) => s + l.amountCents, 0);
   const feeCents = feeFn(taxCents);
 
