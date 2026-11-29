@@ -111,9 +111,9 @@ export default async function Home() {
       {malta ? (
         <main>
           <Hero card={card} copy={{ ...malta.hero, secondary: { label: malta.hero.secondary, href: "#after-title" } }} />
+          <Showcase demo={card} title={[malta.how.title1, malta.how.title2]} />
           <MaltaFacts c={malta} />
           <MaltaProblem c={malta} />
-          <Showcase demo={card} title={[malta.how.title1, malta.how.title2]} />
           <AfterPayment t={t} demo={card} title={[malta.sees.title1, malta.sees.title2]} />
           <MaltaCalculator c={malta} t={t} />
           <Malta2027 c={malta} />
@@ -131,8 +131,8 @@ export default async function Home() {
       ) : (
         <main>
           <Hero card={card} />
-          <Problem t={t} />
           <Showcase demo={card} />
+          <Problem t={t} />
           <AfterPayment t={t} demo={card} />
           <Accuracy t={t} />
           <DestinationCards t={t} />
