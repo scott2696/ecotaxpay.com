@@ -119,6 +119,18 @@ async function main() {
     const notFound = await fetch(`${LOCAL}/this-page-does-not-exist`, { headers: { cookie: "lang=en" } });
     await writeFile(path.join(OUT, "404.html"), (await notFound.text()).replaceAll(LOCAL, SITE));
 
+    // Sign-up and log-in live on the app domain. Google found /register and /login on this domain (404),
+    // so send visitors there instead (GitHub Pages can't do server redirects; noindex + canonical to the app).
+    for (const p of ["register", "login"]) {
+      const to = `${APP}/${p}`;
+      await mkdir(path.join(OUT, p), { recursive: true });
+      await writeFile(
+        path.join(OUT, p, "index.html"),
+        `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0;url=${to}"><title>Eco Tax Pay</title></head><body><a href="${to}">Continue to Eco Tax Pay</a><script>location.replace(${JSON.stringify(to)}+location.search)</script></body></html>`,
+      );
+      console.log(`  ✓ /${p} → ${to}`);
+    }
+
     for (const f of XML) {
       const text = (await (await fetch(`${LOCAL}${f}`)).text()).replaceAll(LOCAL, SITE);
       await writeFile(path.join(OUT, f.slice(1)), text);
