@@ -225,7 +225,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           </Method>
           {PHONE_APPS.map((app) => (
             <Method saveLabel={t("upcoming.saveName")} key={app} name={`${app}On`} logo={app} on={!!pm[app]} title={PHONE_APP_NAMES[app]}>
-              <Input name={app} label={app === "wero" ? t("methods.phoneOrEmail") : t("methods.phone")} value={pm[app]} bad={badFields.has(app)} placeholder={app === "wero" ? "+356 9912 3456 / you@example.com" : "+34 612 345 678"} />
+              <Input name={app} label={app === "wero" ? t("methods.phoneOrEmail") : t("methods.phone")} value={pm[app]} bad={badFields.has(app)} placeholder={app === "wero" ? "+356 7900 0000 / you@example.com" : "+34 612 345 678"} />
             </Method>
           ))}
           <Method saveLabel={t("upcoming.saveName")} name="linkOn" logo="link" on={!!pm.link} title={t("method.link")}>

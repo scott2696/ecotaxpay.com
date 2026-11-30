@@ -1050,7 +1050,7 @@ export const en = {
   "gf.houseRules": "House rules",
   "gf.houseRules.ph": "No smoking inside. Quiet hours 23:00–08:00. Please sort recycling…",
   "gf.contact": "Your contact during the stay",
-  "gf.contact.ph": "Scott: +356 9912 3456 (WhatsApp)",
+  "gf.contact.ph": "Maria: +356 7900 0000 (WhatsApp)",
   "gf.other": "Additional information",
   "gf.other.ph": "Nearest supermarket, parking, beach towels, restaurant tips…",
 

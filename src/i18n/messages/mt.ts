@@ -79,7 +79,7 @@ export const mt: LocaleMessages = {
 
   "err.linkNotFound": "Il-link tal-ħlas ma nstabx",
   "err.receiptEmail": "Jekk jogħġbok daħħal indirizz tal-email validu għar-riċevuta.",
-  "err.whatsapp": "Iċċekkja n-numru tal-WhatsApp u inkludi l-kodiċi tal-pajjiż, eż. +356 9912 3456.",
+  "err.whatsapp": "Iċċekkja n-numru tal-WhatsApp u inkludi l-kodiċi tal-pajjiż, eż. +356 7900 0000.",
   "err.uploadsOff": "Għal dan il-booking mhux meħtieġa dokumenti.",
   "err.noFile": "Ma wasal l-ebda fajl",
   "err.fileType": "Jekk jogħġbok tella' ritratt (JPG, PNG jew HEIC) jew PDF.",
@@ -1093,7 +1093,7 @@ export const mt: LocaleMessages = {
   "gf.houseRules": "Regoli tad-dar",
   "gf.houseRules.ph": "Mhux permess tpejjep ġewwa. Skiet mill-23:00 sat-08:00. Jekk jogħġbok issepara l-iskart…",
   "gf.contact": "Il-kuntatt tiegħek matul is-soġġorn",
-  "gf.contact.ph": "Scott: +356 9912 3456 (WhatsApp)",
+  "gf.contact.ph": "Maria: +356 7900 0000 (WhatsApp)",
   "gf.other": "Informazzjoni oħra",
   "gf.other.ph": "L-eqreb supermarket, parkeġġ, xugamani tal-baħar, ristoranti rakkomandati…",
 
