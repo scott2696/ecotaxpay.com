@@ -9,7 +9,7 @@ import { publicHref } from "@/lib/urls";
 import { apiFetch, errorText } from "@/lib/api";
 
 /** Sign-up and log-in form (same layout, different fields and endpoint). */
-export default function AuthForm({ mode, next, plans = [], initialPlan }: { mode: "register" | "login"; next?: string; plans?: PlanOption[]; initialPlan?: string }) {
+export default function AuthForm({ mode, next, plans = [], initialPlan, from }: { mode: "register" | "login"; next?: string; plans?: PlanOption[]; initialPlan?: string; from?: string }) {
   const t = useT();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -29,7 +29,7 @@ export default function AuthForm({ mode, next, plans = [], initialPlan }: { mode
       const res = await apiFetch(`/api/auth/${mode}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password, acceptTerms, next, ...(register ? { plan } : {}) }),
+        body: JSON.stringify({ name, email, password, acceptTerms, next, ...(register ? { plan, from } : {}) }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);

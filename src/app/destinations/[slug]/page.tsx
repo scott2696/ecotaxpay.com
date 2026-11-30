@@ -91,6 +91,7 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
         ? [["/guides/modelo-950-impuesto-estancias-turisticas", "Modelo 950: cómo declarar y pagar el impuesto"]]
         : [];
 
+  const hostFaq = { q: t("dest.hosts.h", { place }), a: [t("dest.hosts.collect", { rate: rateSummary(r, main, today, t) }), t("dest.hosts.pay"), t("dest.hosts.platforms")].join(" ") };
   const faqs = [
     { q: seo?.how ?? t("dest.faq.how.q", { tax: r.taxName }), a: explanation.join(" ") },
     { q: t("dest.faq.children.q"), a: r.minTaxableAge ? t("dest.faq.children.exempt", { age: r.minTaxableAge }) : t("dest.faq.children.notExempt") },
@@ -111,7 +112,11 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
           { "@type": "ListItem", position: 3, name: place, item: pageUrl(path) },
         ],
       },
-      { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+      {
+        "@type": "FAQPage",
+        // The visible FAQ plus the visible "Hosting in <place>?" box (its heading is the question, its list the answer).
+        mainEntity: [...faqs, hostFaq].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
     ],
   );
   // pageSchema adds a two-level breadcrumb; the three-level one above replaces it.

@@ -55,6 +55,7 @@ export default async function MaltaGuide({ params }: Props) {
       author: { "@id": `${site.baseUrl}/#organization` },
       publisher: { "@id": `${site.baseUrl}/#organization` },
       about: { "@type": "Place", name: "Malta" },
+      audience: { "@type": "BusinessAudience", audienceType: "Short-term rental hosts and accommodation providers" },
       citation: sources.map((s) => s.url),
     },
     {

@@ -51,6 +51,7 @@ export default async function LangGuidePage({ params }: Props) {
       author: { "@id": `${site.baseUrl}/#organization` },
       publisher: { "@id": `${site.baseUrl}/#organization` },
       citation: g.sources.map((s) => s.url),
+      audience: { "@type": "BusinessAudience", audienceType: "Short-term rental hosts and accommodation providers" },
     },
     {
       "@type": "BreadcrumbList",

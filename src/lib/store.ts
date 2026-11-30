@@ -47,6 +47,8 @@ export type Host = {
   /** Automatic confirmation, one click: the host's Stripe account linked with "Connect with Stripe" (read access to their payments only; money still goes to them). */
   stripeConnect?: { accountId: string; name?: string; connectedAt: string; lastEventAt?: string; lastResult?: string };
   createdAt: string;
+  /** Where the sign-up came from: the ?from= of the sign-up link (e.g. "dest-hosts-barcelona", "partner-<code>"). */
+  signupFrom?: string;
   subscription: {
     status: SubscriptionStatus;
     stripeCustomerId?: string;
@@ -458,7 +460,7 @@ export async function getHostBy(match: (h: Host) => boolean): Promise<Host | nul
  * Create an account. The very first account also takes ownership of anything created
  * before accounts existed (apartments, payment links, receipt numbering).
  */
-export async function createHost(data: Pick<Host, "email" | "passwordHash" | "name" | "locale">): Promise<Host | "exists"> {
+export async function createHost(data: Pick<Host, "email" | "passwordHash" | "name" | "locale" | "signupFrom">): Promise<Host | "exists"> {
   return withLock(async () => {
     const db = await load();
     db.hosts ??= [];

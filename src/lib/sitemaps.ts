@@ -11,6 +11,9 @@ import { GUIDE_CHECKED, GUIDE_LOCALES, GUIDE_SLUGS, guidePath } from "./maltaGui
 import { AIRBNB_GUIDE_CHECKED, LANG_GUIDES } from "./airbnbGuides";
 import { EXPLAINER_CHECKED } from "./touristTaxExplainer";
 
+/** Last change to the destination page template itself (30 Nov 2026: "Hosting in <place>?" box), not to the rates. */
+const DESTINATION_PAGES_CHANGED = "2026-11-30";
+
 type Freq = "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
 /** `langs`: only these languages have the page (Malta guides: English and Maltese). */
 export type SitemapPage = { path: string; priority: number; changefreq: Freq; updated: string; langs?: readonly string[] };
@@ -18,7 +21,7 @@ export type SitemapPage = { path: string; priority: number; changefreq: Freq; up
 /** `updated`: when the page's content last changed (YYYY-MM-DD; legal pages follow LEGAL_UPDATED). */
 export const SITEMAPS: Record<string, SitemapPage[]> = {
   page: [
-    { path: "/", priority: 1, changefreq: "weekly", updated: "2026-11-29" },
+    { path: "/", priority: 1, changefreq: "weekly", updated: "2026-11-30" },
     { path: "/register", priority: 0.8, changefreq: "monthly", updated: "2026-11-22" },
     { path: "/about", priority: 0.7, changefreq: "monthly", updated: "2026-11-22" },
     { path: "/contact", priority: 0.6, changefreq: "monthly", updated: "2026-11-20" },
@@ -32,7 +35,7 @@ export const SITEMAPS: Record<string, SitemapPage[]> = {
     { path: "/destinations", priority: 0.8, changefreq: "monthly", updated: DESTINATIONS.map((d) => d.region.verifiedOn).sort().at(-1)! },
     { path: "/destinations/changes", priority: 0.6, changefreq: "weekly", updated: LAST_FULL_CHECK },
     ...HUBS.map((h) => ({ path: `/destinations/${h.slug}`, priority: 0.7, changefreq: "monthly" as const, updated: hubDestinations(h).map((d) => d.region.verifiedOn).sort().at(-1)! })),
-    ...DESTINATIONS.map((d) => ({ path: destinationPath(d), priority: 0.7, changefreq: "monthly" as const, updated: d.region.verifiedOn })),
+    ...DESTINATIONS.map((d) => ({ path: destinationPath(d), priority: 0.7, changefreq: "monthly" as const, updated: [d.region.verifiedOn, DESTINATION_PAGES_CHANGED].sort().at(-1)! })),
     ...GUIDE_SLUGS.map((g) => ({ path: guidePath(g), priority: 0.7, changefreq: "monthly" as const, updated: GUIDE_CHECKED, langs: GUIDE_LOCALES })),
     ...LANG_GUIDES.map((g) => ({ path: `/guides/${g.slug}`, priority: 0.7, changefreq: "monthly" as const, updated: g.checked ?? AIRBNB_GUIDE_CHECKED, langs: [g.locale] })),
   ],

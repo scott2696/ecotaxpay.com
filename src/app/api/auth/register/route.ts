@@ -19,12 +19,14 @@ export async function POST(req: Request) {
   if (password.length < 8) return NextResponse.json({ error: t("err.password") }, { status: 400 });
   if (body.acceptTerms !== true) return NextResponse.json({ error: t("err.terms") }, { status: 400 });
 
-  const host = await createHost({ name, email, passwordHash: hashPassword(password), locale });
+  // Where the sign-up link came from (?from=…), kept for attribution: letters, digits, dot, dash, underscore.
+  const signupFrom = String(body.from ?? "").replace(/[^\w.-]/g, "").slice(0, 60) || undefined;
+  const host = await createHost({ name, email, passwordHash: hashPassword(password), locale, signupFrom });
   if (host === "exists") return NextResponse.json({ error: t("err.accountExists") }, { status: 409 });
   await startSession(host.id);
   void trackEvent({ event: "signup", hostId: host.id, ref: `signup-${host.id}` }); // in the background
   void sendWelcomeEmail({ email, name, locale }); // in the background
-  void alertOwner({ subject: `New sign-up: ${name}`, host, lines: [`Chose plan: ${isPlanId(body.plan) ? body.plan : "monthly"} (not paid yet)`, `Language: ${locale}`] });
+  void alertOwner({ subject: `New sign-up: ${name}`, host, lines: [`Chose plan: ${isPlanId(body.plan) ? body.plan : "monthly"} (not paid yet)`, `Language: ${locale}`, `Came from: ${signupFrom ?? "direct"}`] });
 
   // The €3/month subscription is taken here, at sign-up (the host has just agreed to it), and
   // never asked for again at login. Admins have free access and skip it.

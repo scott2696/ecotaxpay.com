@@ -12,8 +12,8 @@ export async function generateMetadata() {
   return pageMeta("/register", `${t("auth.registerTitle")} | ${site.name}`, t("auth.registerSub"));
 }
 
-export default async function Register({ searchParams }: { searchParams: Promise<{ plan?: string }> }) {
-  const { plan } = await searchParams;
+export default async function Register({ searchParams }: { searchParams: Promise<{ plan?: string; from?: string }> }) {
+  const { plan, from } = await searchParams;
   // Already logged in (e.g. clicked a plan on the pricing page): go to Account with that plan
   // selected, ready to subscribe, instead of a sign-up form they don't need.
   if (await currentHost()) redirect(`/host/account${isPlanId(plan) ? `?plan=${plan}` : ""}#subscribe`);
@@ -22,7 +22,7 @@ export default async function Register({ searchParams }: { searchParams: Promise
   const schema = graph(siteSchema(), pageSchema("WebPage", "/register", t("auth.registerTitle"), t("auth.registerSub"), locale));
   return (
     <AuthShell schema={schema} title={t("auth.registerTitle")} subtitle={t("auth.registerSub")}>
-      <AuthForm mode="register" plans={plans} initialPlan={plan} />
+      <AuthForm mode="register" plans={plans} initialPlan={plan} from={from} />
     </AuthShell>
   );
 }
