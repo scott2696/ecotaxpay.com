@@ -1881,4 +1881,18 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://ecotaxpay.com/it/guides/dichiarazione-imposta-di-soggiorno/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ecotaxpay.com/it/guides/dichiarazione-imposta-di-soggiorno/"/>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/it/guides/tassa-di-soggiorno-affitti-brevi/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ecotaxpay.com/it/guides/tassa-di-soggiorno-affitti-brevi/"/>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

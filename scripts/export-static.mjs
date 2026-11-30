@@ -23,8 +23,9 @@ const PAGES = ["/", "/about", "/contact", "/terms", "/privacy", "/cookies", "/si
 const GUIDE_SLUGS = ["mta-licence", "eco-contribution-return", "airbnb-eco-tax", "booking-com-eco-tax"];
 const GUIDE_PAGES = GUIDE_SLUGS.map((s) => `/malta/${s}`);
 const GUIDE_LANGS = ["en", "mt"];
-// Airbnb guides exist in one language each (French and Italian searches).
-const LANG_GUIDES = { "/guides/taxe-de-sejour-airbnb": ["fr"], "/guides/tassa-di-soggiorno-airbnb": ["it"] };
+// Single-language guides: each exists only in the language its searchers use.
+// Italian host guides (annual return, short lets) exist in Italian only.
+const LANG_GUIDES = { "/guides/taxe-de-sejour-airbnb": ["fr"], "/guides/tassa-di-soggiorno-airbnb": ["it"], "/guides/dichiarazione-imposta-di-soggiorno": ["it"], "/guides/tassa-di-soggiorno-affitti-brevi": ["it"] };
 const langsFor = (p) => LANG_GUIDES[p] ?? (GUIDE_PAGES.includes(p) ? GUIDE_LANGS : LANGS);
 const XML = ["/sitemap.xml", "/page-sitemap.xml", "/destination-sitemap.xml", "/legal-sitemap.xml", "/robots.txt", "/tourist-tax-index.csv"];
 

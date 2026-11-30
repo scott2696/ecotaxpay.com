@@ -28,7 +28,8 @@ export default async function LangGuidePage({ params }: Props) {
   const { t } = await getI18n();
   const path = `/guides/${g.slug}`;
   const fr = g.locale === "fr";
-  const checked = date(`${AIRBNB_GUIDE_CHECKED}T12:00:00Z`, g.locale, { day: "numeric", month: "long", year: "numeric" });
+  const checkedOn = g.checked ?? AIRBNB_GUIDE_CHECKED;
+  const checked = date(`${checkedOn}T12:00:00Z`, g.locale, { day: "numeric", month: "long", year: "numeric" });
 
   const schema = graph(siteSchema(), [
     {
@@ -37,7 +38,7 @@ export default async function LangGuidePage({ params }: Props) {
       headline: g.h1,
       description: g.desc,
       inLanguage: g.locale,
-      dateModified: AIRBNB_GUIDE_CHECKED,
+      dateModified: checkedOn,
       url: pageUrl(path),
       mainEntityOfPage: pageUrl(path),
       author: { "@id": `${site.baseUrl}/#organization` },
@@ -94,6 +95,9 @@ export default async function LangGuidePage({ params }: Props) {
         <div>
           <h2 className="text-lg font-semibold">{fr ? "À lire aussi" : "Leggi anche"}</h2>
           <ul className="mt-3 space-y-2 text-sm">
+            {LANG_GUIDES.filter((o) => o.locale === g.locale && o.slug !== g.slug).map((o) => (
+              <li key={o.slug}><Link href={`/guides/${o.slug}`} className="link">{o.h1}</Link></li>
+            ))}
             <li><Link href="/tourist-tax" className="link">{fr ? "Taxe de séjour : définition et fonctionnement" : "Tassa di soggiorno: cos'è e come funziona"}</Link></li>
             <li><Link href="/destinations" className="link">{fr ? "Taxe de séjour par destination" : "Tassa di soggiorno per destinazione"}</Link></li>
             <li><Link href="/tourist-tax-calculator" className="link">{fr ? "Calculateur de taxe de séjour" : "Calcolo tassa di soggiorno"}</Link></li>

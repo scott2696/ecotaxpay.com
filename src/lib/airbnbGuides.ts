@@ -6,7 +6,8 @@ import type { Guide } from "./maltaGuides";
 
 export const AIRBNB_GUIDE_CHECKED = "2026-11-29";
 
-export type LangGuide = Guide & { locale: "fr" | "it"; sources: { label: string; url: string }[]; breadcrumb: string };
+/** `checked`: when this guide's facts were last verified (defaults to AIRBNB_GUIDE_CHECKED). */
+export type LangGuide = Guide & { locale: "fr" | "it"; sources: { label: string; url: string }[]; breadcrumb: string; checked?: string };
 
 export const LANG_GUIDES: LangGuide[] = [
   {
@@ -130,6 +131,165 @@ export const LANG_GUIDES: LangGuide[] = [
     sources: [
       { label: "Airbnb — Riscossione e pagamento della tassa di soggiorno in Italia", url: "https://www.airbnb.it/help/article/2287" },
       { label: "Dipartimento Finanze — Imposta di soggiorno, disciplina del tributo", url: "https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/TARI-Imposta-di-soggiorno-e-altri-tributi-comunali/imposta-di-soggiorno/Disciplina-del-tributo/" },
+    ],
+  },
+  // Italian host guides (Ahrefs via Switchboard, 30 Nov 2026: "dichiarazione imposta di soggiorno" and variants
+  // ≈1,500/mo, "tassa di soggiorno affitti brevi / B&B / come pagare al comune / booking" ≈800/mo — all host searches).
+  // Facts: art. 4 D.Lgs. 23/2011 (Normattiva, text in force 12 Aug 2026), art. 4 c. 5-ter D.L. 50/2017,
+  // MEF Dipartimento delle Finanze pages and the official instructions for the return (31 Mar 2022).
+  {
+    locale: "it",
+    slug: "dichiarazione-imposta-di-soggiorno",
+    checked: "2026-11-30",
+    breadcrumb: "Dichiarazione annuale",
+    title: "Dichiarazione imposta di soggiorno: scadenza e come farla | Eco Tax Pay",
+    desc: "Dichiarazione annuale dell'imposta di soggiorno: chi la presenta (anche per affitti brevi e Airbnb), scadenza del 30 giugno, come si invia all'Agenzia delle Entrate, cosa indicare e sanzioni.",
+    h1: "Dichiarazione annuale dell'imposta di soggiorno: guida per gestori e host",
+    lead: "La dichiarazione annuale dell'imposta di soggiorno si presenta solo in via telematica, tramite i servizi dell'Agenzia delle Entrate, entro il 30 giugno dell'anno successivo: per il 2026 la scadenza è il 30 giugno 2027. La presenta il gestore della struttura ricettiva e, per le locazioni brevi, chi incassa il canone o interviene nel pagamento. Si presenta una dichiarazione per ogni Comune, con i dati trimestre per trimestre.",
+    sections: [
+      {
+        h2: "Chi deve presentare la dichiarazione",
+        paras: [
+          "Il gestore della struttura ricettiva è responsabile del pagamento dell'imposta di soggiorno, con diritto di rivalsa sugli ospiti, e della presentazione della dichiarazione (art. 4, comma 1-ter, D.Lgs. 23/2011, come modificato dall'art. 180 del D.L. 34/2020).",
+          "Per le locazioni brevi (fino a 30 giorni) lo stesso obbligo vale per chi incassa il canone o interviene nel pagamento, compresi agenzie e portali (art. 4, comma 5-ter, D.L. 50/2017). Per i soggiorni su cui Airbnb ha riscosso e versato l'imposta, la dichiarazione la presenta Airbnb; l'host la presenta per le prenotazioni dirette e per gli altri canali.",
+          "Il modello statale non si applica direttamente nelle Province autonome di Trento e Bolzano, in Valle d'Aosta e in Friuli-Venezia Giulia, che hanno un proprio tributo.",
+        ],
+      },
+      {
+        h2: "Scadenza: 30 giugno dell'anno successivo",
+        list: [
+          "Anno d'imposta 2026: entro il 30 giugno 2027.",
+          "Anno d'imposta 2025: la scadenza era il 30 giugno 2026.",
+          "Per correggere o integrare una dichiarazione già inviata si trasmette una \"Dichiarazione sostitutiva\" completa, anche dopo il 30 giugno.",
+        ],
+      },
+      {
+        h2: "Come si presenta, passo per passo",
+        list: [
+          "Accedi all'area riservata dell'Agenzia delle Entrate con le credenziali Fisconline/Entratel, oppure affidati a un intermediario abilitato (per esempio il tuo commercialista o un CAF).",
+          "Scegli l'anno d'imposta e il tipo: \"Nuova dichiarazione\", \"Dichiarazione sostitutiva\" o \"Dichiarazione multipla\" (se servono più invii).",
+          "Inserisci i dati del gestore o di chi incassa il canone, e del dichiarante se è un'altra persona.",
+          "Per ogni struttura nel Comune compila i dati della struttura e i quattro trimestri (vedi sotto).",
+          "Nel riquadro Versamenti indica l'importo annuale complessivo versato al Comune per tutte le strutture, arrotondato all'euro.",
+          "Premi Trasmetti e inserisci il PIN: la ricevuta con il protocollo resta scaricabile nell'area riservata.",
+        ],
+      },
+      {
+        h2: "Una dichiarazione per ogni Comune",
+        paras: [
+          "Il sistema identifica la dichiarazione con anno d'imposta, codice fiscale del gestore e codice catastale del Comune. Tutte le strutture che gestisci nello stesso Comune vanno nella stessa dichiarazione, una dopo l'altra; per strutture in Comuni diversi si presentano dichiarazioni separate.",
+        ],
+      },
+      {
+        h2: "Cosa indicare per ogni trimestre",
+        list: [
+          "Imposta applicata a notte (fino a tre tariffe diverse, separate da punto e virgola).",
+          "Imposta ridotta applicata a notte, se il Comune prevede riduzioni.",
+          "Numero di presenze a tariffa ordinaria, divise per tariffa.",
+          "Numero di presenze esenti e di presenze con riduzione, se previste dal regolamento comunale.",
+          "Nelle Annotazioni puoi indicare le categorie di esenzione applicate (per esempio minori) e altre informazioni.",
+        ],
+        paras: ["I trimestri in cui la struttura non ha operato o non ha riscosso l'imposta restano con i valori predefiniti. Una presenza corrisponde a un ospite per una notte."],
+      },
+      {
+        h2: "Sanzioni",
+        paras: [
+          "Per l'omessa o infedele dichiarazione, le istruzioni ministeriali indicano una sanzione dal 100 al 200% dell'importo dovuto. Per le violazioni commesse dal 1° gennaio 2027 il testo vigente dell'art. 4 prevede il 100% del tributo non versato in caso di omessa dichiarazione e il 40% in caso di dichiarazione infedele, in entrambi i casi non meno di 50 euro (D.Lgs. 147/2026).",
+          "Il mancato, ritardato o parziale versamento al Comune è sanzionato a parte, ai sensi dell'art. 13 del D.Lgs. 471/1997.",
+        ],
+      },
+      {
+        h2: "Preparare i dati durante l'anno",
+        paras: [
+          "La dichiarazione riassume ciò che hai già versato al Comune, alle scadenze del regolamento comunale. Per compilarla servono, per ogni trimestre, le notti e gli ospiti di ogni soggiorno, distinguendo esenti e ridotti.",
+          "Eco Tax Pay calcola l'imposta di ogni prenotazione con le tariffe e le esenzioni del Comune, la incassa dall'ospite con un link di pagamento nella sua lingua ed esporta in CSV, per qualsiasi periodo, notti, adulti, bambini, ospiti tassati e imposta di ogni soggiorno: i numeri da riportare nei trimestri.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Entro quando va presentata la dichiarazione dell'imposta di soggiorno?", a: "Entro il 30 giugno dell'anno successivo. Per l'anno 2026 la scadenza è il 30 giugno 2027." },
+      { q: "La dichiarazione si presenta all'Agenzia delle Entrate o al Comune?", a: "La dichiarazione si invia in via telematica con i servizi dell'Agenzia delle Entrate. L'imposta invece si versa al Comune, alle scadenze del suo regolamento." },
+      { q: "Chi presenta la dichiarazione per le prenotazioni Airbnb?", a: "Airbnb, per i soggiorni su cui ha riscosso e versato l'imposta. L'host, per le prenotazioni dirette e quelle arrivate da altri canali." },
+      { q: "Ho più appartamenti: quante dichiarazioni devo presentare?", a: "Una per Comune: gli appartamenti nello stesso Comune vanno nella stessa dichiarazione, quelli in Comuni diversi in dichiarazioni separate." },
+      { q: "Posso correggere una dichiarazione già inviata?", a: "Sì, ritrasmettendola per intero come \"Dichiarazione sostitutiva\", anche dopo la scadenza del 30 giugno." },
+      { q: "Cosa rischio se non presento la dichiarazione?", a: "Una sanzione amministrativa: dal 100 al 200% dell'importo dovuto secondo le istruzioni ministeriali; per le violazioni dal 2027, il 100% del tributo non versato e almeno 50 euro." },
+    ],
+    cta: { title: "Arriva al 30 giugno con i numeri già pronti.", body: "Eco Tax Pay incassa l'imposta di soggiorno da ogni ospite prima dell'arrivo e ti dà l'export di notti, ospiti ed esenti per compilare la dichiarazione." },
+    sources: [
+      { label: "Normattiva — D.Lgs. 14 marzo 2011, n. 23, art. 4 (testo vigente)", url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2011-03-14;23~art4" },
+      { label: "Dipartimento Finanze — Imposta di soggiorno, disciplina del tributo", url: "https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/TARI-Imposta-di-soggiorno-e-altri-tributi-comunali/imposta-di-soggiorno/Disciplina-del-tributo/" },
+      { label: "Dipartimento Finanze — Dichiarazione telematica imposta di soggiorno", url: "https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/TARI-Imposta-di-soggiorno-e-altri-tributi-comunali/imposta-di-soggiorno/dichiarazione-telematica-imposta-di-soggiorno/" },
+      { label: "Istruzioni per la compilazione della dichiarazione (MEF, 31 marzo 2022)", url: "https://www.finanze.gov.it/export/sites/finanze/.galleries/Documenti/Fiscalita-locale/IMPOSTA_SOGGIORNO_ISTRUZIONI_DEFINITIVE_31.03.2022.pdf" },
+      { label: "Airbnb — Riscossione e pagamento della tassa di soggiorno in Italia", url: "https://www.airbnb.it/help/article/2287" },
+    ],
+  },
+  {
+    locale: "it",
+    slug: "tassa-di-soggiorno-affitti-brevi",
+    checked: "2026-11-30",
+    breadcrumb: "Affitti brevi e B&B",
+    title: "Tassa di soggiorno affitti brevi e B&B: come funziona | Eco Tax Pay",
+    desc: "Tassa di soggiorno negli affitti brevi e nei B&B: è obbligatoria, chi la riscuote (host, Airbnb, Booking), come incassarla dall'ospite, quando versarla al Comune e la dichiarazione annuale.",
+    h1: "Tassa di soggiorno per affitti brevi e B&B: cosa deve fare l'host",
+    lead: "Nei Comuni che l'hanno istituita, la tassa di soggiorno la paga l'ospite, ma la responsabilità è di chi gestisce l'alloggio: per gli affitti brevi, di chi incassa il canone o interviene nel pagamento. L'host la incassa dall'ospite, la versa al Comune alle scadenze del regolamento comunale e presenta la dichiarazione annuale entro il 30 giugno dell'anno successivo. Dove Airbnb la riscuote, per quelle prenotazioni se ne occupa Airbnb.",
+    sections: [
+      {
+        h2: "La tassa di soggiorno è obbligatoria?",
+        paras: [
+          "Sì, nei Comuni che l'hanno istituita con delibera del consiglio comunale: possono farlo i capoluoghi di provincia, le unioni di comuni e i Comuni inclusi negli elenchi regionali delle località turistiche o città d'arte. La legge fissa un massimo di 5 euro a notte, fino a 10 euro in alcuni casi (per esempio Roma).",
+          "Tariffe, esenzioni (spesso i minori fino a una certa età), riduzioni e numero massimo di notti tassate sono stabiliti dal regolamento di ogni Comune.",
+        ],
+      },
+      {
+        h2: "Chi è responsabile negli affitti brevi",
+        paras: [
+          "L'imposta è a carico dell'ospite. Il gestore della struttura, e per le locazioni brevi chi incassa il canone o interviene nel pagamento, è responsabile del pagamento al Comune, con diritto di rivalsa sull'ospite, e della dichiarazione (art. 4, comma 1-ter, D.Lgs. 23/2011; art. 4, comma 5-ter, D.L. 50/2017). In pratica: se l'ospite non paga, l'imposta la devi comunque versare tu.",
+        ],
+      },
+      {
+        h2: "Airbnb, Booking e prenotazioni dirette",
+        list: [
+          "Airbnb: dal 2024 riscuote l'imposta per le locazioni brevi nei Comuni registrati sul suo portale e la versa al Comune. Puoi verificarlo nell'annuncio, in Modifica preferenze > Tasse.",
+          "Booking.com e altri portali: controlla nell'area partner se riscuotono l'imposta per il tuo Comune. Se non lo fanno, resta a te.",
+          "Prenotazioni dirette: la riscossione, il versamento e la dichiarazione sono sempre a carico tuo.",
+        ],
+      },
+      {
+        h2: "Come incassarla dall'ospite",
+        list: [
+          "Calcola l'importo con le tariffe del Comune: notti tassabili × ospiti non esenti × tariffa, rispettando l'eventuale tetto di notti.",
+          "Incassala all'arrivo oppure prima, con un link di pagamento: eviti i contanti al check-in e gli ospiti che se ne dimenticano.",
+          "Rilascia una ricevuta e conserva i dati degli ospiti esenti: molti regolamenti comunali lo chiedono, e servono per i controlli e per la dichiarazione.",
+        ],
+      },
+      {
+        h2: "Quando e come versarla al Comune",
+        paras: [
+          "Le scadenze e le modalità del versamento (mensile, trimestrale o altro, e il portale da usare) le stabilisce il regolamento di ogni Comune: controlla il sito del tuo Comune o il suo portale dell'imposta di soggiorno. Il mancato o ritardato versamento è sanzionato ai sensi dell'art. 13 del D.Lgs. 471/1997.",
+          "Entro il 30 giugno dell'anno successivo presenti poi la dichiarazione annuale, con le presenze trimestre per trimestre e il totale versato.",
+        ],
+      },
+      {
+        h2: "Come ti aiuta Eco Tax Pay",
+        paras: [
+          "Eco Tax Pay calcola l'imposta di ogni prenotazione con le tariffe e le esenzioni del Comune (Roma, Milano, Firenze, Napoli e altre città già pronte, oppure la tariffa del tuo Comune), invia all'ospite un link di pagamento nella sua lingua prima dell'arrivo, emette una ricevuta di pagamento numerata e accredita il denaro direttamente a te. Per versamenti e dichiarazione esporti in CSV notti, ospiti, esenti e imposta di ogni soggiorno.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "La tassa di soggiorno è obbligatoria per gli affitti brevi?", a: "Sì, se il Comune l'ha istituita: si applica anche alle locazioni brevi e ai B&B, con le tariffe e le esenzioni del regolamento comunale." },
+      { q: "Chi paga la tassa di soggiorno, l'host o l'ospite?", a: "La paga l'ospite. L'host la incassa e la versa al Comune ed è responsabile del pagamento: se non la incassa, deve versarla comunque." },
+      { q: "Su Airbnb la tassa di soggiorno è inclusa?", a: "Nei Comuni registrati sul portale di Airbnb sì: Airbnb la aggiunge alla prenotazione e la versa al Comune. Negli altri Comuni resta all'host." },
+      { q: "Booking riscuote la tassa di soggiorno?", a: "Dipende dal Comune e dagli accordi della piattaforma: verifica nell'area partner. Se Booking non la riscuote, la incassi tu dall'ospite." },
+      { q: "Quando va versata la tassa di soggiorno al Comune?", a: "Alle scadenze fissate dal regolamento del tuo Comune. La dichiarazione annuale si presenta poi entro il 30 giugno dell'anno successivo." },
+      { q: "Serve una ricevuta per la tassa di soggiorno?", a: "Molti regolamenti comunali chiedono di rilasciare all'ospite una ricevuta o quietanza: controlla quello del tuo Comune." },
+    ],
+    cta: { title: "Incassa la tassa di soggiorno prima che l'ospite arrivi.", body: "Link di pagamento nella lingua dell'ospite, tariffe ed esenzioni del tuo Comune, ricevuta numerata e soldi direttamente a te." },
+    sources: [
+      { label: "Normattiva — D.Lgs. 14 marzo 2011, n. 23, art. 4 (testo vigente)", url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2011-03-14;23~art4" },
+      { label: "Dipartimento Finanze — Imposta di soggiorno, disciplina del tributo", url: "https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/TARI-Imposta-di-soggiorno-e-altri-tributi-comunali/imposta-di-soggiorno/Disciplina-del-tributo/" },
+      { label: "Istruzioni per la compilazione della dichiarazione (MEF, 31 marzo 2022)", url: "https://www.finanze.gov.it/export/sites/finanze/.galleries/Documenti/Fiscalita-locale/IMPOSTA_SOGGIORNO_ISTRUZIONI_DEFINITIVE_31.03.2022.pdf" },
+      { label: "Airbnb — Riscossione e pagamento della tassa di soggiorno in Italia", url: "https://www.airbnb.it/help/article/2287" },
     ],
   },
 ];

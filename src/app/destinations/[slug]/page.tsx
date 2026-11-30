@@ -148,7 +148,16 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
         </section>
 
         {c.code === "IT" && locale === "it" && (
-          <p className="text-sm"><Link href="/guides/tassa-di-soggiorno-airbnb" className="link">Tassa di soggiorno e Airbnb: chi la riscuote e cosa resta all&apos;host</Link></p>
+          // Italian host guides: what the host has to do (collect, pay the Comune, file the annual return).
+          <nav aria-label="Guide per host" className="flex flex-wrap gap-2 text-sm">
+            {[
+              ["/guides/tassa-di-soggiorno-affitti-brevi", "Affitti brevi e B&B: cosa deve fare l'host"],
+              ["/guides/dichiarazione-imposta-di-soggiorno", "Dichiarazione annuale: scadenza e come farla"],
+              ["/guides/tassa-di-soggiorno-airbnb", "Tassa di soggiorno e Airbnb"],
+            ].map(([href, label]) => (
+              <Link key={href} href={href} className="inline-flex items-center rounded-full border border-[var(--line-strong)] px-4 py-2 font-medium transition-colors hover:bg-white/[0.06]">{label}</Link>
+            ))}
+          </nav>
         )}
 
         {r.id === "mt-all" && (

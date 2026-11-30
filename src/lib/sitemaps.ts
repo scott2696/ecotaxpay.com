@@ -34,7 +34,7 @@ export const SITEMAPS: Record<string, SitemapPage[]> = {
     ...HUBS.map((h) => ({ path: `/destinations/${h.slug}`, priority: 0.7, changefreq: "monthly" as const, updated: hubDestinations(h).map((d) => d.region.verifiedOn).sort().at(-1)! })),
     ...DESTINATIONS.map((d) => ({ path: destinationPath(d), priority: 0.7, changefreq: "monthly" as const, updated: d.region.verifiedOn })),
     ...GUIDE_SLUGS.map((g) => ({ path: guidePath(g), priority: 0.7, changefreq: "monthly" as const, updated: GUIDE_CHECKED, langs: GUIDE_LOCALES })),
-    ...LANG_GUIDES.map((g) => ({ path: `/guides/${g.slug}`, priority: 0.7, changefreq: "monthly" as const, updated: AIRBNB_GUIDE_CHECKED, langs: [g.locale] })),
+    ...LANG_GUIDES.map((g) => ({ path: `/guides/${g.slug}`, priority: 0.7, changefreq: "monthly" as const, updated: g.checked ?? AIRBNB_GUIDE_CHECKED, langs: [g.locale] })),
   ],
   legal: [
     { path: "/terms", priority: 0.3, changefreq: "yearly", updated: LEGAL_UPDATED },
