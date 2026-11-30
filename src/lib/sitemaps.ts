@@ -10,6 +10,7 @@ import { INDEX_UPDATED } from "./touristTaxIndex";
 import { GUIDE_CHECKED, GUIDE_LOCALES, GUIDE_SLUGS, guidePath } from "./maltaGuides";
 import { AIRBNB_GUIDE_CHECKED, LANG_GUIDES } from "./airbnbGuides";
 import { EXPLAINER_CHECKED } from "./touristTaxExplainer";
+import { PARTNER_PAGE_LOCALES } from "./partnersPage";
 
 /** Last change to the destination page template itself (30 Nov 2026: "Hosting in <place>?" box), not to the rates. */
 const DESTINATION_PAGES_CHANGED = "2026-11-30";
@@ -28,6 +29,7 @@ export const SITEMAPS: Record<string, SitemapPage[]> = {
     { path: "/tourist-tax", priority: 0.9, changefreq: "monthly", updated: EXPLAINER_CHECKED },
     { path: "/tourist-tax-calculator", priority: 0.8, changefreq: "monthly", updated: "2026-11-28" },
     { path: "/tourist-tax-index", priority: 0.8, changefreq: "monthly", updated: INDEX_UPDATED },
+    { path: "/partners", priority: 0.6, changefreq: "monthly", updated: "2026-11-30", langs: PARTNER_PAGE_LOCALES },
     { path: "/login", priority: 0.3, changefreq: "yearly", updated: "2026-11-20" },
     { path: "/sitemap", priority: 0.2, changefreq: "monthly", updated: "2026-11-22" },
   ],

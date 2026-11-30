@@ -2,7 +2,8 @@
 // Without a Stripe key (demo mode) it is simulated.
 import type Stripe from "stripe";
 import { isDemoMode, site, stripe } from "./config";
-import { TRIAL_DAYS, visitorPlan, type Plan, type PlanId } from "./pricing";
+import { trialDaysFor } from "./partners";
+import { visitorPlan, type Plan, type PlanId } from "./pricing";
 import { getHostBy, updateHost, type Host, type SubscriptionStatus } from "./store";
 import { alertOwner, formatAmount, planText } from "./ownerAlerts";
 import { trackEvent } from "./tracker";
@@ -62,8 +63,10 @@ export async function startSubscription(host: Host, planId: PlanId = "monthly"):
   const price = { currency: plan.currency, amount: plan.amount, months: plan.months };
   // One free trial per account, for hosts who never had a subscription.
   const trial = !host.subscription.trialUsed && !host.subscription.stripeSubscriptionId;
+  // 30 days, or 60 for hosts who signed up through a partner's link.
+  const trialDays = trialDaysFor(host.signupFrom);
   if (isDemoMode()) {
-    const end = trial ? new Date(Date.now() + TRIAL_DAYS * 86400000).toISOString() : addMonths(plan.months);
+    const end = trial ? new Date(Date.now() + trialDays * 86400000).toISOString() : addMonths(plan.months);
     await updateHost(host.id, { subscription: { status: trial ? "trialing" : "active", demo: true, currentPeriodEnd: end, cancelAtPeriodEnd: false, price, trialUsed: true, cardOnFile: true } });
     return "/host/account?subscribed=1";
   }
@@ -82,9 +85,9 @@ export async function startSubscription(host: Host, planId: PlanId = "monthly"):
     line_items: [{ quantity: 1, price: await planPrice(s, plan) }],
     subscription_data: {
       metadata: { hostId: host.id, plan: plan.id },
-      // Free trial with the card taken at sign-up: nothing is charged for 30 days, then the plan is
+      // Free trial with the card taken at sign-up: nothing is charged during the trial, then the plan is
       // charged automatically unless the host cancels before the trial ends.
-      ...(trial ? { trial_period_days: TRIAL_DAYS } : {}),
+      ...(trial ? { trial_period_days: trialDays } : {}),
     },
     // Proper invoices for business hosts: billing address and (optional) VAT number, saved on the customer.
     billing_address_collection: "auto",
@@ -95,7 +98,7 @@ export async function startSubscription(host: Host, planId: PlanId = "monthly"):
     custom_text: {
       submit: {
         message: trial
-          ? `${TRIAL_DAYS} days free: nothing is charged today. Unless you cancel before the trial ends, your card is then charged ${plan.label} ${RENEWS_EN[plan.id]} until you cancel from your Account page. By continuing you agree to the ${site.name} Terms & Conditions (${site.baseUrl}/terms) and Privacy Policy (${site.baseUrl}/privacy).`
+          ? `${trialDays} days free: nothing is charged today. Unless you cancel before the trial ends, your card is then charged ${plan.label} ${RENEWS_EN[plan.id]} until you cancel from your Account page. By continuing you agree to the ${site.name} Terms & Conditions (${site.baseUrl}/terms) and Privacy Policy (${site.baseUrl}/privacy).`
           : `By subscribing you agree to the ${site.name} Terms & Conditions (${site.baseUrl}/terms) and Privacy Policy (${site.baseUrl}/privacy). ${plan.label} ${RENEWS_EN[plan.id]} until you cancel from your Account page.`,
       },
     },

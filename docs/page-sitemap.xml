@@ -470,6 +470,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ecotaxpay.com/partners/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/partners/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ecotaxpay.com/es/partners/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ecotaxpay.com/it/partners/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/partners/"/>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/es/partners/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/partners/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ecotaxpay.com/es/partners/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ecotaxpay.com/it/partners/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/partners/"/>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/it/partners/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/partners/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ecotaxpay.com/es/partners/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ecotaxpay.com/it/partners/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/partners/"/>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ecotaxpay.com/sitemap/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/sitemap/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://ecotaxpay.com/es/sitemap/"/>
