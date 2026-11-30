@@ -43,6 +43,7 @@ export function siteSchema() {
       knowsAbout: ["Tourist tax", "City tax", "Eco contribution (Malta)", "Kurtaxe", "Ortstaxe", "Tassa di soggiorno", "Taxe de séjour", "Tasa turística", "Ecotasa", "Short-term rental compliance", "Holiday rental hosting"],
       areaServed: ["MT", "IT", "ES", "PT", "GR", "NL", "DE", "AT", "CZ", "GB", "HR", "SI", "US"],
       foundingLocation: { "@type": "Place", name: "Malta" },
+      sameAs: Object.values(site.social),
     },
     {
       "@type": "WebSite",
