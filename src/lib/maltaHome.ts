@@ -1,3 +1,5 @@
+// Homepage copy for English and Maltese: global hero (hosts everywhere), Malta sections below (home market).
+// Was Malta-first 2026-11-29; made global 2026-11-30 at the user's request.
 // Malta-first homepage copy (English and Maltese only; the other languages keep the Europe homepage).
 // Approved blueprint, 29 Nov 2026 — keyword research and competitor analysis in strategy/seo.
 // Rates are passed in from the rate data (src/lib/taxRules.ts) so the copy never drifts from what we charge.
@@ -42,19 +44,17 @@ export type MaltaCopy = {
 
 const en = (v: MaltaVars): MaltaCopy => ({
   meta: {
-    title: "Eco Tax Malta: Collect It From Every Guest | Eco Tax Pay",
-    desc: v.law2027
-      ? `Collect Malta's eco tax from every guest before arrival: the right rate and cap for each stay, paid straight to you. No guest fees. Try 30 days free.`
-      : `Collect Malta's eco tax from every guest before arrival: ${v.rate} per adult a night, cap applied, paid straight to you. No guest fees. Try 30 days free.`,
+    title: "Collect Tourist Tax & Malta Eco Tax From Guests | Eco Tax Pay",
+    desc: "Collect tourist tax from every guest before they arrive, in any city or country, from Malta's eco tax to Rome and Barcelona. No guest fees. Try it for free.",
   },
   hero: {
-    eyebrow: "For Malta and Gozo hosts",
-    line1: "Collect Malta's eco\u00a0tax",
+    eyebrow: "For hosts everywhere · from Malta to Rome",
+    line1: "Collect tourist\u00a0tax",
     line2: "before",
     line3: "your guests arrive.",
-    sub: "Eco Tax Pay works out the eco contribution for every booking, sends your guest a payment link in their own language, and gives you a numbered receipt for each stay. Your guest pays the eco-tax and nothing else, straight to you.",
+    sub: `Eco Tax Pay works out the right tourist, city or eco tax for every booking in ${v.count} destinations, or your own local rate anywhere, sends your guest a payment link in their language, and gives you a numbered receipt. Your guest pays the tax and nothing else, straight to you.`,
     points: [
-      `${v.rate} per adult a night, with the 18+ rule and the ${v.cap} cap applied`,
+      `Verified rates for ${v.count} destinations, from Malta and Rome to Barcelona and Lisbon, or set your own`,
       "Airbnb, Booking.com, Vrbo and 20+ more calendars",
       "No fee for your guests: card, bank transfer, Revolut, PayPal and more go straight to you",
     ],
@@ -78,7 +78,7 @@ const en = (v: MaltaVars): MaltaCopy => ({
   },
   problem: {
     eyebrow: "Sound familiar?",
-    title: "Airbnb and Booking.com don't collect Malta's eco tax. You do.",
+    title: "Airbnb and Booking.com don't collect every tourist tax. In Malta, you do.",
     body: "The guest owes it, but the law makes you collect it, record it and pay it over. Most hosts still do that by hand.",
     items: [
       { title: "Cash left on the kitchen table", body: `“Just leave ${v.example} by the coffee machine.” Then you count it, note it and hope it's all there.` },
@@ -115,7 +115,7 @@ const en = (v: MaltaVars): MaltaCopy => ({
   },
   audience: {
     eyebrow: "Who it's for",
-    title: "Built for every kind of Malta host",
+    title: "Built for every kind of host",
     items: [
       { title: "One or two holiday lets", body: "Set up in ten minutes. Links go out from your phone, and the eco-tax is settled before the keys are.", cta: "start" },
       { title: "B&Bs and guest houses", body: "Many rooms, one list. See who has paid today and send the rest a reminder.", cta: "start" },
@@ -190,25 +190,23 @@ const en = (v: MaltaVars): MaltaCopy => ({
       { q: "What does it cost?", a: `${v.price} a month after a 30-day free trial, for unlimited properties. No fee for your guests and no commission on the eco-tax.` },
     ],
   },
-  beyond: { title: "Hosting outside Malta as well?", body: `The same account covers ${v.count} destinations across Europe and beyond, each checked against official sources.` },
-  final: { title1: "Collect your next guest's", title2: "eco tax in two minutes.", body: "Add your property, connect your calendar and send the first link today. 30 days free." },
+  beyond: { title: `Tourist tax rates for ${v.count} destinations`, body: "One account for every property you host: verified rates for Malta, Rome, Florence, Milan, Naples, Barcelona, the Balearic Islands, Lisbon, Porto, Greece, Amsterdam, Berlin, Vienna, Prague, Edinburgh, Dubrovnik, Ljubljana and Oʻahu, or your own local rate anywhere else." },
+  final: { title1: "Collect your next guest's", title2: "tourist tax in two minutes.", body: "Add your property, connect your calendar and send the first link today. 30 days free." },
 });
 
 const mt = (v: MaltaVars): MaltaCopy => ({
   meta: {
-    title: "Eco Tax Malta: Iġbor Mingħand Kull Mistieden | Eco Tax Pay",
-    desc: v.law2027
-      ? "Iġbor l-eco tax ta' Malta mingħand kull mistieden qabel jasal: ir-rata u l-limitu t-tajba għal kull soġġorn, imħallsa direttament lilek. L-ebda ħlas żejjed. 30 jum b'xejn."
-      : `Iġbor l-eco tax ta' Malta mingħand kull mistieden qabel jasal: ${v.rate} kull adult kull lejl, bil-limitu applikat, imħallsa direttament lilek. 30 jum b'xejn.`,
+    title: "Iġbor it-Taxxa Turistika u l-Eco Tax ta' Malta | Eco Tax Pay",
+    desc: "Iġbor it-taxxa turistika mingħand kull mistieden qabel jasal, f'kull belt jew pajjiż: l-eco tax ta' Malta, Ruma, Barċellona u aktar. Links f'6 lingwi. Ipprovah b'xejn.",
   },
   hero: {
-    eyebrow: "Għal hosts f'Malta u Għawdex",
-    line1: "Iġbor l-eco\u00a0tax ta'\u00a0Malta",
+    eyebrow: "Għal hosts kullimkien · minn Malta sa Ruma",
+    line1: "Iġbor it-taxxa\u00a0turistika",
     line2: "qabel",
     line3: "jaslu l-mistednin tiegħek.",
-    sub: "Eco Tax Pay jikkalkula l-kontribuzzjoni ambjentali għal kull booking, jibgħat lill-mistieden link tal-ħlas bil-lingwa tiegħu, u jagħtik riċevuta numerata għal kull soġġorn. Il-mistieden iħallas l-eco tax biss, direttament lilek.",
+    sub: `Eco Tax Pay jikkalkula t-taxxa turistika, tal-belt jew eco t-tajba għal kull booking f'${v.count} destinazzjoni, jew ir-rata lokali tiegħek kullimkien, jibgħat lill-mistieden link tal-ħlas bil-lingwa tiegħu, u jagħtik riċevuta numerata. Il-mistieden iħallas it-taxxa biss, direttament lilek.`,
     points: [
-      `${v.rate} kull adult kull lejl, bir-regola tat-18-il sena u l-limitu ta' ${v.cap} applikati`,
+      `Rati ċċekkjati għal ${v.count} destinazzjoni, minn Malta u Ruma sa Barċellona u Lisbona, jew issettja r-rata tiegħek`,
       "Airbnb, Booking.com, Vrbo u aktar minn 20 kalendarju ieħor",
       "L-ebda ħlas żejjed għall-mistednin: karta, bank transfer, Revolut, PayPal u aktar jaslu direttament għandek",
     ],
@@ -232,7 +230,7 @@ const mt = (v: MaltaVars): MaltaCopy => ({
   },
   problem: {
     eyebrow: "Tagħraf din?",
-    title: "Airbnb u Booking.com ma jiġbrux l-eco tax ta' Malta. Int tiġborha.",
+    title: "Airbnb u Booking.com ma jiġbrux kull taxxa turistika. F'Malta, int tiġborha.",
     body: "Il-mistieden għandu jħallasha, iżda l-liġi tobbligak tiġborha, tirreġistraha u tħallasha. Ħafna hosts għadhom jagħmlu dan bl-idejn.",
     items: [
       { title: "Flus kontanti fuq il-mejda tal-kċina", body: `“Ħalli ${v.example} ħdejn il-magna tal-kafè.” Imbagħad tgħoddhom, tniżżilhom u tittama li hemm kollox.` },
@@ -269,7 +267,7 @@ const mt = (v: MaltaVars): MaltaCopy => ({
   },
   audience: {
     eyebrow: "Għal min hu",
-    title: "Mibni għal kull tip ta' host f'Malta",
+    title: "Mibni għal kull tip ta' host",
     items: [
       { title: "Kiri wieħed jew tnejn għall-btajjel", body: "Tibda f'għaxar minuti. Il-links joħorġu mill-mowbajl tiegħek, u l-eco tax titħallas qabel ma tingħata ċ-ċavetta.", cta: "start" },
       { title: "B&Bs u guest houses", body: "Ħafna kmamar, lista waħda. Ara min ħallas illum u ibgħat reminder lill-bqija.", cta: "start" },
@@ -344,8 +342,8 @@ const mt = (v: MaltaVars): MaltaCopy => ({
       { q: "Kemm jiswa?", a: `${v.price} fix-xahar wara prova ta' 30 jum b'xejn, għal proprjetajiet bla limitu. L-ebda ħlas għall-mistednin u l-ebda kummissjoni fuq l-eco tax.` },
     ],
   },
-  beyond: { title: "Għandek proprjetajiet barra minn Malta wkoll?", body: `L-istess kont ikopri ${v.count} destinazzjoni madwar l-Ewropa u lil hinn, kull waħda ċċekkjata ma' sorsi uffiċjali.` },
-  final: { title1: "Iġbor l-eco tax tal-mistieden li jmiss", title2: "f'żewġ minuti.", body: "Żid il-proprjetà tiegħek, qabbad il-kalendarju u ibgħat l-ewwel link illum. 30 jum b'xejn." },
+  beyond: { title: `Rati tat-taxxa turistika għal ${v.count} destinazzjoni`, body: "Kont wieħed għal kull proprjetà: rati ċċekkjati għal Malta, Ruma, Firenze, Milan, Napli, Barċellona, il-Baleari, Lisbona, Porto, il-Greċja, Amsterdam, Berlin, Vjenna, Praga, Edinburgh, Dubrovnik, Ljubljana u Oʻahu, jew ir-rata lokali tiegħek kullimkien ieħor." },
+  final: { title1: "Iġbor it-taxxa turistika tal-mistieden li jmiss", title2: "f'żewġ minuti.", body: "Żid il-proprjetà tiegħek, qabbad il-kalendarju u ibgħat l-ewwel link illum. 30 jum b'xejn." },
 });
 
 export function maltaCopy(locale: string, v: MaltaVars): MaltaCopy {
