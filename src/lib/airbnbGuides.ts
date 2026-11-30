@@ -7,7 +7,7 @@ import type { Guide } from "./maltaGuides";
 export const AIRBNB_GUIDE_CHECKED = "2026-11-29";
 
 /** `checked`: when this guide's facts were last verified (defaults to AIRBNB_GUIDE_CHECKED). */
-export type LangGuide = Guide & { locale: "fr" | "it"; sources: { label: string; url: string }[]; breadcrumb: string; checked?: string };
+export type LangGuide = Guide & { locale: "fr" | "it" | "es"; sources: { label: string; url: string }[]; breadcrumb: string; checked?: string };
 
 export const LANG_GUIDES: LangGuide[] = [
   {
@@ -290,6 +290,91 @@ export const LANG_GUIDES: LangGuide[] = [
       { label: "Dipartimento Finanze — Imposta di soggiorno, disciplina del tributo", url: "https://www.finanze.gov.it/it/fiscalita/fiscalita-regionale-e-locale/TARI-Imposta-di-soggiorno-e-altri-tributi-comunali/imposta-di-soggiorno/Disciplina-del-tributo/" },
       { label: "Istruzioni per la compilazione della dichiarazione (MEF, 31 marzo 2022)", url: "https://www.finanze.gov.it/export/sites/finanze/.galleries/Documenti/Fiscalita-locale/IMPOSTA_SOGGIORNO_ISTRUZIONI_DEFINITIVE_31.03.2022.pdf" },
       { label: "Airbnb — Riscossione e pagamento della tassa di soggiorno in Italia", url: "https://www.airbnb.it/help/article/2287" },
+    ],
+  },
+  // Spanish host guide for Catalonia (Ahrefs ES, 30 Nov 2026: "modelo 950" 80/mo). Facts: Agència Tributària de
+  // Catalunya IEET pages (obligats tributaris, tràmit, període de presentació), read 30 Nov 2026.
+  {
+    locale: "es",
+    slug: "modelo-950-impuesto-estancias-turisticas",
+    checked: "2026-11-30",
+    breadcrumb: "Modelo 950",
+    title: "Modelo 950: impuesto turístico de Cataluña | Eco Tax Pay",
+    desc: "Modelo 950 del impuesto sobre estancias en establecimientos turísticos: quién lo presenta (también viviendas de uso turístico), plazos de abril y octubre, cómo se presenta y paga en la ATC y qué poner en la factura.",
+    h1: "Modelo 950: cómo declarar y pagar el impuesto turístico en Cataluña",
+    lead: "En Cataluña el impuesto sobre las estancias en establecimientos turísticos lo paga el huésped, pero lo cobra y lo declara el titular del alojamiento, también de una vivienda de uso turístico. Se presenta y se paga con el modelo 950, por internet en la sede electrónica de la Agència Tributària de Catalunya (ATC), dos veces al año: del 1 al 20 de octubre (estancias de abril a septiembre) y del 1 al 20 de abril (estancias de octubre a marzo).",
+    sections: [
+      {
+        h2: "Quién presenta el modelo 950",
+        paras: [
+          "El huésped es el contribuyente; el titular del establecimiento turístico es el sustituto del contribuyente: debe cobrar el impuesto al huésped y es quien está obligado a presentar la autoliquidación. El impuesto se aplica también a las viviendas de uso turístico (HUT).",
+          "El modelo 950 es el caso general. Existen también el modelo 940 (cruceros) y el 920 (autoliquidación agregada).",
+        ],
+      },
+      {
+        h2: "Plazos: abril y octubre",
+        list: [
+          "Estancias del 1 de abril al 30 de septiembre: se presentan y pagan del 1 al 20 de octubre.",
+          "Estancias del 1 de octubre al 31 de marzo: se presentan y pagan del 1 al 20 de abril.",
+          "Si en un periodo no hay importe a ingresar no hay que presentar autoliquidación, pero hay que conservar la documentación hasta que prescriba.",
+        ],
+      },
+      {
+        h2: "Antes de empezar: número del Registro de Turismo de Cataluña",
+        paras: [
+          "La declaración pide el número del Registro de Turismo de Cataluña (RTC). Las viviendas de uso turístico tienen que estar habilitadas: el ayuntamiento lo comunica al RTC, que asigna el número al titular de forma automática. Para entrar en la sede de la ATC necesitas una identificación digital (certificado digital, idCAT Mòbil u otras).",
+        ],
+      },
+      {
+        h2: "Cómo se presenta, paso a paso",
+        list: [
+          "Entra en el trámite \"Modelos 950, 940 y 920\" de la sede electrónica de la ATC con tu identificación digital.",
+          "En la pestaña \"Establecimientos/cruceros\" da de alta el alojamiento y el sujeto pasivo.",
+          "En la pestaña \"Estancias\" indica, para el periodo, las estancias sujetas y las exentas.",
+          "En \"Autoliquidaciones\" presenta y paga: en un solo paso con tarjeta o Bizum (hasta 100.000 €) o domiciliación, o bien presenta y paga después en una entidad colaboradora con la carta de pago en PDF.",
+          "Para corregir una autoliquidación ya presentada se presenta una autoliquidación complementaria.",
+        ],
+      },
+      {
+        h2: "Qué debe ver el huésped en la factura",
+        paras: [
+          "En la factura de la estancia el importe del impuesto debe aparecer separado del precio del alojamiento, indicando el número de unidades de estancia y el tipo aplicado.",
+        ],
+      },
+      {
+        h2: "Exenciones y recargo municipal",
+        list: [
+          "Exentos, entre otros: los menores de 17 años, las estancias por motivos de salud y la Red Catalana de Instalaciones Juveniles. Para algunos casos la ATC tiene modelos de declaración responsable.",
+          "Barcelona aplica un recargo municipal desde el 1 de junio de 2021; desde el 1 de octubre de 2026 también Castelldefels, Esplugues de Llobregat, L'Hospitalet de Llobregat, El Prat de Llobregat, Sabadell, Sant Cugat del Vallès y Sant Just Desvern. El recargo se declara en la misma autoliquidación.",
+        ],
+      },
+      {
+        h2: "¿Y Airbnb u otras plataformas?",
+        paras: [
+          "Las plataformas solo pueden cobrar el impuesto como \"asistentes en la recaudación\" con una habilitación expresa de la Administración y un convenio firmado. Comprueba en cada anuncio si la plataforma lo cobra; si no, y en las reservas directas, lo cobras tú. Las plataformas que contratan en nombre del huésped pueden ser responsables solidarias.",
+        ],
+      },
+      {
+        h2: "Llegar a abril y octubre con los números hechos",
+        paras: [
+          "Eco Tax Pay calcula el impuesto de cada reserva con la tarifa de Barcelona (impuesto más recargo, tope de noches y exención de menores) o la de tu municipio, lo cobra al huésped con un enlace de pago en su idioma antes de la llegada, emite un recibo de pago numerado y exporta en CSV las noches, huéspedes, exentos e importe de cada estancia para rellenar la pestaña de estancias.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "¿Qué es el modelo 950?", a: "La autoliquidación del impuesto sobre las estancias en establecimientos turísticos de Cataluña, caso general. La presenta el titular del alojamiento, también de viviendas de uso turístico." },
+      { q: "¿Cuándo se presenta el modelo 950?", a: "Del 1 al 20 de octubre por las estancias de abril a septiembre, y del 1 al 20 de abril por las de octubre a marzo." },
+      { q: "¿Dónde se presenta el modelo 950?", a: "Solo por internet, en la sede electrónica de la Agència Tributària de Catalunya, con identificación digital." },
+      { q: "¿Hay que presentarlo si no he tenido huéspedes?", a: "No, si no hay importe a ingresar no se presenta, pero hay que conservar la documentación." },
+      { q: "¿Quién paga la tasa turística en un piso turístico?", a: "El huésped. El titular del piso se la cobra, la indica aparte en la factura y la ingresa con el modelo 950." },
+      { q: "¿Cómo corrijo un modelo 950 ya presentado?", a: "Presentando una autoliquidación complementaria." },
+    ],
+    cta: { title: "Cobra la tasa turística antes de que lleguen.", body: "Enlace de pago en el idioma del huésped, tarifa de Barcelona con recargo y exenciones, recibo numerado y exportación para el modelo 950." },
+    sources: [
+      { label: "ATC — Impuesto sobre las estancias en establecimientos turísticos", url: "https://atc.gencat.cat/es/tributs/ieet/" },
+      { label: "ATC — Obligados tributarios", url: "https://atc.gencat.cat/es/tributs/ieet/obligats-tributaris/" },
+      { label: "ATC — Trámite: modelos 950, 940 y 920", url: "https://atc.gencat.cat/es/tributs/ieet/tramit-ieet/" },
+      { label: "ATC — Periodo de presentación", url: "https://atc.gencat.cat/es/tributs/ieet/periode-presentacio/" },
     ],
   },
 ];

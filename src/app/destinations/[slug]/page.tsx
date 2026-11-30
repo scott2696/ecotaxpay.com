@@ -79,6 +79,17 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
   const fmtLongDate = (iso: string) => date(`${iso}T12:00:00Z`, locale, { day: "numeric", month: "long", year: "numeric" });
   const source = bestSource(r.sources ?? []);
   const anyCap = rows.find((x) => x.cap)?.cap;
+  // Host guides that exist in this page's language (Italian: Italian cities; Spanish: Barcelona). Malta has its own guide row below.
+  const hostGuides: [string, string][] =
+    c.code === "IT" && locale === "it"
+      ? [
+          ["/guides/tassa-di-soggiorno-affitti-brevi", "Affitti brevi e B&B: cosa deve fare l'host"],
+          ["/guides/dichiarazione-imposta-di-soggiorno", "Dichiarazione annuale: scadenza e come farla"],
+          ["/guides/tassa-di-soggiorno-airbnb", "Tassa di soggiorno e Airbnb"],
+        ]
+      : r.id === "es-barcelona" && locale === "es"
+        ? [["/guides/modelo-950-impuesto-estancias-turisticas", "Modelo 950: cómo declarar y pagar el impuesto"]]
+        : [];
 
   const faqs = [
     { q: seo?.how ?? t("dest.faq.how.q", { tax: r.taxName }), a: explanation.join(" ") },
@@ -147,18 +158,23 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
           </p>
         </section>
 
-        {c.code === "IT" && locale === "it" && (
-          // Italian host guides: what the host has to do (collect, pay the Comune, file the annual return).
-          <nav aria-label="Guide per host" className="flex flex-wrap gap-2 text-sm">
-            {[
-              ["/guides/tassa-di-soggiorno-affitti-brevi", "Affitti brevi e B&B: cosa deve fare l'host"],
-              ["/guides/dichiarazione-imposta-di-soggiorno", "Dichiarazione annuale: scadenza e come farla"],
-              ["/guides/tassa-di-soggiorno-airbnb", "Tassa di soggiorno e Airbnb"],
-            ].map(([href, label]) => (
-              <Link key={href} href={href} className="inline-flex items-center rounded-full border border-[var(--line-strong)] px-4 py-2 font-medium transition-colors hover:bg-white/[0.06]">{label}</Link>
-            ))}
-          </nav>
-        )}
+        {/* For hosts: what a host here has to do, with the host guides for this place and language. */}
+        <section aria-labelledby="hosts-h" className="panel p-6">
+          <h2 id="hosts-h" className="text-xl font-semibold tracking-tight">{t("dest.hosts.h", { place })}</h2>
+          <ul className="mt-3 list-disc space-y-1.5 ps-5 text-sm leading-relaxed text-[var(--muted)]">
+            <li>{t("dest.hosts.collect", { rate: rateSummary(r, main, today, t) })}</li>
+            <li>{t("dest.hosts.pay")}</li>
+            <li>{t("dest.hosts.platforms")}</li>
+          </ul>
+          {hostGuides.length > 0 && (
+            <nav aria-label={t("dest.hosts.guide")} className="mt-4 flex flex-wrap gap-2 text-sm">
+              {hostGuides.map(([href, label]) => (
+                <Link key={href} href={href} className="inline-flex items-center rounded-full border border-[var(--line-strong)] px-4 py-2 font-medium transition-colors hover:bg-white/[0.06]">{label}</Link>
+              ))}
+            </nav>
+          )}
+          <a href={registerHref(`dest-hosts-${d.slug}`)} className="btn btn-primary btn-sm mt-5">{t("dest.hosts.cta")}</a>
+        </section>
 
         {r.id === "mt-all" && (
           // Malta host guides (English and Maltese; other languages link to the English guide).

@@ -1,4 +1,5 @@
 import { isSubscribed } from "@/lib/auth";
+import Link from "next/link";
 import Icon from "@/components/Icon";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -194,6 +195,13 @@ export default async function GuestPage({
       <p className="text-center text-xs text-[var(--muted)]">
         {paid ? (property ? `${t("guest.bookmark")} ` : "") : `${t("guest.detailsWrong")} `}{t("guest.collectedBy", { name: issuer.name })}
       </p>
+      {/* After payment only: a quiet note for guests who are hosts themselves. */}
+      {paid && (
+        <p className="text-center text-xs text-[var(--muted)]">
+          {t("guest.hostPromo")}{" "}
+          <Link href="/?ref=guest-page" className="underline underline-offset-4 hover:text-[var(--ink)]">{t("guest.hostPromoCta")}</Link>
+        </p>
+      )}
     </main>
   );
 }
