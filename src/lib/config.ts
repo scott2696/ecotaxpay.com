@@ -20,7 +20,7 @@ export const site = {
   domain: "ecotaxpay.com",
   supportEmail: process.env.SUPPORT_EMAIL || "support@ecotaxpay.com",
   /** Official social profiles (footer icons + Organization sameAs). */
-  social: { instagram: "https://www.instagram.com/ecotaxpay/" },
+  social: { instagram: "https://www.instagram.com/ecotaxpay/", facebook: "https://www.facebook.com/profile.php?id=61596726286260" },
 };
 
 let stripeClient: Stripe | null = null;
