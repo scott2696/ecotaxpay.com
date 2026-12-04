@@ -4,6 +4,7 @@ import PageHeader, { PageBody } from "@/components/PageHeader";
 import { getProperty } from "@/lib/store";
 import PropertyForm from "../PropertyForm";
 import { platformById } from "@/lib/platforms";
+import { visitorCountry } from "@/lib/geo";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +24,7 @@ export default async function NewProperty({ searchParams }: { searchParams: Prom
           {t("props.copiedFrom", { name: source.name })}
         </p>
       )}
-      <PropertyForm template={source ?? undefined} connectAfter={connect && platformById(connect) ? connect : undefined} returnToCalendars={then === "calendars"} />
+      <PropertyForm template={source ?? undefined} homeCountry={source ? null : await visitorCountry()} connectAfter={connect && platformById(connect) ? connect : undefined} returnToCalendars={then === "calendars"} />
     </PageBody>
   );
 }

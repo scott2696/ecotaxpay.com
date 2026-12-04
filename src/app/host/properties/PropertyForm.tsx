@@ -7,6 +7,7 @@ import { useT } from "@/i18n/client";
 import type { MessageKey } from "@/i18n/messages/en";
 import { useState } from "react";
 import type { Property, Guide, GuideNote, GuideTextField, DocumentsSetting } from "@/lib/store";
+import { MAX_EXTRA_LICENCES, type ExtraLicence } from "@/lib/licences";
 import { DEFAULT_DOCUMENTS_REQUEST, type DocumentsRequest } from "@/lib/documents";
 import { capSummary, rateSummary } from "@/lib/explain";
 import { COUNTRIES, DEFAULT_REGION_ID, findRegion } from "@/lib/taxRules";
@@ -33,16 +34,25 @@ const GUIDE: { key: GuideTextField; long?: boolean; latinPlaceholder?: string }[
 
 const DOC_OPTIONS: DocumentsSetting[] = ["off", "optional", "required"];
 
-/** `property` = edit it; `template` = new one prefilled from another apartment. */
-export default function PropertyForm({ property, template, connectAfter, returnToCalendars }: { property?: Property; template?: Property; connectAfter?: string; returnToCalendars?: boolean }) {
+/** Countries whose registration / licence number has its own name and hint ("pf.licenceHint.<code>"). */
+const LICENCE_HINT_COUNTRIES = ["MT", "IT", "ES", "PT", "GR", "AT", "HR", "CZ", "SI", "GB", "NL", "DE", "US"];
+
+/**
+ * `property` = edit it; `template` = new one prefilled from another apartment.
+ * `homeCountry` = where the host is (best guess): a brand-new apartment starts in that country when we cover it.
+ */
+export default function PropertyForm({ property, template, connectAfter, returnToCalendars, homeCountry }: { property?: Property; template?: Property; connectAfter?: string; returnToCalendars?: boolean; homeCountry?: string | null }) {
   const base = property ?? template;
   const t = useT();
   const k = (key: string, vars?: Record<string, string | number>) => t(key as MessageKey, vars);
   const router = useRouter();
-  const startRegion = findRegion(base?.regionId ?? DEFAULT_REGION_ID) ?? findRegion(COUNTRIES[0].regions[0].id)!;
+  const home = COUNTRIES.find((c) => c.code === homeCountry);
+  const startRegion = findRegion(base?.regionId ?? home?.regions[0].id ?? DEFAULT_REGION_ID) ?? findRegion(COUNTRIES[0].regions[0].id)!;
   const [name, setName] = useState(property?.name ?? "");
   // Licence numbers belong to one property, so they are never copied from another apartment.
   const [licenceNumber, setLicenceNumber] = useState(property?.licenceNumber ?? "");
+  const [extraLicences, setExtraLicences] = useState<ExtraLicence[]>(property?.extraLicences ?? []);
+  const setExtra = (i: number, patch: Partial<ExtraLicence>) => setExtraLicences(extraLicences.map((x, n) => (n === i ? { ...x, ...patch } : x)));
   const [countryCode, setCountryCode] = useState(startRegion.country.code);
   const country = COUNTRIES.find((c) => c.code === countryCode)!;
   const [regionId, setRegionId] = useState(startRegion.region.id);
@@ -57,7 +67,8 @@ export default function PropertyForm({ property, template, connectAfter, returnT
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // "Other destination": the host sets their own rate.
-  const [custom, setCustom] = useState(base?.regionId === "custom");
+  // A new apartment for a host in a country we don't cover starts on "my destination isn't listed".
+  const [custom, setCustom] = useState(base ? base.regionId === "custom" : !!homeCountry && !home);
   const [customForm, setCustomForm] = useState<CustomTaxForm>(toForm(base?.customTax));
   const countryName = (code: string, fallback: string) => {
     try {
@@ -90,6 +101,7 @@ export default function PropertyForm({ property, template, connectAfter, returnT
           id: property?.id,
           name,
           licenceNumber,
+          extraLicences,
           ...(custom
             ? { regionId: "custom", accommodationTypeId: "custom", customTax: customForm }
             : { regionId: region.id, accommodationTypeId: acc.id }),
@@ -120,9 +132,6 @@ export default function PropertyForm({ property, template, connectAfter, returnT
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label={t("pf.name")} className="sm:col-span-2" hint={t("pf.nameHint")}>
             <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder={t("pf.namePh")} required />
-          </Field>
-          <Field label={t("pf.licence")} className="sm:col-span-2" hint={t(countryCode === "MT" && !custom ? "pf.licenceHintMt" : "pf.licenceHint")}>
-            <input className="input" value={licenceNumber} onChange={(e) => setLicenceNumber(e.target.value)} maxLength={40} />
           </Field>
           <Field label={t("pf.country")}>
             <select className="input" value={custom ? "__custom" : countryCode} onChange={(e) => pickCountry(e.target.value)}>
@@ -203,6 +212,32 @@ export default function PropertyForm({ property, template, connectAfter, returnT
           </div>
           </>
           )}
+          {/* After the location: the licence / registration number differs per country. */}
+          <Field
+            label={t("pf.licence")}
+            className="sm:col-span-2"
+            hint={!custom && LICENCE_HINT_COUNTRIES.includes(countryCode) ? k(`pf.licenceHint.${countryCode}`) : t("pf.licenceHint")}
+          >
+            <input className="input" value={licenceNumber} onChange={(e) => setLicenceNumber(e.target.value)} maxLength={80} />
+          </Field>
+          {/* Some places need more than one number for the same apartment. */}
+          <div className="space-y-2 sm:col-span-2">
+            {extraLicences.map((x, i) => (
+              <div key={i} className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
+                <input className="input" value={x.name} onChange={(e) => setExtra(i, { name: e.target.value })} maxLength={60} placeholder={t("pf.licenceExtraName")} aria-label={t("pf.licenceExtraName")} />
+                <input className="input" value={x.number} onChange={(e) => setExtra(i, { number: e.target.value })} maxLength={80} placeholder={t("pf.licenceExtraNumber")} aria-label={t("pf.licenceExtraNumber")} />
+                <button type="button" onClick={() => setExtraLicences(extraLicences.filter((_, n) => n !== i))} className="text-start text-sm text-[var(--muted)] underline sm:px-2">
+                  {t("pf.licenceRemove")}
+                </button>
+              </div>
+            ))}
+            {extraLicences.length < MAX_EXTRA_LICENCES && (
+              <button type="button" onClick={() => setExtraLicences([...extraLicences, { name: "", number: "" }])} className="text-sm text-[var(--accent)] underline underline-offset-2 hover:brightness-125">
+                + {t("pf.licenceAdd")}
+              </button>
+            )}
+            <p className="help">{t("pf.licencePerApartment")}</p>
+          </div>
         </div>
       </Card>
 

@@ -1,5 +1,5 @@
 import { subscribedHost } from "@/lib/auth";
-import { listPayments } from "@/lib/store";
+import { listPayments, listProperties } from "@/lib/store";
 
 // CSV export for accountants / tax declarations. Optional ?from=YYYY-MM-DD&to=YYYY-MM-DD (by check-in).
 export async function GET(req: Request) {
@@ -18,8 +18,16 @@ export async function GET(req: Request) {
       (!apartment || p.propertyId === apartment),
   );
 
+  // Each apartment's licence / registration numbers (main one first, then any extra ones with their names).
+  const licences = new Map(
+    (await listProperties(host.id)).map((prop) => [
+      prop.id,
+      [prop.licenceNumber, ...(prop.extraLicences ?? []).map((x) => (x.name ? `${x.name}: ${x.number}` : x.number))].filter(Boolean).join("; "),
+    ]),
+  );
+
   const header = [
-    "receipt_number", "paid_at", "status", "guest_name", "guest_email", "booking_ref", "property",
+    "receipt_number", "paid_at", "status", "guest_name", "guest_email", "booking_ref", "property", "licence_numbers",
     "country", "region", "tax_name", "accommodation", "check_in", "check_out", "nights",
     "adults", "children", "taxable_guests", "currency", "tax", "service_fee", "total", "stripe_payment_intent",
     "paid_via", "credit_note_number", "refunded_at", "refund_reason",
@@ -33,7 +41,7 @@ export async function GET(req: Request) {
   const lines = rows.map((p) => {
     const q = p.quote;
     return [
-      p.receiptNumber, p.paidAt, p.status, p.guestName, p.guestEmail, p.bookingRef, p.propertyName,
+      p.receiptNumber, p.paidAt, p.status, p.guestName, p.guestEmail, p.bookingRef, p.propertyName, (p.propertyId && licences.get(p.propertyId)) || "",
       q.countryName, q.regionName, q.taxName || (q.manual ? "Tourist tax" : ""), q.accommodationLabel, q.checkIn, q.checkOut, q.nights,
       q.adults, q.childAges.length, q.taxableGuests, q.currency, amt(q.taxCents), amt(q.feeCents), amt(q.totalCents), p.stripePaymentIntentId ?? p.stripeSessionId,
       p.paidVia, p.creditNoteNumber, p.refundedAt, p.refundReason,

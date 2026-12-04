@@ -4,6 +4,7 @@ import { platformById, platformName } from "@/lib/platforms";
 import type { MessageKey } from "@/i18n/messages/en";
 import { getI18n } from "@/i18n/server";
 import { subscribedHost } from "@/lib/auth";
+import { MAX_EXTRA_LICENCES, type ExtraLicence } from "@/lib/licences";
 import { getProperty, saveProperty, type DocumentsSetting, type Guide, type GuideTextField, type Property, listProperties } from "@/lib/store";
 import { parseDocumentsRequest } from "@/lib/documents";
 import { CUSTOM_REGION_ID, parseCustomTax, type CustomTax } from "@/lib/custom";
@@ -88,7 +89,8 @@ export async function POST(req: Request) {
     regionId,
     accommodationTypeId,
     customTax,
-    licenceNumber: String(body.licenceNumber ?? "").trim().slice(0, 40) || undefined,
+    licenceNumber: String(body.licenceNumber ?? "").trim().slice(0, 80) || undefined,
+    extraLicences: extraLicences(body.extraLicences),
     documents,
     documentsNote: undefined,
     documentsRequest,
@@ -96,4 +98,14 @@ export async function POST(req: Request) {
     calendars: sentCalendars ? calendars : (id ? (await getProperty(id))?.calendars : undefined),
   });
   return NextResponse.json({ id: property.id });
+}
+
+/** Extra licence numbers for one apartment: name + number, empty rows dropped. */
+function extraLicences(raw: unknown): ExtraLicence[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const list = raw
+    .map((x) => ({ name: String(x?.name ?? "").trim().slice(0, 60), number: String(x?.number ?? "").trim().slice(0, 80) }))
+    .filter((x) => x.number)
+    .slice(0, MAX_EXTRA_LICENCES);
+  return list.length ? list : undefined;
 }

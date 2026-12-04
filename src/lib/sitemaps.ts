@@ -22,7 +22,7 @@ export type SitemapPage = { path: string; priority: number; changefreq: Freq; up
 /** `updated`: when the page's content last changed (YYYY-MM-DD; legal pages follow LEGAL_UPDATED). */
 export const SITEMAPS: Record<string, SitemapPage[]> = {
   page: [
-    { path: "/", priority: 1, changefreq: "weekly", updated: "2026-11-30" },
+    { path: "/", priority: 1, changefreq: "weekly", updated: "2026-12-04" }, // pricing: CSV export with licence numbers
     { path: "/register", priority: 0.8, changefreq: "monthly", updated: "2026-11-22" },
     { path: "/about", priority: 0.7, changefreq: "monthly", updated: "2026-11-22" },
     { path: "/contact", priority: 0.6, changefreq: "monthly", updated: "2026-11-20" },

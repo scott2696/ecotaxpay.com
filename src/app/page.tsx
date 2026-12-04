@@ -69,7 +69,8 @@ export default async function Home() {
         "Numbered PDF receipts by email and WhatsApp",
         "Optional passport / ID collection",
         "Private arrival guide after payment",
-        "Stays by period and CSV export for accountants",
+        "Stays by period and CSV export for accountants, with each property's licence / registration numbers",
+        "Licence and registration numbers per property, several per property where needed (e.g. MTA licence, Italian CIN and CIR, Spanish tourist licence and Registro Único, Greek AMA), with country-specific guidance for 13 countries",
         "Works on phones and desktops",
       ],
       offers: {

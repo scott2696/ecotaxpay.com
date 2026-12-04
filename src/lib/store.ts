@@ -5,6 +5,7 @@ import { promises as fs, readFileSync } from "node:fs";
 import path from "node:path";
 import { customAlphabet } from "nanoid";
 import type { Quote } from "./calc";
+import type { ExtraLicence } from "./licences";
 import type { CustomTax } from "./custom";
 import type { DocumentsRequest } from "./documents";
 
@@ -151,6 +152,8 @@ export type Property = {
   customTax?: CustomTax;
   /** Licence / registration number (Malta: MTA licence number, needed for each stay on the eco contribution return). */
   licenceNumber?: string;
+  /** More numbers for the same apartment, e.g. Spain: regional licence + Registro Único; Italy: CIN + CIR. */
+  extraLicences?: ExtraLicence[];
   createdAt: string;
   updatedAt: string;
 };
