@@ -130,7 +130,17 @@ export function isAdmin(h: Pick<Host, "email">): boolean {
   return admins.includes(h.email.toLowerCase());
 }
 
-export const isSubscribed = (h: Host) => isAdmin(h) || ["active", "trialing", "past_due"].includes(h.subscription.status);
+/**
+ * Dashboard access: a paid subscription, or a free trial with a card Stripe has verified. A failed
+ * charge ("past_due") locks the dashboard straight away until the host pays (see /subscribe).
+ */
+export const isSubscribed = (h: Host) => isAdmin(h) || ["active", "trialing"].includes(h.subscription.status);
+
+/** Stripe could not charge the card (first charge after the trial, or a renewal) and is retrying. */
+export const paymentFailed = (h: Host) => h.subscription.status === "past_due";
+
+/** Guests' payment links keep working while Stripe retries a host's card; they pause once the account closes. */
+export const linksActive = (h: Host) => isSubscribed(h) || paymentFailed(h);
 
 /** Never subscribed (signed up but didn't finish paying) vs. had a subscription that ended. */
 export const subscriptionEnded = (h: Host) => h.subscription.status === "canceled" || h.subscription.status === "unpaid";

@@ -5,10 +5,10 @@ import PayBadges from "@/components/PayBadges";
 import PlanPicker from "@/components/PlanPicker";
 import { getI18n } from "@/i18n/server";
 import { date } from "@/i18n/translate";
-import { isSubscribed, requireHost, subscriptionEnded } from "@/lib/auth";
-import { confirmSubscriptionCheckout, settleDemoSubscription } from "@/lib/billing";
+import { isSubscribed, paymentFailed, requireHost, subscriptionEnded } from "@/lib/auth";
+import { confirmSubscriptionCheckout, refreshSubscription, settleDemoSubscription } from "@/lib/billing";
 import { visitorPlans } from "@/lib/pricing";
-import { logout, openBillingPortal, subscribe } from "../host/account/actions";
+import { logout, openBillingPortal, payFailedInvoice, subscribe } from "../host/account/actions";
 
 export const dynamic = "force-dynamic";
 export const metadata = { robots: { index: false, follow: false } };
@@ -25,9 +25,31 @@ export default async function Subscribe({ searchParams }: { searchParams: Promis
   let host = await settleDemoSubscription(await requireHost());
   // Back from Stripe Checkout: check with Stripe (never trust the redirect alone).
   if (sp.session_id) host = await confirmSubscriptionCheckout(host, sp.session_id);
+  // A failed charge: check Stripe again, so a host who just paid gets straight back in.
+  if (paymentFailed(host)) host = await refreshSubscription(host);
   if (isSubscribed(host)) redirect(sp.session_id ? "/host/account?subscribed=1" : "/host");
 
   const { t, locale } = await getI18n();
+  if (paymentFailed(host)) {
+    return (
+      <AuthShell title={t("gate.failedTitle")} subtitle={t("gate.failedSub")}>
+        <p className="mb-5 text-sm text-[var(--muted)]">{t("gate.failedText")}</p>
+        <form action={payFailedInvoice}>
+          <button className="btn btn-primary btn-lg w-full">{t("gate.payNow")}</button>
+        </form>
+        <p className="mt-3 text-center text-xs text-[var(--muted)]">{t("gate.failedBack")}</p>
+        <div className="mt-6 space-y-2 border-t border-[var(--line)] pt-5 text-center text-sm">
+          <form action={openBillingPortal}>
+            <button className="text-[var(--muted)] underline underline-offset-4 hover:text-[var(--ink)]">{t("account.cardInvoices")}</button>
+          </form>
+          <p className="text-xs text-[var(--muted)]">{t("gate.signedInAs", { email: host.email })}</p>
+          <form action={logout}>
+            <button className="text-xs text-[var(--muted)] underline underline-offset-4 hover:text-[var(--ink)]">{t("nav.logout")}</button>
+          </form>
+        </div>
+      </AuthShell>
+    );
+  }
   const ended = subscriptionEnded(host);
   const first = host.name.split(/\s+/)[0] || host.name;
   const plans = (await visitorPlans(locale)).map(({ id, months, label, perMonthLabel, savePct }) => ({ id, months, label, perMonthLabel, savePct }));

@@ -10,7 +10,7 @@ import { redirect } from "next/navigation";
 import { endSession, requireHost, setPassword, startSession, verifyPassword } from "@/lib/auth";
 import { getI18n } from "@/i18n/server";
 import type { PasswordResult } from "./ChangePasswordForm";
-import { billingPortalUrl, cancelSubscription, resumeSubscription, startSubscription } from "@/lib/billing";
+import { billingPortalUrl, cancelSubscription, resumeSubscription, startSubscription, unpaidInvoiceUrl } from "@/lib/billing";
 import { isPlanId } from "@/lib/pricing";
 import { activeMethods, isWiseUrl, normalizeAccountNumber, normalizeBic, normalizeRouting, normalizeSortCode, normalizeIban, normalizeIntlPhone, normalizePaypal, normalizeRevtag, normalizeUrl, normalizeWero } from "@/lib/payMethods";
 import { CARD_BRANDS } from "@/components/PayBadges";
@@ -35,6 +35,13 @@ export async function resume() {
   await resumeSubscription(host);
   revalidatePath("/host/account");
   redirect("/host/account?resumed=1");
+}
+
+/** Failed charge: pay the open invoice on Stripe (falls back to the card & invoices portal). */
+export async function payFailedInvoice() {
+  const host = await requireHost();
+  const url = (await unpaidInvoiceUrl(host)) ?? (await billingPortalUrl(host));
+  redirect(url ?? "/subscribe");
 }
 
 export async function openBillingPortal() {

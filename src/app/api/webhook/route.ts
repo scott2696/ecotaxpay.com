@@ -39,12 +39,19 @@ export async function POST(req: Request) {
     case "customer.subscription.deleted": {
       const host = await applySubscription(event.data.object);
       if (!host) break;
-      // Tell the owner about cancellations and failed payments (new subscribers come with invoice.paid).
+      // Tell the owner about new trials, cancellations and failed payments (paid subscribers come with invoice.paid).
       const sub = event.data.object;
       const before = (event.data as { previous_attributes?: { cancel_at_period_end?: boolean; status?: string } }).previous_attributes ?? {};
       const ends = host.subscription.currentPeriodEnd ? new Date(host.subscription.currentPeriodEnd).toUTCString().slice(5, 16) : "";
       const plan = planText(host) && `Plan: ${planText(host)}`;
-      if (event.type === "customer.subscription.deleted") {
+      if (event.type === "customer.subscription.created" && sub.status === "trialing")
+        // A free trial only starts once Stripe has checked the card with the bank; nothing is charged yet.
+        await alertOwner({
+          subject: `New subscriber (free trial): ${host.name}`,
+          host,
+          lines: [host.subscription.cardOnFile ? "Card verified by Stripe. Nothing charged yet." : "Trial started.", ends && `First charge: ${ends}`, plan],
+        });
+      else if (event.type === "customer.subscription.deleted") {
         await alertOwner({ subject: `Subscription ended: ${host.name}`, host, lines: [plan] });
         await sendSubscriptionEndedEmail(host); // account closed: invite them back
       }
@@ -53,9 +60,11 @@ export async function POST(req: Request) {
       else if (before.cancel_at_period_end === true && !sub.cancel_at_period_end)
         await alertOwner({ subject: `Resumed: ${host.name}`, host, lines: ["Turned renewal back on.", plan] });
       else if (before.status && before.status !== sub.status && (sub.status === "past_due" || sub.status === "unpaid")) {
-        await alertOwner({ subject: `Payment failed: ${host.name}`, host, lines: ["Stripe could not charge the card and will retry.", plan] });
+        await alertOwner({ subject: `Payment failed: ${host.name}`, host, lines: ["Stripe could not charge the card and will retry. Their dashboard is locked until they pay; their guests' payment links keep working.", plan] });
         if (sub.status === "unpaid") await sendSubscriptionEndedEmail(host); // retries exhausted: account closed
       }
+      else if (before.status === "past_due" && sub.status === "active")
+        await alertOwner({ subject: `Payment recovered: ${host.name}`, host, lines: ["The failed payment is now paid. Their account is open again.", plan] });
       break;
     }
     // 3 days before a free trial ends: remind the host (and ask for a payment method if none yet).

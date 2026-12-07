@@ -12,6 +12,7 @@ import { publicHref } from "@/lib/urls";
  */
 export const CONSENT_COOKIE = "cookie_consent";
 export const OPEN_EVENT = "etp:cookie-settings";
+const SAVED_EVENT = "etp:cookie-saved";
 
 type Choice = "all" | "essential" | null;
 const read = (): Choice => {
@@ -19,10 +20,14 @@ const read = (): Choice => {
   return (m?.[1] as Choice) ?? null;
 };
 
-function loadChat() {
+/** Loads the tawk.to chat. `onFail` runs if it can't load (no chat set up, or an ad blocker blocks tawk.to). */
+export function loadChat(onFail?: () => void) {
   const property = process.env.NEXT_PUBLIC_TAWK_PROPERTY_ID;
   const widget = process.env.NEXT_PUBLIC_TAWK_WIDGET_ID || "default";
-  if (!property || document.getElementById("tawk-to")) return;
+  if (!property) return onFail?.();
+  const loaded = document.getElementById("tawk-to");
+  // Already tried and blocked (e.g. at page load): fail straight away.
+  if (loaded) return loaded.dataset.failed ? onFail?.() : undefined;
   const w = window as unknown as { Tawk_API?: { customStyle?: object } };
   w.Tawk_API ??= {};
   // Phones: lift the bubble above the app's bottom menu (and the site's sticky button) so it never covers "Account".
@@ -41,7 +46,19 @@ function loadChat() {
   s.src = `https://embed.tawk.to/${encodeURIComponent(property)}/${encodeURIComponent(widget)}`;
   s.charset = "UTF-8";
   s.setAttribute("crossorigin", "*");
+  s.onerror = () => {
+    s.dataset.failed = "1";
+    onFail?.();
+  };
   document.body.appendChild(s);
+}
+
+/** Saves the visitor's choice for a year. */
+export function saveConsent(choice: Exclude<Choice, null>) {
+  // Shared by ecotaxpay.com and app.ecotaxpay.com, so visitors choose once for the site and the app.
+  const shared = /(^|\.)ecotaxpay\.com$/.test(location.hostname) ? "; Domain=ecotaxpay.com" : "";
+  document.cookie = `${CONSENT_COOKIE}=${choice}; Max-Age=${60 * 60 * 24 * 365}; Path=/${shared}; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+  window.dispatchEvent(new Event(SAVED_EVENT)); // closes the banner if it's open
 }
 
 export default function CookieConsent() {
@@ -55,14 +72,17 @@ export default function CookieConsent() {
     if (choice === "all") loadChat();
     if (!choice) setOpen(true);
     const reopen = () => setOpen(true);
+    const close = () => setOpen(false);
     window.addEventListener(OPEN_EVENT, reopen);
-    return () => window.removeEventListener(OPEN_EVENT, reopen);
+    window.addEventListener(SAVED_EVENT, close);
+    return () => {
+      window.removeEventListener(OPEN_EVENT, reopen);
+      window.removeEventListener(SAVED_EVENT, close);
+    };
   }, []);
 
   function choose(choice: Exclude<Choice, null>) {
-    // Shared by ecotaxpay.com and app.ecotaxpay.com, so visitors choose once for the site and the app.
-    const shared = /(^|\.)ecotaxpay\.com$/.test(location.hostname) ? "; Domain=ecotaxpay.com" : "";
-    document.cookie = `${CONSENT_COOKIE}=${choice}; Max-Age=${60 * 60 * 24 * 365}; Path=/${shared}; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+    saveConsent(choice);
     setOpen(false);
     if (choice === "all") loadChat();
     // Withdrawing consent: reload so the chat (and its cookies) are no longer used.

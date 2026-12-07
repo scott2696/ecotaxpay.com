@@ -1,4 +1,4 @@
-import { isSubscribed } from "@/lib/auth";
+import { linksActive } from "@/lib/auth";
 import { NextResponse } from "next/server";
 import { isLocaleCode } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
@@ -18,7 +18,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (found.status !== "pending") return NextResponse.json({ ok: true });
 
   const host = found.hostId ? await getHost(found.hostId) : null;
-  if (host && !isSubscribed(host)) return NextResponse.json({ error: t("guest.pausedText", { name: host.businessName || host.name }) }, { status: 403 });
+  if (host && !linksActive(host)) return NextResponse.json({ error: t("guest.pausedText", { name: host.businessName || host.name }) }, { status: 403 });
   const methods = activeMethods(host?.paymentMethods);
   const method = String(body.method ?? "") as PayMethodId;
   if (!methods.includes(method)) return NextResponse.json({ error: t("pay.chooseMethod") }, { status: 400 });

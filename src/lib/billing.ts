@@ -81,6 +81,9 @@ export async function startSubscription(host: Host, planId: PlanId = "monthly"):
   const session = await s.checkout.sessions.create({
     mode: "subscription",
     customer: customerId,
+    // A card is required even for the free trial: Stripe checks it with the bank before the trial starts,
+    // so wrong card details never get a host in.
+    payment_method_collection: "always",
     client_reference_id: host.id,
     line_items: [{ quantity: 1, price: await planPrice(s, plan) }],
     subscription_data: {
@@ -201,6 +204,36 @@ export async function confirmSubscriptionCheckout(host: Host, sessionId: string)
     return (await applySubscription(sub)) ?? host;
   } catch (err) {
     console.error("[billing] could not confirm checkout session", err);
+    return host;
+  }
+}
+
+/**
+ * A failed charge: Stripe's page for the unpaid invoice, where the host pays with the same or a new card.
+ * Paying it switches the subscription back to active (webhook), which unlocks the dashboard.
+ */
+export async function unpaidInvoiceUrl(host: Host): Promise<string | null> {
+  const s = stripe();
+  const id = host.subscription.stripeSubscriptionId;
+  if (!s || !id) return null;
+  try {
+    const sub = await s.subscriptions.retrieve(id, { expand: ["latest_invoice"] });
+    const inv = sub.latest_invoice;
+    return inv && typeof inv !== "string" && inv.status === "open" ? (inv.hosted_invoice_url ?? null) : null;
+  } catch (err) {
+    console.error("[billing] could not load the unpaid invoice", err);
+    return null;
+  }
+}
+
+/** Re-read the subscription from Stripe (e.g. the host just paid a failed invoice and came back). */
+export async function refreshSubscription(host: Host): Promise<Host> {
+  const s = stripe();
+  const id = host.subscription.stripeSubscriptionId;
+  if (!s || !id || host.subscription.demo) return host;
+  try {
+    return (await applySubscription(await s.subscriptions.retrieve(id))) ?? host;
+  } catch {
     return host;
   }
 }

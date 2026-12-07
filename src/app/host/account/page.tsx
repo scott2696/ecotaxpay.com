@@ -14,6 +14,7 @@ import PlanPicker from "@/components/PlanPicker";
 import { cancel, changePassword, disconnectStripeHook, disconnectStripeConnect, openBillingPortal, resume, saveProfile, savePaymentMethods, saveStripeHook, subscribe } from "./actions";
 import { newHookId } from "@/lib/stripeHook";
 import CopyText from "@/components/CopyText";
+import SupportChat from "@/components/SupportChat";
 import { connectAvailable } from "@/lib/stripeConnect";
 
 /** Opens the host's own Stripe on "Add event destination" with the two payment events already ticked. */
@@ -70,7 +71,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
 
   return (
     <PageBody>
-      <PageHeader title={t("nav.account")} description={host.email} />
+      <PageHeader title={t("nav.account")} description={host.email} actions={<SupportChat email={site.supportEmail} className="w-56 lg:hidden" />} />
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[13rem_minmax(0,1fr)]">
       <nav aria-label={t("nav.account")} className="hidden lg:block">
         <ul className="sticky top-8 space-y-0.5 text-sm">
@@ -101,6 +102,8 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           <div className="mt-4">
             <span className="pill pill-success">{t("account.badge.admin")}</span>
             <p className="mt-2 text-sm text-[var(--muted)]">{t("account.adminText")}</p>
+            {/* Owner only: who has signed up and who actually pays */}
+            <a href="/host/admin" className="btn btn-primary mt-4">Subscribers →</a>
           </div>
         ) : (
         <>

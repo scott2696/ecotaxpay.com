@@ -38,7 +38,7 @@ export function siteSchema() {
       description: "Software for holiday-rental hosts to calculate the local tourist or eco tax and collect it from guests before arrival, in any currency. Guests pay the host directly; Eco Tax Pay never handles the money.",
       email: site.supportEmail,
       address: { "@type": "PostalAddress", ...site.companyPostal },
-      contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", email: site.supportEmail, availableLanguage: LANGUAGES }],
+      contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", email: site.supportEmail, url: `${site.baseUrl}/contact`, availableLanguage: LANGUAGES }],
       // Entity signals for search and AI engines: what the organisation is an authority on.
       knowsAbout: ["Tourist tax", "City tax", "Eco contribution (Malta)", "Kurtaxe", "Ortstaxe", "Tassa di soggiorno", "Taxe de séjour", "Tasa turística", "Ecotasa", "Short-term rental compliance", "Holiday rental hosting"],
       areaServed: ["MT", "IT", "ES", "PT", "GR", "NL", "DE", "AT", "CZ", "GB", "HR", "SI", "US"],

@@ -12,6 +12,7 @@ import { logout, openBillingPortal } from "./account/actions";
 import { date } from "@/i18n/translate";
 import { Mark } from "@/components/SiteHeader";
 import HostMenu from "./HostMenu";
+import SupportChat from "@/components/SupportChat";
 import { SidebarLinks, TabBar, type NavItem } from "./shell/HostNav";
 
 export const dynamic = "force-dynamic";
@@ -56,6 +57,7 @@ export default async function HostLayout({ children }: { children: React.ReactNo
           <SidebarLinks items={nav} />
         </nav>
         <div className="space-y-3 border-t border-[var(--line)] p-4">
+          <SupportChat email={site.supportEmail} />
           <LanguagePicker options={languages} />
           {host && (
             <div className="flex items-center gap-3 rounded-[var(--r-md)] border border-[var(--line)] bg-white/[0.02] p-2.5">

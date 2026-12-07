@@ -21,7 +21,7 @@ import { graph, LANGUAGES, pageMeta, pageSchema, siteSchema } from "@/lib/seo";
 import { PLATFORMS } from "@/lib/platforms";
 import { COUNTRIES } from "@/lib/taxRules";
 import { appHref, publicHref } from "@/lib/urls";
-import { visitorPlans } from "@/lib/pricing";
+import { TRIAL_DAYS, visitorPlans } from "@/lib/pricing";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, locale, plan } = await getI18n();
@@ -72,6 +72,8 @@ export default async function Home() {
         "Stays by period and CSV export for accountants, with each property's licence / registration numbers",
         "Licence and registration numbers per property, several per property where needed (e.g. MTA licence, Italian CIN and CIR, Spanish tourist licence and Registro Único, Greek AMA), with country-specific guidance for 13 countries",
         "Works on phones and desktops",
+        "Live chat support from the host dashboard, with an email fallback if the chat is blocked",
+        `${TRIAL_DAYS}-day free trial: the card is verified by Stripe at sign-up and nothing is charged until the trial ends`,
       ],
       offers: {
         "@type": "Offer",
@@ -80,6 +82,7 @@ export default async function Home() {
         priceCurrency: "EUR",
         availability: "https://schema.org/InStock",
         category: "subscription",
+        description: `${TRIAL_DAYS}-day free trial, then €3 a month (or 3, 6 or 12 months at once). Card verified at sign-up; cancel before the trial ends and nothing is charged.`,
         priceSpecification: { "@type": "UnitPriceSpecification", price: "3.00", priceCurrency: "EUR", billingDuration: "P1M", unitText: "MONTH", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" } },
         seller: { "@id": `${site.baseUrl}/#organization` },
       },

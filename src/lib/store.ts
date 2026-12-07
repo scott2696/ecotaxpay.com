@@ -451,7 +451,13 @@ export async function getHostByEmail(email: string): Promise<Host | null> {
 /** Paying subscribers right now (for the owner's alerts). */
 export async function countSubscribers(): Promise<number> {
   const db = await load();
-  return (db.hosts ?? []).filter((h) => !h.subscription.demo && ["active", "trialing", "past_due"].includes(h.subscription.status)).length;
+  return (db.hosts ?? []).filter((h) => !h.subscription.demo && ["active", "trialing"].includes(h.subscription.status)).length;
+}
+
+/** Every host account, newest first (owner's subscriber list). */
+export async function listHosts(): Promise<Host[]> {
+  const db = await load();
+  return [...(db.hosts ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 export async function getHostBy(match: (h: Host) => boolean): Promise<Host | null> {

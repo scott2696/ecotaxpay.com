@@ -1,4 +1,4 @@
-import { isSubscribed } from "@/lib/auth";
+import { linksActive } from "@/lib/auth";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import type { Metadata } from "next";
@@ -68,7 +68,7 @@ export default async function GuestPage({
   const host = p.hostId ? await getHost(p.hostId) : null;
   const pm = host?.paymentMethods;
   // The host's account is closed (subscription ended): unpaid links pause; paid receipts still work.
-  if (host && !isSubscribed(host) && p.status === "pending") {
+  if (host && !linksActive(host) && p.status === "pending") {
     return (
       <main className="mx-auto max-w-md px-4 py-20 text-center">
         <h1 className="text-xl font-semibold">{t("guest.pausedTitle")}</h1>
