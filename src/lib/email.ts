@@ -2,6 +2,7 @@ import type { MessageKey } from "@/i18n/messages/en";
 import { site } from "./config";
 import { capFirst, quoteTitle } from "./quick";
 import { renderReceipt } from "./receipt";
+import { guidePdfName, renderGuidePdf } from "./guidePdf";
 import { dirOf } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { date, money } from "@/i18n/translate";
@@ -40,8 +41,11 @@ export async function sendPaidEmails(p: PaymentRecord) {
   const items = guide ? guideItems(guide, t) : [];
   const d = (iso: string, l: string) => date(iso, l, { day: "numeric", month: "long", year: "numeric" });
   const nl2br = (s: string) => escape(s).replace(/\n/g, "<br>");
+  // The guide as a PDF too, so the guest can keep it for an arrival with no signal or Wi-Fi.
+  const guidePdf = items.length ? Buffer.from(await renderGuidePdf(p, property!)).toString("base64") : null;
   const guideHtml = items.length
-    ? `<h2 style="margin:28px 0 4px;font-size:18px;font-weight:700;color:#f1f2f4">${escape(t("guest.guideTitle"))}</h2>
+    ? `${panel(`📥 ${escape(t("saveGuide.title"))}`, escape(t("saveGuide.emailNote")), true)}
+       <h2 style="margin:28px 0 4px;font-size:18px;font-weight:700;color:#f1f2f4">${escape(t("guest.guideTitle"))}</h2>
        <p style="margin:0 0 14px;font-size:14px;color:#7f838b">${escape(property!.name)}</p>
        ${items.map((i) => panel(`${i.icon} ${escape(i.title)}`, nl2br(i.body), i.highlight)).join("")}
        ${guide!.mapsUrl ? para(textLink(t("guest.openMaps"), guide!.mapsUrl)) : ""}`
@@ -66,7 +70,10 @@ export async function sendPaidEmails(p: PaymentRecord) {
           ${para(`${escape(t("email.seeYou"))}<br><strong style="color:#f1f2f4">${escape(issuer.name)}</strong>`, "margin-top:24px")}`,
         note: t("email.sentOnBehalf", { company: site.company, host: issuer.name }),
       }),
-      attachments: [{ filename: `receipt-${p.receiptNumber}.pdf`, content: pdf }],
+      attachments: [
+        { filename: `receipt-${p.receiptNumber}.pdf`, content: pdf },
+        ...(guidePdf ? [{ filename: guidePdfName(property!), content: guidePdf }] : []),
+      ],
     });
     if (issuer.email) {
       const hostTotal = money(q.totalCents, q.currency, hostLocale);

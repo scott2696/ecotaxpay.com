@@ -18,6 +18,8 @@ import { getHost, getPayment, getProperty, issuerFor, type Guide, type PaymentMe
 import GuestCount from "./GuestCount";
 import PayDirect, { type MethodView } from "./PayDirect";
 import ProofUpload from "./ProofUpload";
+import SaveGuide from "./SaveGuide";
+import { guidePdfName } from "@/lib/guidePdf";
 import { capFirst, quoteTitle } from "@/lib/quick";
 
 export const dynamic = "force-dynamic";
@@ -190,7 +192,14 @@ export default async function GuestPage({
         <p className="note note-warning">{t("guest.noMethods", { name: issuer.name })}</p>
       )}
 
-      {paid && property && <ArrivalGuide t={t} guide={await translateGuide(property.guide, locale)} propertyName={property.name} />}
+      {paid && property && (
+        <ArrivalGuide
+          t={t}
+          guide={await translateGuide(property.guide, locale)}
+          propertyName={property.name}
+          save={{ id: p.id, fileName: guidePdfName(property), email: p.emailSentAt ? p.guestEmail : undefined }}
+        />
+      )}
 
       <p className="text-center text-xs text-[var(--muted)]">
         {paid ? (property ? `${t("guest.bookmark")} ` : "") : `${t("guest.detailsWrong")} `}{t("guest.collectedBy", { name: issuer.name })}
@@ -308,10 +317,12 @@ function PaidCard(props: { t: T; id: string; amount: string; receiptNumber?: str
   );
 }
 
-function ArrivalGuide({ t, guide, propertyName }: { t: T; guide: Guide & { translated?: boolean }; propertyName: string }) {
+function ArrivalGuide({ t, guide, propertyName, save }: { t: T; guide: Guide & { translated?: boolean }; propertyName: string; save: { id: string; fileName: string; email?: string } }) {
   const items = guideItems(guide, t);
   if (!items.length && !guide.mapsUrl) return null;
   return (
+    <>
+    <SaveGuide {...save} title={`${t("guest.guideTitle")}: ${propertyName}`} />
     <section className="panel panel-pad">
       <h2 className="text-lg font-semibold">{t("guest.guideTitle")}</h2>
       <p className="mt-1 text-sm text-[var(--muted)]">{propertyName}</p>
@@ -332,5 +343,6 @@ function ArrivalGuide({ t, guide, propertyName }: { t: T; guide: Guide & { trans
         </a>
       )}
     </section>
+    </>
   );
 }

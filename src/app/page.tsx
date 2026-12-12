@@ -68,7 +68,7 @@ export default async function Home() {
         "Synced bookings are kept until the host removes them, with restore",
         "Numbered PDF receipts by email and WhatsApp",
         "Optional passport / ID collection",
-        "Private arrival guide after payment",
+        "Private arrival guide after payment, also as a PDF to download, share or keep from the email, for arrivals with no signal or Wi-Fi",
         "Stays by period and CSV export for accountants, with each property's licence / registration numbers",
         "Licence and registration numbers per property, several per property where needed (e.g. MTA licence, Italian CIN and CIR, Spanish tourist licence and Registro Único, Greek AMA), with country-specific guidance for 13 countries",
         "Works on phones and desktops",
