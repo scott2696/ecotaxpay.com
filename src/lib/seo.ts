@@ -52,6 +52,8 @@ export function siteSchema() {
       alternateName: site.domain,
       url: site.baseUrl,
       publisher: { "@id": ORG_ID },
+      // The blog (English): the Blog node itself is on /blog.
+      hasPart: { "@type": "Blog", "@id": `${pageUrl("/blog")}#blog`, name: `${site.name} blog`, url: pageUrl("/blog"), inLanguage: "en" },
       inLanguage: LANGUAGES,
     },
   ];

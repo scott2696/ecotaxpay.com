@@ -11,6 +11,7 @@ import { GUIDE_CHECKED, GUIDE_LOCALES, GUIDE_SLUGS, guidePath } from "./maltaGui
 import { AIRBNB_GUIDE_CHECKED, LANG_GUIDES } from "./airbnbGuides";
 import { EXPLAINER_CHECKED } from "./touristTaxExplainer";
 import { PARTNER_PAGE_LOCALES } from "./partnersPage";
+import { blogPath, blogUpdated, isScheduled, livePosts } from "./blog";
 
 /** Last change to the destination page template itself (30 Nov 2026: "Hosting in <place>?" box), not to the rates. */
 const DESTINATION_PAGES_CHANGED = "2026-11-30";
@@ -22,7 +23,7 @@ export type SitemapPage = { path: string; priority: number; changefreq: Freq; up
 /** `updated`: when the page's content last changed (YYYY-MM-DD; legal pages follow LEGAL_UPDATED). */
 export const SITEMAPS: Record<string, SitemapPage[]> = {
   page: [
-    { path: "/", priority: 1, changefreq: "weekly", updated: "2026-12-12" }, // schema: arrival guide as a PDF
+    { path: "/", priority: 1, changefreq: "weekly", updated: "2026-12-14" }, // Blog link in the menu; WebSite schema links the blog
     { path: "/register", priority: 0.8, changefreq: "monthly", updated: "2026-11-22" },
     { path: "/about", priority: 0.7, changefreq: "monthly", updated: "2026-11-22" },
     { path: "/contact", priority: 0.6, changefreq: "monthly", updated: "2026-11-20" },
@@ -31,7 +32,7 @@ export const SITEMAPS: Record<string, SitemapPage[]> = {
     { path: "/tourist-tax-index", priority: 0.8, changefreq: "monthly", updated: INDEX_UPDATED },
     { path: "/partners", priority: 0.6, changefreq: "monthly", updated: "2026-11-30", langs: PARTNER_PAGE_LOCALES },
     { path: "/login", priority: 0.3, changefreq: "yearly", updated: "2026-11-20" },
-    { path: "/sitemap", priority: 0.2, changefreq: "monthly", updated: "2026-11-22" },
+    { path: "/sitemap", priority: 0.2, changefreq: "monthly", updated: "2026-12-14" }, // Blog group
   ],
   destination: [
     { path: "/destinations", priority: 0.8, changefreq: "monthly", updated: DESTINATIONS.map((d) => d.region.verifiedOn).sort().at(-1)! },
@@ -40,6 +41,11 @@ export const SITEMAPS: Record<string, SitemapPage[]> = {
     ...DESTINATIONS.map((d) => ({ path: destinationPath(d), priority: 0.7, changefreq: "monthly" as const, updated: [d.region.verifiedOn, DESTINATION_PAGES_CHANGED].sort().at(-1)! })),
     ...GUIDE_SLUGS.map((g) => ({ path: guidePath(g), priority: 0.7, changefreq: "monthly" as const, updated: GUIDE_CHECKED, langs: GUIDE_LOCALES })),
     ...LANG_GUIDES.map((g) => ({ path: `/guides/${g.slug}`, priority: 0.7, changefreq: "monthly" as const, updated: g.checked ?? AIRBNB_GUIDE_CHECKED, langs: [g.locale] })),
+  ],
+  // Blog: English only.
+  blog: [
+    { path: "/blog", priority: 0.7, changefreq: "weekly", updated: blogUpdated(), langs: ["en"] },
+    ...livePosts().filter((p) => !isScheduled(p)).map((p) => ({ path: blogPath(p), priority: 0.6, changefreq: "monthly" as const, updated: p.updated, langs: ["en"] })),
   ],
   legal: [
     { path: "/terms", priority: 0.3, changefreq: "yearly", updated: LEGAL_UPDATED },

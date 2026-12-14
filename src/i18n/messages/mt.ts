@@ -429,6 +429,7 @@ export const mt: LocaleMessages = {
   "changes.kind.check": "Iċċekkjat",
   "changes.kind.change": "Bidla fir-rata",
   "changes.kind.correction": "Korrezzjoni",
+  "nav.blog": "Blog",
   "nav.destinations": "Destinazzjonijiet",
   "account.onThisPage": "F'din il-paġna",
   "form.pageSub": "Ikkalkula t-taxxa turistika għal soġġorn, jew daħħal ammont, u ibgħat lill-mistieden tiegħek link personali biex iħallsek direttament.",

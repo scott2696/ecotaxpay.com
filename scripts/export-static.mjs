@@ -27,7 +27,7 @@ const GUIDE_LANGS = ["en", "mt"];
 // Italian host guides (annual return, short lets) exist in Italian only.
 const LANG_GUIDES = { "/guides/taxe-de-sejour-airbnb": ["fr"], "/guides/tassa-di-soggiorno-airbnb": ["it"], "/guides/dichiarazione-imposta-di-soggiorno": ["it"], "/guides/tassa-di-soggiorno-affitti-brevi": ["it"], "/guides/modelo-950-impuesto-estancias-turisticas": ["es"], "/partners": ["en", "it", "es"] };
 const langsFor = (p) => LANG_GUIDES[p] ?? (GUIDE_PAGES.includes(p) ? GUIDE_LANGS : LANGS);
-const XML = ["/sitemap.xml", "/page-sitemap.xml", "/destination-sitemap.xml", "/legal-sitemap.xml", "/robots.txt", "/tourist-tax-index.csv"];
+const XML = ["/sitemap.xml", "/page-sitemap.xml", "/destination-sitemap.xml", "/blog-sitemap.xml", "/legal-sitemap.xml", "/robots.txt", "/tourist-tax-index.csv"];
 
 const env = {
   ...process.env,
@@ -102,6 +102,11 @@ async function main() {
   const server = spawn("npx", ["next", "start", "-p", String(PORT)], { env, stdio: "ignore" });
   try {
     await waitForServer();
+    // Blog: English only. Only posts already published (their date has come) are in the blog sitemap;
+    // scheduled ones are added by the daily rebuild on their date (.github/workflows/blog-release.yml).
+    const blogXml = await (await fetch(`${LOCAL}/blog-sitemap.xml`)).text();
+    for (const [, loc] of blogXml.matchAll(/<loc>[^<]*?(\/blog[^<]*)<\/loc>/g)) LANG_GUIDES[loc.replace(/\/$/, "")] = ["en"];
+    console.log(`› Blog: ${Object.keys(LANG_GUIDES).filter((p) => p.startsWith("/blog")).length} pages`);
     await rm(OUT, { recursive: true, force: true });
     await mkdir(OUT, { recursive: true });
 

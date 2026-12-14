@@ -414,6 +414,7 @@ export const de: LocaleMessages = {
   "changes.kind.check": "Geprüft",
   "changes.kind.change": "Satzänderung",
   "changes.kind.correction": "Korrektur",
+  "nav.blog": "Blog",
   "nav.destinations": "Reiseziele",
   "account.onThisPage": "Auf dieser Seite",
   "form.pageSub": "Berechnen Sie die Kurtaxe für einen Aufenthalt oder geben Sie einen Betrag ein und senden Sie Ihrem Gast einen persönlichen Link, um Sie direkt zu bezahlen.",

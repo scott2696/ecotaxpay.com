@@ -414,6 +414,7 @@ export const es: LocaleMessages = {
   "changes.kind.check": "Revisado",
   "changes.kind.change": "Cambio de tarifa",
   "changes.kind.correction": "Corrección",
+  "nav.blog": "Blog",
   "nav.destinations": "Destinos",
   "account.onThisPage": "En esta página",
   "form.pageSub": "Calcula la tasa turística de una estancia, o introduce un importe, y envía a tu huésped un enlace personal para pagarte directamente.",

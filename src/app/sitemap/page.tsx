@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: absolute("/sitemap") },
 };
 
-const GROUP_NAMES: Record<string, string> = { page: "Pages", destination: "Destinations", legal: "Legal" };
+const GROUP_NAMES: Record<string, string> = { page: "Pages", destination: "Destinations", blog: "Blog", legal: "Legal" };
 
 export default function SitemapPage() {
   const total = Object.values(SITEMAPS).reduce((n, g) => n + g.length, 0);

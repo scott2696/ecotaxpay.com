@@ -2,8 +2,15 @@ import JsonLd from "./JsonLd";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
-/** Layout for public content pages: homepage header, a hero band, content, homepage footer. */
-export default function PageShell({ title, lead, schema, children }: { title: string; lead?: string; schema: object; children: React.ReactNode }) {
+/**
+ * Layout for public content pages: homepage header, a hero band, content, homepage footer.
+ * Optional: `crumbs` (breadcrumb, top left of the hero), `meta` (e.g. updated date, under the lead) and
+ * `image` (hero background photo, darkened so the title stays readable).
+ */
+export default function PageShell({ title, lead, schema, crumbs, meta, image, children }: {
+  title: string; lead?: string; schema: object; crumbs?: React.ReactNode; meta?: React.ReactNode; image?: { src: string; alt: string }; children: React.ReactNode;
+}) {
+  const soft = image ? "text-white/85" : "text-[var(--muted)]";
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg)]">
       <JsonLd data={schema} />
@@ -11,11 +18,20 @@ export default function PageShell({ title, lead, schema, children }: { title: st
       <section className="grain relative isolate overflow-hidden pb-14 pt-20 sm:pt-28">
         {/* A faint seam of light behind the title, echoing the homepage film */}
         <div className="absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(50%_70%_at_50%_0%,rgba(255,255,255,0.07),transparent_70%)]" aria-hidden />
+        {image && (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={image.src} alt={image.alt} fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+            <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(5,5,6,0.55)_0%,rgba(5,5,6,0.62)_55%,var(--bg)_100%)]" aria-hidden />
+          </>
+        )}
+        {crumbs && <div className={`page-enter mx-auto -mt-8 mb-10 max-w-6xl px-5 text-sm ${soft} sm:-mt-14 sm:mb-14`}>{crumbs}</div>}
         <div className="page-enter mx-auto max-w-3xl px-5 text-center">
-          <h1 className="text-silver pb-1 text-[clamp(2.6rem,6vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">{title}</h1>
-          {lead && <p className="mx-auto mt-5 max-w-2xl text-lg text-[var(--muted)]">{lead}</p>}
+          <h1 className={`${image ? "text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]" : "text-silver"} pb-1 text-[clamp(2.6rem,6vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.045em]`}>{title}</h1>
+          {lead && <p className={`mx-auto mt-5 max-w-2xl text-lg ${soft}`}>{lead}</p>}
+          {meta && <p className={`mt-5 text-sm ${soft}`}>{meta}</p>}
         </div>
-        <div className="hairline mx-auto mt-14 max-w-3xl" />
+        {!image && <div className="hairline mx-auto mt-14 max-w-3xl" />}
       </section>
       <main className="page-enter mx-auto w-full max-w-3xl flex-1 px-5 pb-24 pt-4">{children}</main>
       <SiteFooter />

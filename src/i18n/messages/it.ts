@@ -414,6 +414,7 @@ export const it: LocaleMessages = {
   "changes.kind.check": "Verificato",
   "changes.kind.change": "Variazione",
   "changes.kind.correction": "Correzione",
+  "nav.blog": "Blog",
   "nav.destinations": "Destinazioni",
   "account.onThisPage": "In questa pagina",
   "form.pageSub": "Calcola la tassa di soggiorno per un soggiorno, o inserisci un importo, e invia all'ospite un link personale per pagarti direttamente.",

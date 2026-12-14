@@ -414,6 +414,7 @@ export const fr: LocaleMessages = {
   "changes.kind.check": "Vérifié",
   "changes.kind.change": "Changement de taux",
   "changes.kind.correction": "Correction",
+  "nav.blog": "Blog",
   "nav.destinations": "Destinations",
   "account.onThisPage": "Sur cette page",
   "form.pageSub": "Calculez la taxe de séjour d'un séjour, ou saisissez un montant, et envoyez à votre voyageur un lien personnel pour vous payer directement.",

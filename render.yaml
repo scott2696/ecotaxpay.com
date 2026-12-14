@@ -11,6 +11,11 @@ services:
     plan: starter # a persistent disk needs a paid instance
     branch: main
     autoDeploy: true
+    # docs/ is the static public site (GitHub Pages). A change there alone (e.g. the daily blog
+    # release) doesn't need an app redeploy, which would briefly restart the app.
+    buildFilter:
+      ignoredPaths:
+        - docs/**
     buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /api/health # never redirected (the onrender.com address redirects to app.ecotaxpay.com)

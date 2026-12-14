@@ -1,0 +1,75 @@
+# Publishes scheduled blog posts on their date.
+# The public site (ecotaxpay.com) is static: docs/ on main, built with `npm run export:static`.
+# Blog posts in src/lib/blogQueue.ts carry a `published` date and stay hidden until then. Every
+# morning this checks whether a post is due and, if so, rebuilds docs/ on main (same export as a
+# manual deploy) and asks GitHub Pages to publish it. Nothing else about deploying changes.
+name: Blog release
+
+on:
+  schedule:
+    - cron: "17 4 * * *" # 04:17 UTC = 05:17/06:17 in Malta
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: blog-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Is a post due?
+        id: due
+        run: |
+          node -e '
+            const fs = require("fs");
+            const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Malta" });
+            const src = ["src/lib/blogPosts.ts", "src/lib/blogQueue.ts"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
+            const posts = [...src.matchAll(/slug: "([a-z0-9-]+)",[\s\S]*?published: "(\d{4}-\d{2}-\d{2})"/g)].map((m) => ({ slug: m[1], published: m[2] }));
+            const due = posts.filter((p) => p.published <= today && !fs.existsSync(`docs/blog/${p.slug}/index.html`));
+            console.log(`Today ${today}: ${posts.length} posts, due now: ${due.map((p) => p.slug).join(", ") || "none"}`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `slugs=${due.map((p) => p.slug).join(" ")}\n`);
+          '
+
+      - uses: actions/setup-node@v4
+        if: steps.due.outputs.slugs != ''
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build the public site
+        if: steps.due.outputs.slugs != ''
+        env:
+          # Public values (also in render.yaml): the live chat on the public site.
+          NEXT_PUBLIC_TAWK_PROPERTY_ID: 6b01c62cdcbbad3ca7381386
+          NEXT_PUBLIC_TAWK_WIDGET_ID: 1k7ves7v8
+        run: |
+          npm ci
+          npm run export:static
+          for s in ${{ steps.due.outputs.slugs }}; do test -f "docs/blog/$s/index.html" || { echo "::error::docs/blog/$s missing after export"; exit 1; }; done
+
+      - name: Commit and push to main
+        if: steps.due.outputs.slugs != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Eco Tax Pay blog"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          before=$(git rev-parse HEAD)
+          git add -A docs
+          git diff --cached --quiet && { echo "Nothing to publish"; exit 0; }
+          git commit -m "Blog: publish ${{ steps.due.outputs.slugs }} ($(TZ=Europe/Malta date +%F))"
+          git push origin HEAD:main
+          # Keep staging in step when it had nothing unreleased (the usual flow: commit on staging, push staging:main).
+          if [ "$(git rev-parse origin/staging)" = "$before" ]; then git push origin HEAD:staging; else echo "::notice::staging has unreleased commits: merge main into staging before the next deploy"; fi
+          # Ask GitHub Pages to publish the new docs/ (pushes made by this workflow may not start a Pages build on their own).
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "::warning::could not request a Pages build"

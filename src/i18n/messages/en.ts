@@ -404,6 +404,7 @@ export const en = {
   "changes.kind.check": "Checked",
   "changes.kind.change": "Rate change",
   "changes.kind.correction": "Correction",
+  "nav.blog": "Blog",
   "nav.destinations": "Destinations",
   "account.onThisPage": "On this page",
   "form.pageSub": "Calculate the tourist tax for a stay, or enter an amount, and send your guest a personal link to pay you directly.",
