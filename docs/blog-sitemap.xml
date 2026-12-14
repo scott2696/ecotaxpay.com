@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ecotaxpay.com/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/blog/"/>
+    <lastmod>2026-12-14T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/blog/collect-tourist-tax-before-arrival/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/blog/collect-tourist-tax-before-arrival/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/blog/collect-tourist-tax-before-arrival/"/>
+    <lastmod>2026-12-14T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/blog/greece-climate-resilience-fee/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/blog/greece-climate-resilience-fee/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/blog/greece-climate-resilience-fee/"/>
+    <lastmod>2026-12-14T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/blog/mallorca-ecotasa-holiday-rentals/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/blog/mallorca-ecotasa-holiday-rentals/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/blog/mallorca-ecotasa-holiday-rentals/"/>
+    <lastmod>2026-12-14T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/blog/is-there-a-tourist-tax-in-malta/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/blog/is-there-a-tourist-tax-in-malta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/blog/is-there-a-tourist-tax-in-malta/"/>
+    <lastmod>2026-12-14T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/blog/eco-tax-vs-tourist-tax/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/blog/eco-tax-vs-tourist-tax/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/blog/eco-tax-vs-tourist-tax/"/>
+    <lastmod>2026-12-14T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>

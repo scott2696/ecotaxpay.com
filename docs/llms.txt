@@ -30,6 +30,14 @@ Rates on this site are checked against official sources (city councils, tourism 
 - [Portugal](https://ecotaxpay.com/destinations/portugal/): [Lisbon](https://ecotaxpay.com/destinations/lisbon/), [Porto](https://ecotaxpay.com/destinations/porto/)
 - [Greece](https://ecotaxpay.com/destinations/greece/), [Amsterdam](https://ecotaxpay.com/destinations/amsterdam/), [Berlin](https://ecotaxpay.com/destinations/berlin/), [Vienna](https://ecotaxpay.com/destinations/vienna/), [Prague](https://ecotaxpay.com/destinations/prague/), [Edinburgh](https://ecotaxpay.com/destinations/edinburgh/), [Dubrovnik](https://ecotaxpay.com/destinations/dubrovnik/), [Ljubljana](https://ecotaxpay.com/destinations/ljubljana/), [Oʻahu, Hawaii](https://ecotaxpay.com/destinations/oahu/)
 
+## Blog (English, for holiday-rental hosts)
+- [Blog index](https://ecotaxpay.com/blog/): eco and tourist taxes by country, with worked examples and official sources. A new article every 3 days; all articles are listed in https://ecotaxpay.com/blog-sitemap.xml
+- [How to collect the tourist tax before your guests arrive](https://ecotaxpay.com/blog/collect-tourist-tax-before-arrival/)
+- [How much is the tourist tax in Greece? The Climate Resilience Fee explained for hosts](https://ecotaxpay.com/blog/greece-climate-resilience-fee/)
+- [Mallorca tourist tax in 2026: how the Balearic ecotasa works for holiday rentals](https://ecotaxpay.com/blog/mallorca-ecotasa-holiday-rentals/)
+- [Is there a tourist tax in Malta? The eco contribution in 2026, and what is planned for 2027](https://ecotaxpay.com/blog/is-there-a-tourist-tax-in-malta/)
+- [Eco tax vs tourist tax: what is the difference for holiday-rental hosts?](https://ecotaxpay.com/blog/eco-tax-vs-tourist-tax/)
+
 ## Product
 - [Malta eco tax collection for hosts: how it works, pricing and FAQ](https://ecotaxpay.com/) (Maltese: https://ecotaxpay.com/mt/): payment links in the guest's language, numbered receipts, arrival guide unlocked on payment (also as a PDF guests can save for arriving offline, attached to their email), calendar sync with Airbnb and Booking.com, licence numbers per property (MTA, CIN, Registro Único, AMA and more) in the CSV export for accountants. 30-day free trial (card verified by Stripe at sign-up, nothing charged until it ends), then from €3 a month, no transaction fees. Hosts get live chat support from their dashboard, or email support@ecotaxpay.com.
 - [About](https://ecotaxpay.com/about/), [Contact](https://ecotaxpay.com/contact/)
