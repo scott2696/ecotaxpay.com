@@ -5,7 +5,7 @@
     <loc>https://ecotaxpay.com/blog/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/blog/"/>
-    <lastmod>2026-12-14T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-17T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -46,6 +46,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/blog/eco-tax-vs-tourist-tax/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/blog/eco-tax-vs-tourist-tax/"/>
     <lastmod>2026-12-14T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/blog/edinburgh-visitor-levy-short-lets/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/blog/edinburgh-visitor-levy-short-lets/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/blog/edinburgh-visitor-levy-short-lets/"/>
+    <lastmod>2026-12-17T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
