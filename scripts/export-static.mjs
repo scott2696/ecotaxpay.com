@@ -137,6 +137,22 @@ async function main() {
       console.log(`  ✓ /${p} → ${to}`);
     }
 
+    // Single-language guides live at /<lang>/guides/<slug>/. Google found them without the prefix (404),
+    // so add a redirect page at /guides/<slug>/ for each one.
+    for (const lang of LANGS) {
+      const dir = path.join(OUT, lang, "guides");
+      const slugs = await readdir(dir).catch(() => []);
+      for (const slug of slugs) {
+        const to = `${SITE}/${lang}/guides/${slug}/`;
+        await mkdir(path.join(OUT, "guides", slug), { recursive: true });
+        await writeFile(
+          path.join(OUT, "guides", slug, "index.html"),
+          `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0;url=${to}"><title>Eco Tax Pay</title></head><body><a href="${to}">${to}</a><script>location.replace(${JSON.stringify(to)})</script></body></html>`,
+        );
+        console.log(`  ✓ /guides/${slug} → ${to}`);
+      }
+    }
+
     for (const f of XML) {
       const text = (await (await fetch(`${LOCAL}${f}`)).text()).replaceAll(LOCAL, SITE);
       await writeFile(path.join(OUT, f.slice(1)), text);

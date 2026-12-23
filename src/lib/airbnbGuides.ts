@@ -15,7 +15,7 @@ export const LANG_GUIDES: LangGuide[] = [
     slug: "taxe-de-sejour-airbnb",
     breadcrumb: "Taxe de séjour et Airbnb",
     title: "Taxe de séjour Airbnb : qui la collecte ? | Eco Tax Pay",
-    desc: "Airbnb collecte-t-il la taxe de séjour ? Ce que fait la plateforme en France, ce que l'hôte doit régler, les exonérations, et le cas des réservations directes et des autres sites.",
+    desc: "Airbnb collecte-t-il la taxe de séjour ? Ce que fait la plateforme en France, ce que l'hôte doit régler, les exonérations et les réservations directes.",
     h1: "Taxe de séjour et Airbnb : ce que l'hôte doit savoir",
     lead: "En France, Airbnb collecte automatiquement la taxe de séjour sur les réservations faites sur Airbnb et la reverse aux communes, taxes additionnelles comprises. Pour ces réservations, l'hôte n'a rien à collecter ni à déclarer. Il reste responsable de la taxe sur les réservations directes et sur les plateformes qui ne la collectent pas.",
     sections: [
@@ -77,7 +77,7 @@ export const LANG_GUIDES: LangGuide[] = [
     slug: "tassa-di-soggiorno-airbnb",
     breadcrumb: "Tassa di soggiorno e Airbnb",
     title: "Tassa di soggiorno Airbnb: chi la riscuote e come | Eco Tax Pay",
-    desc: "Airbnb riscuote la tassa di soggiorno? Dal 2024 sì, per gli affitti brevi nei Comuni registrati. Come verificarlo, cosa resta all'host, dichiarazione annuale ed esenzioni.",
+    desc: "Airbnb riscuote la tassa di soggiorno? Dal 2024 sì, nei Comuni registrati. Come verificarlo, cosa resta all'host, dichiarazione annuale ed esenzioni.",
     h1: "Tassa di soggiorno e Airbnb: chi la riscuote",
     lead: "Dal 1° gennaio 2024 Airbnb deve riscuotere l'imposta di soggiorno per le locazioni brevi (fino a 30 giorni) nei Comuni che si sono registrati sul suo portale, e la versa al Comune per l'host. Dove il Comune non è registrato, per le altre strutture ricettive e per le prenotazioni dirette, la riscossione resta compito dell'host.",
     sections: [
@@ -142,8 +142,8 @@ export const LANG_GUIDES: LangGuide[] = [
     slug: "dichiarazione-imposta-di-soggiorno",
     checked: "2026-11-30",
     breadcrumb: "Dichiarazione annuale",
-    title: "Dichiarazione imposta di soggiorno: scadenza e come farla | Eco Tax Pay",
-    desc: "Dichiarazione annuale dell'imposta di soggiorno: chi la presenta (anche per affitti brevi e Airbnb), scadenza del 30 giugno, come si invia all'Agenzia delle Entrate, cosa indicare e sanzioni.",
+    title: "Dichiarazione imposta di soggiorno: come farla | Eco Tax Pay",
+    desc: "Dichiarazione annuale dell'imposta di soggiorno: chi la presenta (anche affitti brevi e Airbnb), scadenza del 30 giugno, come inviarla e cosa indicare.",
     h1: "Dichiarazione annuale dell'imposta di soggiorno: guida per gestori e host",
     lead: "La dichiarazione annuale dell'imposta di soggiorno si presenta solo in via telematica, tramite i servizi dell'Agenzia delle Entrate, entro il 30 giugno dell'anno successivo: per il 2026 la scadenza è il 30 giugno 2027. La presenta il gestore della struttura ricettiva e, per le locazioni brevi, chi incassa il canone o interviene nel pagamento. Si presenta una dichiarazione per ogni Comune, con i dati trimestre per trimestre.",
     sections: [
@@ -228,8 +228,8 @@ export const LANG_GUIDES: LangGuide[] = [
     slug: "tassa-di-soggiorno-affitti-brevi",
     checked: "2026-11-30",
     breadcrumb: "Affitti brevi e B&B",
-    title: "Tassa di soggiorno affitti brevi e B&B: come funziona | Eco Tax Pay",
-    desc: "Tassa di soggiorno negli affitti brevi e nei B&B: è obbligatoria, chi la riscuote (host, Airbnb, Booking), come incassarla dall'ospite, quando versarla al Comune e la dichiarazione annuale.",
+    title: "Tassa di soggiorno affitti brevi e B&B: guida | Eco Tax Pay",
+    desc: "Tassa di soggiorno negli affitti brevi e B&B: chi la riscuote (host, Airbnb, Booking), come incassarla dall'ospite, versamento al Comune e dichiarazione.",
     h1: "Tassa di soggiorno per affitti brevi e B&B: cosa deve fare l'host",
     lead: "Nei Comuni che l'hanno istituita, la tassa di soggiorno la paga l'ospite, ma la responsabilità è di chi gestisce l'alloggio: per gli affitti brevi, di chi incassa il canone o interviene nel pagamento. L'host la incassa dall'ospite, la versa al Comune alle scadenze del regolamento comunale e presenta la dichiarazione annuale entro il 30 giugno dell'anno successivo. Dove Airbnb la riscuote, per quelle prenotazioni se ne occupa Airbnb.",
     sections: [
@@ -300,7 +300,7 @@ export const LANG_GUIDES: LangGuide[] = [
     checked: "2026-11-30",
     breadcrumb: "Modelo 950",
     title: "Modelo 950: impuesto turístico de Cataluña | Eco Tax Pay",
-    desc: "Modelo 950 del impuesto sobre estancias en establecimientos turísticos: quién lo presenta (también viviendas de uso turístico), plazos de abril y octubre, cómo se presenta y paga en la ATC y qué poner en la factura.",
+    desc: "Modelo 950 del impuesto turístico de Cataluña: quién lo presenta (también viviendas de uso turístico), plazos de abril y octubre y cómo se paga en la ATC.",
     h1: "Modelo 950: cómo declarar y pagar el impuesto turístico en Cataluña",
     lead: "En Cataluña el impuesto sobre las estancias en establecimientos turísticos lo paga el huésped, pero lo cobra y lo declara el titular del alojamiento, también de una vivienda de uso turístico. Se presenta y se paga con el modelo 950, por internet en la sede electrónica de la Agència Tributària de Catalunya (ATC), dos veces al año: del 1 al 20 de octubre (estancias de abril a septiembre) y del 1 al 20 de abril (estancias de octubre a marzo).",
     sections: [

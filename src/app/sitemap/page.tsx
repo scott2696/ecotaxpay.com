@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   alternates: { canonical: absolute("/sitemap") },
 };
 
+// Pages that exist in one language only (e.g. the Italian guides) live under that language's prefix.
+const pagePath = (p: { path: string; langs?: readonly string[] }) => (p.langs && !p.langs.includes("en") ? `/${p.langs[0]}${p.path}` : p.path);
+
 const GROUP_NAMES: Record<string, string> = { page: "Pages", destination: "Destinations", blog: "Blog", legal: "Legal" };
 
 export default function SitemapPage() {
@@ -59,7 +62,7 @@ export default function SitemapPage() {
                   {pages.map((p) => (
                     <tr key={p.path} className="even:bg-[#fafaf8]">
                       <td className="border-t border-[#e4e4e0] px-[18px] py-3">
-                        <Link href={p.path} className="break-all text-[#2f7d5b] hover:underline">{absolute(p.path)}</Link>
+                        <Link href={pagePath(p)} className="break-all text-[#2f7d5b] hover:underline">{absolute(pagePath(p))}</Link>
                       </td>
                       <td className="hidden border-t border-[#e4e4e0] px-[18px] py-3 text-right text-[#6b6e75] sm:table-cell">{p.priority.toFixed(1)}</td>
                       <td className="hidden border-t border-[#e4e4e0] px-[18px] py-3 text-right text-[#6b6e75] sm:table-cell">{p.changefreq}</td>
