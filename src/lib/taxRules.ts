@@ -73,9 +73,9 @@ export type Country = { code: string; name: string; flag: string; regions: Regio
 // Announced in the Budget; check the legal notice (legislation.mt / MTA) and adjust this
 // date if it starts later. Nights before this date keep the old rate.
 // Set to null to switch the new rates off again.
-// Off: the €10 / €8 rates were announced in Budget 2027 (26 Oct 2026) but are not law yet (MTA, 28 Nov 2026).
-// Set the date once a legal notice is published.
-export const MALTA_NEW_RATES_FROM: string | null = null;
+// On: the Malta Tourism Authority states the new rates apply to stays checking in from 1 January 2027
+// (MTA environmental contribution page, checked 23 Dec 2026; Eco-Contribution Act as amended on the basis of Bill No. 15 of 2026).
+export const MALTA_NEW_RATES_FROM: string | null = "2027-01-01";
 
 type RatePeriod = { rateCents: number; capPerPersonCents?: number };
 function rateChange(current: RatePeriod, next: RatePeriod, from: string | null): Season[] {
@@ -428,12 +428,11 @@ export const COUNTRIES: Country[] = [
             ],
           ),
         ],
-        notes: "In force since 1 July 2026 (Eco-Contribution Act, Cap. 473, as amended by Act III of 2026). Budget 2027 announced a rise to €10 per night for holiday rentals and €8 for hotels from 1 January 2027; it is not law yet, so the €1.50 rate still applies. We will update this page as soon as a legal notice is published.",
-        verifiedOn: "2026-11-28",
+        notes: "From 1 January 2027 (Malta Tourism Authority): €10 per adult per night for holiday rentals and other accommodation, capped at €80 per visit, and €8 for collective accommodation (hotels, guest houses, hostels), capped at €64. Stays checking in up to 31 December 2026 pay €1.50, capped at €22.50, for the whole stay. The rate in force on the check-in date applies to the whole stay. The MTA notes that amounts stay provisional until the final legislative text.",
+        verifiedOn: "2026-12-23",
         sources: [
           "https://mta.com.mt/services/environmental-contribution/",
           "https://eco-contribution.com/how-it-works",
-          "https://pixidia.com/en/malta-2027-environmental-contribution-rise-announced/",
         ],
       },
     ],

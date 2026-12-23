@@ -8,6 +8,18 @@ export const LAST_FULL_CHECK = "2026-11-28";
 
 export const RATE_CHANGES: RateChange[] = [
   {
+    date: "2026-12-23", regionId: "mt-all", kind: "change",
+    text: {
+      en: "New Malta rates from 1 January 2027, as published by the Malta Tourism Authority: €10 per adult per night for holiday rentals and other accommodation (capped at €80 per visit) and €8 for collective accommodation such as hotels, guest houses and hostels (capped at €64). The check-in date sets the rate for the whole stay, so stays checking in up to 31 December 2026 keep €1.50 (cap €22.50).",
+      es: "Nuevas tarifas de Malta desde el 1 de enero de 2027, según la Malta Tourism Authority: 10 € por adulto y noche en alquileres vacacionales y otros alojamientos (máximo 80 € por visita) y 8 € en alojamientos colectivos como hoteles, casas de huéspedes y albergues (máximo 64 €). La fecha de entrada fija la tarifa de toda la estancia: las entradas hasta el 31 de diciembre de 2026 mantienen 1,50 € (máximo 22,50 €).",
+      it: "Nuove tariffe di Malta dal 1° gennaio 2027, pubblicate dalla Malta Tourism Authority: 10 € per adulto a notte per affitti turistici e altri alloggi (massimo 80 € a visita) e 8 € per strutture collettive come hotel, guest house e ostelli (massimo 64 €). La data di check-in fissa la tariffa per tutto il soggiorno: i check-in fino al 31 dicembre 2026 restano a 1,50 € (massimo 22,50 €).",
+      fr: "Nouveaux tarifs à Malte au 1er janvier 2027, publiés par la Malta Tourism Authority : 10 € par adulte et par nuit pour les locations de vacances et autres hébergements (plafond 80 € par visite) et 8 € pour les hébergements collectifs comme les hôtels, maisons d'hôtes et auberges (plafond 64 €). La date d'arrivée fixe le tarif de tout le séjour : les arrivées jusqu'au 31 décembre 2026 restent à 1,50 € (plafond 22,50 €).",
+      de: "Neue Sätze in Malta ab 1. Januar 2027, veröffentlicht von der Malta Tourism Authority: 10 € pro Erwachsenem und Nacht für Ferienunterkünfte und andere Unterkünfte (max. 80 € pro Aufenthalt) und 8 € für Sammelunterkünfte wie Hotels, Pensionen und Hostels (max. 64 €). Das Anreisedatum bestimmt den Satz für den ganzen Aufenthalt: Bei Anreise bis 31. Dezember 2026 bleiben 1,50 € (max. 22,50 €).",
+      mt: "Rati ġodda f'Malta mill-1 ta' Jannar 2027, kif ippubblikati mill-Awtorità tat-Turiżmu ta' Malta: €10 għal kull adult kull lejl għall-kiri għall-btajjel u akkomodazzjoni oħra (massimu €80 kull żjara) u €8 għal akkomodazzjoni kollettiva bħal lukandi, guest houses u hostels (massimu €64). Id-data tal-check-in tiddeċiedi r-rata għas-soġġorn kollu: check-ins sal-31 ta' Diċembru 2026 jibqgħu €1.50 (massimu €22.50).",
+    },
+    source: "https://mta.com.mt/services/environmental-contribution/",
+  },
+  {
     date: "2026-11-29", regionId: "es-balearic", kind: "correction",
     text: {
       en: "Checked against the Balearic Government's official tariff table: 10% VAT is now added on top of the tax, stays are charged half from the 9th day, 1–2★ hotels pay €2 (not €1) and 4★ superior hotels €4 (not €3). Holiday-rental rates are unchanged: €2 per person per day in high season, €0.50 in low season.",

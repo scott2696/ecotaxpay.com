@@ -3,7 +3,7 @@
 // read on CHECKED. Keep amounts in sync with src/lib/taxRules.ts (mt-all).
 
 export const GUIDE_LOCALES = ["en", "mt"] as const;
-export const GUIDE_CHECKED = "2026-11-29";
+export const GUIDE_CHECKED = "2026-12-23";
 
 export type GuideSection = { h2: string; paras?: string[]; list?: string[]; table?: { head: string[]; rows: string[][] } };
 export type Guide = {
@@ -155,7 +155,7 @@ const EN: Record<GuideSlug, Guide> = {
         list: [
           "A fiscal receipt for every guest showing the eco contribution separately from the accommodation price (it carries no VAT or commission).",
           "For guests under 18, a record that you checked their age. Guests are presumed to be 18 or over unless you can show otherwise. Do not keep copies of ID documents for this.",
-          "For a guest who already paid at another property in Malta during the same visit, a copy of that earlier receipt, because the €22.50 cap covers the whole visit.",
+          "For a guest who already paid at another property in Malta during the same visit, a copy of that earlier receipt, because the cap (€80 per person from 1 January 2027, €22.50 before) covers the whole visit.",
         ],
       },
     ],
@@ -173,7 +173,7 @@ const EN: Record<GuideSlug, Guide> = {
     title: "Malta Eco Tax on Airbnb: What Hosts Must Do | Eco Tax Pay",
     desc: "Airbnb does not collect Malta's eco contribution. How Airbnb hosts in Malta charge it: the rate, the 18+ rule, the nightly price, receipts and payment.",
     h1: "Malta eco tax on Airbnb: what hosts must do",
-    lead: "Airbnb does not collect Malta's eco contribution: Malta is not on Airbnb's list of places where it collects and pays tax for hosts. As the licence holder, you collect it from each guest aged 18 or over (€1.50 a night, up to €22.50 per person per visit) and declare it every quarter.",
+    lead: "Airbnb does not collect Malta's eco contribution: Malta is not on Airbnb's list of places where it collects and pays tax for hosts. As the licence holder, you collect it from each guest aged 18 or over (€10 a night from 1 January 2027, up to €80 per person per visit; €1.50, up to €22.50, for check-ins until 31 December 2026) and declare it every quarter.",
     sections: [
       {
         h2: "Does Airbnb collect the eco tax in Malta?",
@@ -190,7 +190,7 @@ const EN: Record<GuideSlug, Guide> = {
       {
         h2: "How to collect it from Airbnb guests",
         list: [
-          "Say in your listing that Malta's eco contribution (€1.50 per adult per night, max €22.50) is paid separately.",
+          "Say in your listing that Malta's eco contribution (€10 per adult per night from 1 January 2027, max €80) is paid separately.",
           "Before arrival, message the guest with the amount and a way to pay: a payment link, bank transfer or Revolut.",
           "Give a fiscal receipt that shows the eco contribution on its own line.",
           "Record the stay (dates, adults, amount) for your quarterly return.",
@@ -204,7 +204,7 @@ const EN: Record<GuideSlug, Guide> = {
     faq: [
       { q: "Does Airbnb pay the Malta eco tax for me?", a: "No. Malta is not one of the places where Airbnb collects and remits tax. The licence holder collects it from each guest and pays it over." },
       { q: "Can I include the eco tax in my Airbnb price?", a: "It's better not to. The eco contribution must be shown separately from the accommodation price on the fiscal receipt, without VAT or commission. If it's inside your nightly rate, Airbnb's fee applies to it too." },
-      { q: "How much eco tax does an Airbnb guest pay in Malta?", a: "€1.50 per night for each guest aged 18 or over, up to €22.50 per person per visit. Children under 18 don't pay." },
+      { q: "How much eco tax does an Airbnb guest pay in Malta?", a: "From 1 January 2027, €10 per night for each guest aged 18 or over, up to €80 per person per visit (stays checking in up to 31 December 2026 pay €1.50, up to €22.50). Children under 18 don't pay." },
       { q: "Can I ask Airbnb guests to pay the eco tax before arrival?", a: "Yes. Many hosts send a payment link before arrival so the tax is settled before check-in." },
     ],
     cta: { title: "Collect the eco tax from every Airbnb guest automatically.", body: "Connect your Airbnb calendar, send each guest a link in their language, and get paid directly. No fee for your guests." },
@@ -222,7 +222,7 @@ const EN: Record<GuideSlug, Guide> = {
       },
       {
         h2: "Show it to guests before they book",
-        paras: ["Add Malta's eco contribution to your property's taxes and charges in the Booking.com Extranet, so guests see it before they book. Describe it as €1.50 per person aged 18 or over per night, up to €22.50 per stay. If you can't edit the setting yourself, ask Booking.com partner support through the Extranet inbox."],
+        paras: ["Add Malta's eco contribution to your property's taxes and charges in the Booking.com Extranet, so guests see it before they book. Describe it as €10 per person aged 18 or over per night, up to €80 per stay (from 1 January 2027; €1.50, up to €22.50, before). If you can't edit the setting yourself, ask Booking.com partner support through the Extranet inbox."],
       },
       {
         h2: "Keep it out of the room price",
@@ -339,7 +339,7 @@ const MT: Record<GuideSlug, Guide> = {
         list: [
           "Riċevuta fiskali għal kull mistieden li turi l-kontribuzzjoni ambjentali separata mill-prezz tal-akkomodazzjoni (mingħajr VAT jew kummissjoni).",
           "Għal mistednin taħt it-18-il sena, rekord li ċċekkjajt l-età tagħhom. Il-mistednin jitqiesu ta' 18-il sena jew aktar sakemm ma turix mod ieħor. Iżżommx kopji tad-dokumenti tal-identità għal dan.",
-          "Għal mistieden li diġà ħallas f'proprjetà oħra f'Malta matul l-istess żjara, kopja ta' dik ir-riċevuta, għax il-limitu ta' €22.50 ikopri ż-żjara kollha.",
+          "Għal mistieden li diġà ħallas f'proprjetà oħra f'Malta matul l-istess żjara, kopja ta' dik ir-riċevuta, għax il-limitu (€80 għal kull persuna mill-1 ta' Jannar 2027, €22.50 qabel) ikopri ż-żjara kollha.",
         ],
       },
     ],
@@ -357,7 +357,7 @@ const MT: Record<GuideSlug, Guide> = {
     title: "L-Eco Tax ta' Malta fuq Airbnb: Gwida għall-Hosts | Eco Tax Pay",
     desc: "Airbnb ma jiġborx l-eco contribution ta' Malta. Kif il-hosts fuq Airbnb jiġbruha: ir-rata, ir-regola tat-18, il-prezz tal-lejl, ir-riċevuti u l-ħlas.",
     h1: "L-eco tax ta' Malta fuq Airbnb: x'għandhom jagħmlu l-hosts",
-    lead: "Airbnb ma jiġborx il-kontribuzzjoni ambjentali ta' Malta: Malta mhix fil-lista ta' Airbnb tal-postijiet fejn jiġbor u jħallas it-taxxa għall-hosts. Bħala detentur tal-liċenzja, int tiġborha mingħand kull mistieden ta' 18-il sena jew aktar (€1.50 kull lejl, sa €22.50 għal kull persuna kull żjara) u tiddikjaraha kull kwart.",
+    lead: "Airbnb ma jiġborx il-kontribuzzjoni ambjentali ta' Malta: Malta mhix fil-lista ta' Airbnb tal-postijiet fejn jiġbor u jħallas it-taxxa għall-hosts. Bħala detentur tal-liċenzja, int tiġborha mingħand kull mistieden ta' 18-il sena jew aktar (€10 kull lejl mill-1 ta' Jannar 2027, sa €80 għal kull persuna kull żjara; €1.50, sa €22.50, għal check-ins sal-31 ta' Diċembru 2026) u tiddikjaraha kull kwart.",
     sections: [
       {
         h2: "Airbnb jiġbor l-eco tax f'Malta?",
@@ -374,7 +374,7 @@ const MT: Record<GuideSlug, Guide> = {
       {
         h2: "Kif tiġborha mingħand il-mistednin ta' Airbnb",
         list: [
-          "Għid fil-listing li l-kontribuzzjoni ambjentali ta' Malta (€1.50 kull adult kull lejl, massimu €22.50) titħallas separatament.",
+          "Għid fil-listing li l-kontribuzzjoni ambjentali ta' Malta (€10 kull adult kull lejl mill-1 ta' Jannar 2027, massimu €80) titħallas separatament.",
           "Qabel il-wasla, ibgħat messaġġ lill-mistieden bl-ammont u mod kif iħallas: link tal-ħlas, bank transfer jew Revolut.",
           "Agħti riċevuta fiskali li turi l-kontribuzzjoni ambjentali fuq linja għaliha.",
           "Irreġistra s-soġġorn (dati, adulti, ammont) għar-ritorn ta' kull kwart.",
@@ -388,7 +388,7 @@ const MT: Record<GuideSlug, Guide> = {
     faq: [
       { q: "Airbnb iħallas l-eco tax ta' Malta għalija?", a: "Le. Malta mhix wieħed mill-postijiet fejn Airbnb jiġbor u jħallas it-taxxa. Id-detentur tal-liċenzja jiġborha mingħand kull mistieden u jħallasha." },
       { q: "Nista' ninkludi l-eco tax fil-prezz ta' Airbnb?", a: "Aħjar le. Il-kontribuzzjoni ambjentali trid tidher separata mill-prezz tal-akkomodazzjoni fuq ir-riċevuta fiskali, mingħajr VAT jew kummissjoni. Jekk tkun fir-rata tal-lejl, il-fee ta' Airbnb japplika għaliha wkoll." },
-      { q: "Kemm eco tax iħallas mistieden ta' Airbnb f'Malta?", a: "€1.50 kull lejl għal kull mistieden ta' 18-il sena jew aktar, sa €22.50 għal kull persuna kull żjara. It-tfal taħt it-18 ma jħallsux." },
+      { q: "Kemm eco tax iħallas mistieden ta' Airbnb f'Malta?", a: "Mill-1 ta' Jannar 2027, €10 kull lejl għal kull mistieden ta' 18-il sena jew aktar, sa €80 għal kull persuna kull żjara (soġġorni b'check-in sal-31 ta' Diċembru 2026 iħallsu €1.50, sa €22.50). It-tfal taħt it-18 ma jħallsux." },
       { q: "Nista' nitlob lill-mistednin ta' Airbnb iħallsu l-eco tax qabel il-wasla?", a: "Iva. Ħafna hosts jibagħtu link tal-ħlas qabel il-wasla biex it-taxxa tkun imħallsa qabel iċ-check-in." },
     ],
     cta: { title: "Iġbor l-eco tax mingħand kull mistieden ta' Airbnb awtomatikament.", body: "Qabbad il-kalendarju ta' Airbnb, ibgħat lil kull mistieden link bil-lingwa tiegħu, u tħallas direttament. L-ebda ħlas żejjed għall-mistednin." },
@@ -406,7 +406,7 @@ const MT: Record<GuideSlug, Guide> = {
       },
       {
         h2: "Urih lill-mistednin qabel jibbukkjaw",
-        paras: ["Żid il-kontribuzzjoni ambjentali ta' Malta mat-taxxi u l-ħlasijiet tal-proprjetà tiegħek fl-Extranet ta' Booking.com, biex il-mistednin jarawha qabel jibbukkjaw. Iddeskriviha bħala €1.50 għal kull persuna ta' 18-il sena jew aktar kull lejl, sa €22.50 kull soġġorn. Jekk ma tistax tbiddel is-setting int, staqsi lis-support ta' Booking.com mill-inbox tal-Extranet."],
+        paras: ["Żid il-kontribuzzjoni ambjentali ta' Malta mat-taxxi u l-ħlasijiet tal-proprjetà tiegħek fl-Extranet ta' Booking.com, biex il-mistednin jarawha qabel jibbukkjaw. Iddeskriviha bħala €10 għal kull persuna ta' 18-il sena jew aktar kull lejl, sa €80 kull soġġorn (mill-1 ta' Jannar 2027; €1.50, sa €22.50, qabel). Jekk ma tistax tbiddel is-setting int, staqsi lis-support ta' Booking.com mill-inbox tal-Extranet."],
       },
       {
         h2: "Żommha barra mill-prezz tal-kamra",

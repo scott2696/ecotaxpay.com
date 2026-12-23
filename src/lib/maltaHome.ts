@@ -100,7 +100,7 @@ const en = (v: MaltaVars): MaltaCopy => ({
   },
   y2027: {
     eyebrow: "2027",
-    title: "The 2027 eco tax rise: what is announced, and what is law",
+    title: v.law2027 ? "The 2027 eco tax rise: €10 a night from 1 January" : "The 2027 eco tax rise: what is announced, and what is law",
     body: v.law2027
       ? [
           `From ${v.law2027} the eco contribution is €10 per adult a night for short lets, capped at €80, and €8 for hotels and guest houses, capped at €64.`,

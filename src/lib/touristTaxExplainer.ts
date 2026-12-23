@@ -4,7 +4,7 @@
 // searches (DataForSEO via Switchboard, 29 Nov 2026). /destinations now targets "rates by destination" instead.
 // Facts: our verified rate data (src/lib/taxRules.ts) plus the official sources in EXPLAINER_SOURCES.
 
-export const EXPLAINER_CHECKED = "2026-11-29";
+export const EXPLAINER_CHECKED = "2026-12-23";
 
 export type ExplainerSection = { h2: string; paras: string[]; list?: string[] };
 export type Explainer = {
@@ -58,7 +58,7 @@ const EN: Explainer = {
   title: "What Is Tourist Tax? Who Pays, How Much & Where | Eco Tax Pay",
   desc: "Tourist tax explained: what it is, who pays and who collects it, how it's calculated, exemptions and caps, the UK levies in Edinburgh and Wales, and rates across Europe.",
   h1: "What is tourist tax?",
-  lead: "Tourist tax is a local charge on overnight stays, paid by the guest and collected by the accommodation provider. Each city, region or country sets its own rules: usually a fixed amount per person per night (Malta €1.50, Rome €6) or a percentage of the room price (Edinburgh 5%, Berlin 7.5%). The money funds tourism, the environment and public services.",
+  lead: "Tourist tax is a local charge on overnight stays, paid by the guest and collected by the accommodation provider. Each city, region or country sets its own rules: usually a fixed amount per person per night (Malta €10 from 2027, Rome €6) or a percentage of the room price (Edinburgh 5%, Berlin 7.5%). The money funds tourism, the environment and public services.",
   sections: [
     {
       h2: "How is tourist tax calculated?",
@@ -112,7 +112,7 @@ const DE: Explainer = {
   title: "Was ist die Kurtaxe? Wer zahlt, wie viel & wann | Eco Tax Pay",
   desc: "Kurtaxe erklärt: was sie ist, wer zahlt und wer befreit ist, Kurtaxe, Kurbeitrag, City Tax und Ortstaxe im Vergleich, wie sie berechnet wird und Sätze in Europa.",
   h1: "Was ist die Kurtaxe?",
-  lead: "Die Kurtaxe ist eine örtliche Abgabe auf Übernachtungen: Der Gast zahlt sie, die Unterkunft zieht sie ein und führt sie an die Gemeinde ab. In deutschen Kur- und Erholungsorten heißt sie Kurbeitrag und finanziert Kur- und Freizeiteinrichtungen; Städte wie Berlin erheben stattdessen eine Übernachtungsteuer (City Tax), Österreich die Ortstaxe. Im Ausland ist es eine Touristensteuer, etwa 1,50 € pro Nacht auf Malta oder 6 € in Rom.",
+  lead: "Die Kurtaxe ist eine örtliche Abgabe auf Übernachtungen: Der Gast zahlt sie, die Unterkunft zieht sie ein und führt sie an die Gemeinde ab. In deutschen Kur- und Erholungsorten heißt sie Kurbeitrag und finanziert Kur- und Freizeiteinrichtungen; Städte wie Berlin erheben stattdessen eine Übernachtungsteuer (City Tax), Österreich die Ortstaxe. Im Ausland ist es eine Touristensteuer, etwa 10 € pro Nacht auf Malta (ab 2027) oder 6 € in Rom.",
   sections: [
     {
       h2: "Kurtaxe, Kurbeitrag, City Tax und Ortstaxe: der Unterschied",
@@ -155,7 +155,7 @@ const DE: Explainer = {
   faq: [
     { q: "Bin ich verpflichtet, Kurtaxe zu zahlen?", a: "Ja, wenn die Gemeinde sie erhebt und Sie dort übernachten, ohne Ihre Hauptwohnung dort zu haben. Ausnahmen (z. B. für Kinder) legt die örtliche Satzung fest." },
     { q: "Was genau ist die Kurtaxe?", a: "Eine örtliche Abgabe pro Gast und Nacht, mit der Kur- und Erholungsorte ihre Einrichtungen für Gäste finanzieren. Städte erheben ähnliche Abgaben als Übernachtungsteuer oder City Tax." },
-    { q: "Wie hoch ist eine Kurtaxe?", a: "Das bestimmt jeder Ort selbst. Beispiele aus unseren geprüften Daten: Malta 1,50 € pro Erwachsenem und Nacht, Rom 6 €, Berlin 7,5 % des Nettopreises, Wien 5 %." },
+    { q: "Wie hoch ist eine Kurtaxe?", a: "Das bestimmt jeder Ort selbst. Beispiele aus unseren geprüften Daten: Malta 10 € pro Erwachsenem und Nacht (ab 2027), Rom 6 €, Berlin 7,5 % des Nettopreises, Wien 5 %." },
     { q: "Muss ich die Kurtaxe einmalig oder pro Tag bezahlen?", a: "Sie wird pro Nacht berechnet, aber meist in einem Betrag für den ganzen Aufenthalt bezahlt. Viele Orte begrenzen die Zahl der Nächte." },
     { q: "Wer braucht keine Kurtaxe zu zahlen?", a: "Das steht in der Satzung der Gemeinde. Häufig sind Kinder befreit; wer seine Hauptwohnung im Ort hat, zahlt keinen Kurbeitrag." },
     { q: "Ist City Tax gleich Kurtaxe?", a: "Nicht ganz. Die Kurtaxe (Kurbeitrag) finanziert Einrichtungen in Kur- und Erholungsorten; die City Tax ist eine Übernachtungsteuer von Städten wie Berlin. Für den Gast sind beide eine Abgabe pro Übernachtung." },
@@ -181,7 +181,7 @@ const IT: Explainer = {
       list: [
         "Roma: 6 € a persona a notte negli affitti brevi, dai 10 anni in su, massimo 10 notti.",
         "Firenze: dai 12 anni in su, massimo 7 notti.",
-        "Malta: 1,50 € per ogni adulto a notte, fino a 22,50 € a soggiorno.",
+        "Malta: dal 1° gennaio 2027, 10 € per ogni adulto a notte negli affitti turistici, fino a 80 € a soggiorno (8 € negli hotel, fino a 64 €).",
       ],
     },
     {
@@ -250,7 +250,7 @@ const FR: Explainer = {
     {
       h2: "Et à l'étranger ?",
       paras: [
-        "La plupart des destinations européennes ont leur propre taxe : 6 € par personne et par nuit à Rome, 9,50 € à Barcelone, 1,50 € par adulte à Malte, 7,5 % du prix à Berlin. Les âges exonérés et les plafonds changent d'un pays à l'autre.",
+        "La plupart des destinations européennes ont leur propre taxe : 6 € par personne et par nuit à Rome, 9,50 € à Barcelone, 10 € par adulte à Malte en 2027, 7,5 % du prix à Berlin. Les âges exonérés et les plafonds changent d'un pays à l'autre.",
       ],
     },
   ],
@@ -310,7 +310,7 @@ const MT: Explainer = {
   title: "X'inhi t-Taxxa Turistika? Min Iħallasha u Kemm | Eco Tax Pay",
   desc: "It-taxxa turistika spjegata: x'inhi, min iħallasha u min jiġborha, kif tinħadem, eżenzjonijiet u limiti, l-eco contribution ta' Malta u r-rati fl-Ewropa.",
   h1: "X'inhi t-taxxa turistika?",
-  lead: "It-taxxa turistika hija ħlas lokali fuq iljieli ta' akkomodazzjoni: iħallasha l-mistieden, jiġborha l-host jew l-operatur u jħallasha lill-awtorità. F'Malta tissejjaħ kontribuzzjoni ambjentali (eco contribution): €1.50 kull lejl għal kull mistieden ta' 18-il sena jew aktar, sa €22.50 kull żjara.",
+  lead: "It-taxxa turistika hija ħlas lokali fuq iljieli ta' akkomodazzjoni: iħallasha l-mistieden, jiġborha l-host jew l-operatur u jħallasha lill-awtorità. F'Malta tissejjaħ kontribuzzjoni ambjentali (eco contribution): €10 kull lejl għal kull mistieden ta' 18-il sena jew aktar f'kiri għall-btajjel mill-1 ta' Jannar 2027, sa €80 kull żjara (€8 f'lukandi, sa €64).",
   sections: [
     {
       h2: "Kif tinħadem?",
@@ -333,7 +333,7 @@ const MT: Explainer = {
   tableH: "It-taxxa turistika fl-Ewropa llum",
   tableNote: "Rati fis-seħħ illum għal kiri għall-btajjel, minn sorsi uffiċjali. Kull destinazzjoni għandha l-paġna tagħha b'eżenzjonijiet, limiti u kalkulatur.",
   faq: [
-    { q: "Hemm taxxa turistika f'Malta?", a: "Iva, il-kontribuzzjoni ambjentali: €1.50 kull lejl għal kull mistieden ta' 18-il sena jew aktar, sa €22.50 kull żjara." },
+    { q: "Hemm taxxa turistika f'Malta?", a: "Iva, il-kontribuzzjoni ambjentali: mill-1 ta' Jannar 2027, €10 kull lejl għal kull mistieden ta' 18-il sena jew aktar f'kiri għall-btajjel, sa €80 kull żjara, u €8 f'lukandi, sa €64. Check-ins sal-31 ta' Diċembru 2026 iħallsu €1.50, sa €22.50." },
     { q: "Min iħallas it-taxxa turistika?", a: "Il-mistieden. Il-host jew l-operatur jiġborha u jħallasha lill-awtorità." },
     { q: "It-tfal iħallsu t-taxxa turistika?", a: "Spiss le, iżda l-età tvarja: taħt it-18 f'Malta, taħt is-16 fil-Baleari, taħt l-10 f'Ruma." },
   ],
