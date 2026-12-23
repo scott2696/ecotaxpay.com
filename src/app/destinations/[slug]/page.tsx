@@ -86,6 +86,8 @@ export default async function Destination({ params }: { params: Promise<{ slug: 
           ["/guides/tassa-di-soggiorno-affitti-brevi", "Affitti brevi e B&B: cosa deve fare l'host"],
           ["/guides/dichiarazione-imposta-di-soggiorno", "Dichiarazione annuale: scadenza e come farla"],
           ["/guides/tassa-di-soggiorno-airbnb", "Tassa di soggiorno e Airbnb"],
+          ...(r.id === "it-rome" ? ([["/guides/contributo-di-soggiorno-roma-gecos", "Roma: GECOS, versamenti e dichiarazione"]] as [string, string][]) : []),
+          ["/guides/alloggiati-web", "Alloggiati Web: credenziali e schedine"],
         ]
       : r.id === "es-barcelona" && locale === "es"
         ? [["/guides/modelo-950-impuesto-estancias-turisticas", "Modelo 950: cómo declarar y pagar el impuesto"]]

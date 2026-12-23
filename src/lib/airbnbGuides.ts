@@ -292,6 +292,164 @@ export const LANG_GUIDES: LangGuide[] = [
       { label: "Airbnb — Riscossione e pagamento della tassa di soggiorno in Italia", url: "https://www.airbnb.it/help/article/2287" },
     ],
   },
+  // Italian host guides, 23 Dec 2026 (Ahrefs IT: "alloggiati web" cluster ≈2,000/mo of how-to searches,
+  // e.g. "modulo richiesta credenziali alloggiati web" 400, "schedine alloggiati web" 200; "gecos contributo
+  // di soggiorno" / "gecos tassa di soggiorno" / "gecos comune di roma" 80 each). Facts: Polizia di Stato
+  // Alloggiati Web home and FAQ pages; Roma Capitale contributo di soggiorno and GECOS service pages, read 23 Dec 2026.
+  {
+    locale: "it",
+    slug: "alloggiati-web",
+    checked: "2026-12-23",
+    breadcrumb: "Alloggiati Web",
+    title: "Alloggiati Web: credenziali e invio schedine | Eco Tax Pay",
+    desc: "Alloggiati Web spiegato agli host: chi deve inviare le schedine (anche affitti brevi), entro 24 ore, come chiedere le credenziali alla Questura e le ricevute.",
+    h1: "Alloggiati Web per host e affitti brevi: credenziali, schedine e scadenze",
+    lead: "Alloggiati Web è il servizio della Polizia di Stato con cui chi ospita comunica alla Questura le generalità degli ospiti. Vale per hotel e strutture ricettive, ma anche per gli affitti brevi sotto i 30 giorni: le schedine vanno inviate entro 24 ore dall'arrivo, o subito all'arrivo se il soggiorno dura meno di 24 ore. Le credenziali si chiedono alla Questura competente per territorio.",
+    sections: [
+      {
+        h2: "Cos'è Alloggiati Web e perché è obbligatorio",
+        paras: [
+          "L'art. 109 del Testo Unico delle Leggi di Pubblica Sicurezza (TULPS) consente di dare alloggio solo a persone munite di un documento d'identità idoneo e obbliga chi ospita a comunicarne le generalità alla Questura. Le modalità sono fissate dal Decreto del Ministro dell'Interno del 7 gennaio 2013, modificato dal decreto del 16 settembre 2021: la comunicazione si fa esclusivamente tramite il Servizio Alloggiati.",
+        ],
+      },
+      {
+        h2: "Chi deve usarlo",
+        list: [
+          "Hotel, B&B, affittacamere, case vacanze e tutte le altre strutture ricettive.",
+          "Chi affitta un appartamento per meno di 30 giorni: l'obbligo è esteso alle locazioni brevi dall'art. 19-bis del D.L. 113/2018, convertito nella legge 132/2018.",
+          "Chi fa uno scambio di casa, anche gratuito, e chi offre pernottamento su imbarcazioni ormeggiate in strutture portuali.",
+          "Non serve invece a chi non gestisce una struttura e ospita un cittadino straniero a casa propria: in quel caso valgono le regole dell'art. 7 del D.Lgs. 286/1998.",
+        ],
+      },
+      {
+        h2: "Entro quando inviare le schedine",
+        paras: [
+          "Entro le 24 ore successive all'arrivo dell'ospite. Se il soggiorno dura meno di 24 ore, le generalità vanno inviate all'arrivo stesso (commi 1 e 2 dell'art. 109 TULPS, artt. 1 e 2 del D.M. 7 gennaio 2013).",
+          "Prima dell'arrivo identifica l'ospite con un documento valido: i dati della schedina si prendono da lì.",
+        ],
+      },
+      {
+        h2: "Come ottenere le credenziali (registrazione)",
+        list: [
+          "Rivolgiti alla Questura competente per il comune dell'alloggio: i recapiti sono nella sezione Contatti del portale Alloggiati Web.",
+          "Molte Questure pubblicano sul proprio sito il modulo di richiesta credenziali e l'elenco dei documenti da allegare (di solito il titolo che ti abilita a ospitare e un documento d'identità): usa quello della tua Questura.",
+          "Ricevute le credenziali, accedi dal portale. Se le perdi, usa \"Recupera credenziali\" sul portale o chiedi alla Questura un reset della password.",
+        ],
+      },
+      {
+        h2: "Come inviare le schedine",
+        list: [
+          "Accedi all'area di lavoro del portale e inserisci una schedina per ogni ospite, con i dati del documento d'identità.",
+          "Per molti ospiti puoi caricare un file preparato con le tabelle di codifica scaricabili dal portale; i gestionali possono inviare i dati tramite il web service descritto nei manuali.",
+          "Controlla l'invio in giornata con la funzione \"Analisi invii\": se manca la ricevuta, per quella data non risulta inviata nessuna schedina.",
+        ],
+      },
+      {
+        h2: "Le ricevute: quanto tempo conservarle",
+        paras: [
+          "Dopo l'invio il portale emette una ricevuta digitale, scaricabile per un massimo di 30 giorni. Scaricala subito: le ricevute vanno conservate in formato digitale per cinque anni.",
+        ],
+      },
+      {
+        h2: "Alloggiati Web non funziona: cosa fare",
+        list: [
+          "\"Accesso negato\": utente o password errati. Ricontrollali; se l'errore resta, recupera le credenziali dal portale o chiedi alla Questura un reset.",
+          "\"Pagina non trovata\": svuota la cache del browser e riprova.",
+          "Servizio sospeso: le manutenzioni programmate sono annunciate nelle news della home page del portale.",
+        ],
+      },
+      {
+        h2: "Alloggiati Web e tassa di soggiorno sono due obblighi diversi",
+        paras: [
+          "La schedina va alla Questura; la tassa di soggiorno va al Comune, con il versamento alle scadenze del regolamento comunale e la dichiarazione annuale entro il 30 giugno dell'anno successivo. Fare uno non esonera dall'altro.",
+          "Eco Tax Pay non invia le schedine alla Questura: si occupa della tassa di soggiorno. Calcola l'importo di ogni prenotazione con le tariffe e le esenzioni del tuo Comune, invia all'ospite un link di pagamento nella sua lingua prima dell'arrivo e ti dà l'export per versamenti e dichiarazione.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Alloggiati Web è obbligatorio per gli affitti brevi?", a: "Sì. Dal 2018 l'obbligo di comunicare le generalità degli ospiti vale anche per le locazioni sotto i 30 giorni (art. 19-bis del D.L. 113/2018)." },
+      { q: "Entro quanto tempo vanno inviate le schedine?", a: "Entro 24 ore dall'arrivo dell'ospite; se il soggiorno dura meno di 24 ore, all'arrivo stesso." },
+      { q: "Come si ottengono le credenziali di Alloggiati Web?", a: "Si chiedono alla Questura competente per territorio, di solito con il modulo di richiesta che la Questura pubblica sul proprio sito." },
+      { q: "Per quanto tempo vanno conservate le ricevute?", a: "Cinque anni, in formato digitale. Sul portale restano scaricabili solo per 30 giorni." },
+      { q: "Se ospito un amico straniero devo usare Alloggiati Web?", a: "No, se non gestisci una struttura ricettiva: valgono gli obblighi dell'art. 7 del D.Lgs. 286/1998." },
+    ],
+    cta: { title: "Le schedine le mandi tu. La tassa di soggiorno la incassiamo noi.", body: "Eco Tax Pay calcola l'imposta di ogni soggiorno con le regole del tuo Comune e la fa pagare all'ospite prima dell'arrivo, con ricevuta numerata." },
+    sources: [
+      { label: "Polizia di Stato — Servizio Alloggiati Web", url: "https://alloggiatiweb.poliziadistato.it/PortaleAlloggiati/" },
+      { label: "Polizia di Stato — Alloggiati Web, domande frequenti", url: "https://alloggiatiweb.poliziadistato.it/PortaleAlloggiati/FAQ.aspx" },
+    ],
+  },
+  {
+    locale: "it",
+    slug: "contributo-di-soggiorno-roma-gecos",
+    checked: "2026-12-23",
+    breadcrumb: "Roma: GECOS e versamenti",
+    title: "Contributo di soggiorno Roma: GECOS e versamenti | Eco Tax Pay",
+    desc: "Contributo di soggiorno a Roma per host e affitti brevi: tariffe, chi ne risponde, versamento entro il 16 dopo ogni trimestre con F24 e comunicazioni su GECOS.",
+    h1: "Contributo di soggiorno a Roma per affitti brevi: GECOS, versamenti e dichiarazione",
+    lead: "A Roma il contributo di soggiorno per case vacanze, affitti brevi e B&B è di 6 euro a persona per notte, per un massimo di 10 notti; i minori di 10 anni non pagano. Lo incassa l'host, che ogni trimestre lo comunica su GECOS, il sistema di Roma Capitale, e lo versa con F24 entro il sedicesimo giorno dalla fine del trimestre. Una volta l'anno presenta la dichiarazione con il modello ministeriale.",
+    sections: [
+      {
+        h2: "Quanto si paga a Roma",
+        table: {
+          head: ["Tipo di alloggio", "A persona per notte"],
+          rows: [
+            ["Case vacanze, affitti brevi, B&B, affittacamere di 2ª categoria, agriturismi", "6 €"],
+            ["Affittacamere di 1ª categoria", "7 €"],
+            ["Affittacamere di 3ª categoria, case vacanze di 2ª categoria", "5 €"],
+            ["Ostelli", "3,50 €"],
+          ],
+        },
+        paras: [
+          "Tariffe della deliberazione della Giunta Capitolina n. 255/2023, in vigore dal 1° ottobre 2023. Si paga fino a 10 notti consecutive; sono esenti i minori di 10 anni e le altre categorie previste dal regolamento. Gli hotel pagano da 4 a 10 euro secondo le stelle.",
+        ],
+      },
+      {
+        h2: "Chi ne risponde",
+        paras: [
+          "Il contributo lo pagano gli ospiti non residenti a Roma. Ne rispondono i gestori delle strutture ricettive e, per le locazioni brevi, chi incassa il canone o interviene nel pagamento, compresi gli intermediari immobiliari e i portali online. A loro spettano riscossione, versamento, comunicazioni e dichiarazione.",
+        ],
+      },
+      {
+        h2: "GECOS: cos'è e a cosa serve",
+        paras: [
+          "GECOS è il sistema di Roma Capitale per la gestione del contributo di soggiorno: da lì si gestiscono le strutture, si inviano le comunicazioni trimestrali e annuali e si effettuano i versamenti. È integrato con le piattaforme del Dipartimento Turismo, quindi non serve più conoscere il proprio CIU per operare. Si accede dall'area riservata del portale di Roma Capitale, seguendo le istruzioni pubblicate sul sito.",
+        ],
+      },
+      {
+        h2: "Scadenze dei versamenti",
+        paras: [
+          "Il contributo si versa a Roma Capitale entro il sedicesimo giorno dalla fine di ciascun trimestre solare: in pratica il 16 gennaio, 16 aprile, 16 luglio e 16 ottobre. Si paga con modello F24, con i codici tributo della Risoluzione n. 64/E dell'Agenzia delle Entrate.",
+          "Se versi in ritardo puoi regolarizzare con il ravvedimento operoso: Roma Capitale mette a disposizione un programma di calcolo online.",
+        ],
+      },
+      {
+        h2: "La dichiarazione annuale",
+        paras: [
+          "Oltre alle comunicazioni trimestrali su GECOS, presenti la dichiarazione annuale con il modello approvato dal D.M. 29 aprile 2022, entro il 30 giugno dell'anno successivo. Per le prenotazioni in cui la riscossione l'ha fatta un portale, se ne occupa il portale.",
+        ],
+      },
+      {
+        h2: "Come ti aiuta Eco Tax Pay",
+        paras: [
+          "Eco Tax Pay applica da solo le regole di Roma (6 euro, massimo 10 notti, minori di 10 anni esenti), invia all'ospite un link di pagamento nella sua lingua prima dell'arrivo ed emette una ricevuta numerata. A fine trimestre esporti notti, ospiti, esenti e importi per la comunicazione su GECOS e per l'F24.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Quanto costa il contributo di soggiorno a Roma per un affitto breve?", a: "6 euro a persona per notte, per un massimo di 10 notti consecutive. I minori di 10 anni sono esenti." },
+      { q: "Entro quando si versa il contributo di soggiorno a Roma?", a: "Entro il sedicesimo giorno dalla fine di ogni trimestre solare: 16 gennaio, 16 aprile, 16 luglio e 16 ottobre, con modello F24." },
+      { q: "Cos'è GECOS?", a: "È il sistema di Roma Capitale per il contributo di soggiorno: gestione delle strutture, comunicazioni trimestrali e annuali e versamenti." },
+      { q: "Serve il CIU per usare GECOS?", a: "No: GECOS è integrato con le piattaforme del Dipartimento Turismo, quindi non serve conoscere il proprio CIU." },
+      { q: "Chi paga il contributo se l'ospite non lo versa?", a: "Ne risponde comunque chi gestisce l'alloggio o incassa il canone: per questo conviene farlo pagare prima dell'arrivo." },
+    ],
+    cta: { title: "Host a Roma? Fai pagare il contributo prima dell'arrivo.", body: "Calcolo con le tariffe di Roma Capitale, link di pagamento nella lingua dell'ospite, ricevuta numerata ed export pronto per GECOS e F24." },
+    sources: [
+      { label: "Roma Capitale — Contributo di soggiorno", url: "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF41430" },
+      { label: "Roma Capitale — GECOS, gestione strutture e comunicazioni trimestrali", url: "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF991882" },
+      { label: "Roma Capitale — Tariffe del contributo di soggiorno dal 1° ottobre 2023", url: "https://www.comune.roma.it/web-resources/cms/documents/Nuove_tariffe_contributo_di_soggiorno_dal_01.10.2023_logo.pdf" },
+    ],
+  },
   // Spanish host guide for Catalonia (Ahrefs ES, 30 Nov 2026: "modelo 950" 80/mo). Facts: Agència Tributària de
   // Catalunya IEET pages (obligats tributaris, tràmit, període de presentació), read 30 Nov 2026.
   {
