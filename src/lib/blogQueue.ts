@@ -178,8 +178,8 @@ export const SCHEDULED_POSTS: BlogPost[] = [
     h1: `Amsterdam tourist tax for holiday rentals: ${pct("nl-amsterdam", "apartment", 0)} now, and the planned rise for 2027`,
     lead: `In 2026, Amsterdam's tourist tax is ${pct("nl-amsterdam", "apartment", 0)} of the overnight price, excluding VAT. A rise to ${pct("nl-amsterdam", "apartment", 1)} from 1 January 2027 was reported as approved by the city council on 12 November 2026; the official ordinance had not been published when we last checked.`,
     topic: "Netherlands",
-    published: "2026-12-26",
-    updated: "2026-12-26",
+    published: "2026-12-23",
+    updated: "2026-12-23",
     regions: ["nl-amsterdam"],
     sections: [
       {
