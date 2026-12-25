@@ -1,4 +1,4 @@
-import { eur, peace, rate, region, tax, type BlogPost } from "./blogKit";
+import { peace, rate, region, tax, type BlogPost } from "./blogKit";
 import { MALTA_NEW_RATES_FROM } from "./taxRules";
 
 /** The launch articles (14 December 2026). */

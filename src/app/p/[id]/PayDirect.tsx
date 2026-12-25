@@ -7,7 +7,6 @@ import PayBadges, { MethodLogo, type CardBrand } from "@/components/PayBadges";
 import { paysOnArrival } from "@/lib/payMethods";
 import type { PayMethodId } from "@/lib/store";
 import DocumentUpload, { type DocItem, type DocumentAsk } from "./DocumentUpload";
-import ProofUpload from "./ProofUpload";
 import { apiFetch, errorText } from "@/lib/api";
 
 export type MethodView = {
@@ -34,7 +33,6 @@ export default function PayDirect({
   initialPhone,
   askName,
   documents,
-  proofs = [],
   hostName,
 }: {
   id: string;
@@ -47,8 +45,6 @@ export default function PayDirect({
   askName?: boolean;
   initialPhone: string;
   documents: { setting: "optional" | "required"; ask: DocumentAsk; uploaded: DocItem[]; retentionDays: number } | null;
-  /** Payment confirmations the guest already attached. */
-  proofs?: DocItem[];
   hostName: string;
 }) {
   const t = useT();
@@ -208,11 +204,6 @@ export default function PayDirect({
       </div>
 
       <div className="panel panel-pad">
-        {chosen && !paysOnArrival(chosen.id) && (
-          <div className="mb-5">
-            <ProofUpload paymentId={id} initial={proofs} />
-          </div>
-        )}
         <div className="mb-3 text-sm font-medium">{t("pay.receiptWhere")}</div>
         <div className="grid grid-cols-1 gap-3">
           {askName && (

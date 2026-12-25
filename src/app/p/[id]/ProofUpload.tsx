@@ -12,7 +12,8 @@ const kb = (n: number) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB
  * Optional: the guest adds their payment confirmation (bank-transfer receipt, app screenshot or PDF)
  * so the host can match the money and confirm faster. Only the host can open the files.
  */
-export default function ProofUpload({ paymentId, initial, compact = false }: { paymentId: string; initial: DocItem[]; compact?: boolean }) {
+/** `ask`: shown right after the guest taps "I've paid", asking for the receipt (not marked optional). */
+export default function ProofUpload({ paymentId, initial, compact = false, ask = false }: { paymentId: string; initial: DocItem[]; compact?: boolean; ask?: boolean }) {
   const t = useT();
   const [files, setFiles] = useState(initial);
   const [busy, setBusy] = useState(false);
@@ -52,9 +53,9 @@ export default function ProofUpload({ paymentId, initial, compact = false }: { p
   return (
     <div className={compact ? "" : "rounded-xl border border-[var(--line)] p-4"}>
       <div className="flex items-center gap-2 text-sm font-medium">
-        <Icon name="paperclip" size={14} /> {t("proof.title")} <span className="font-normal text-[var(--muted)]">{t("common.optional")}</span>
+        <Icon name="paperclip" size={14} /> {t(ask ? "proof.askTitle" : "proof.title")} {!ask && <span className="font-normal text-[var(--muted)]">{t("common.optional")}</span>}
       </div>
-      <p className="mt-1 text-xs text-[var(--muted)]">{t("proof.hint")}</p>
+      <p className="mt-1 text-xs text-[var(--muted)]">{t(ask ? "proof.askHint" : "proof.hint")}</p>
 
       {files.length > 0 && (
         <ul className="mt-3 space-y-2">

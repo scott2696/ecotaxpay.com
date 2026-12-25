@@ -18,6 +18,7 @@ import { getHost, getPayment, getProperty, issuerFor, type Guide, type PaymentMe
 import GuestCount from "./GuestCount";
 import PayDirect, { type MethodView } from "./PayDirect";
 import ProofUpload from "./ProofUpload";
+import RedoPayment from "./RedoPayment";
 import SaveGuide from "./SaveGuide";
 import { guidePdfName } from "@/lib/guidePdf";
 import { capFirst, quoteTitle } from "@/lib/quick";
@@ -130,9 +131,11 @@ export default async function GuestPage({
           {p.paidVia === "bank" && <> {t("guest.reportedBank")}</>}
         </p>
       )}
-      {!paid && p.reportedPaidAt && !paysOnArrival(p.paidVia) && p.status === "pending" && (
-        <section className="panel panel-pad">
-          <ProofUpload paymentId={p.id} initial={(p.proofs ?? []).map(({ id, fileName, size }) => ({ id, fileName, size }))} compact />
+      {/* After "I've paid": ask for the payment receipt, and let the guest go back and pay again if something went wrong. */}
+      {!paid && p.reportedPaidAt && p.status === "pending" && (
+        <section className="panel panel-pad space-y-5">
+          {!paysOnArrival(p.paidVia) && <ProofUpload paymentId={p.id} initial={(p.proofs ?? []).map(({ id, fileName, size }) => ({ id, fileName, size }))} compact ask />}
+          {!p.stripeSessionId && <RedoPayment paymentId={p.id} />}
         </section>
       )}
 
@@ -183,7 +186,6 @@ export default async function GuestPage({
           askName={!p.guestName}
           initialPhone={p.guestPhone ? `+${p.guestPhone}` : ""}
           documents={docs && docAsk ? { setting: docs.documents as "optional" | "required", ask: docAsk, uploaded, retentionDays: DOCUMENT_RETENTION_DAYS } : null}
-          proofs={(p.proofs ?? []).map(({ id, fileName, size }) => ({ id, fileName, size }))}
           hostName={issuer.name}
         />
       )}

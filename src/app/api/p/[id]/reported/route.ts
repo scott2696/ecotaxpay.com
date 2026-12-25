@@ -50,3 +50,15 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (first) await sendReportedEmail(rec);
   return NextResponse.json({ ok: true });
 }
+
+// Guest made a mistake (wrong amount, wrong method, payment failed) and wants to pay again: reopen the
+// payment step. Only before the host confirms, and not for card payments made through Stripe checkout.
+export async function DELETE(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const { t } = await getI18n();
+  const found = await getPayment(id);
+  if (!found || linkCancelled(found)) return NextResponse.json({ error: t("err.linkNotFound") }, { status: 404 });
+  if (found.status !== "pending" || found.stripeSessionId) return NextResponse.json({ error: t("pay.redoLocked") }, { status: 409 });
+  if (found.reportedPaidAt) await updatePayment(found.id, { reportedPaidAt: undefined, paidVia: undefined });
+  return NextResponse.json({ ok: true });
+}
