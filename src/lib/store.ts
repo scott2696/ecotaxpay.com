@@ -59,6 +59,10 @@ export type Host = {
     demo?: boolean; // simulated (no Stripe key configured)
     /** What this host pays per period, fixed when they subscribed (e.g. €8 every 3 months). Missing months = monthly. */
     price?: { currency: string; amount: number; months?: number };
+    /** Set on the per-property manager plan; missing on the host plans. */
+    plan?: "manager";
+    /** How many properties the plan covers. Missing = unlimited (accounts opened before the limit existed). */
+    propertyLimit?: number;
     /** The 30-day free trial has been used (one per account). */
     trialUsed?: boolean;
     /** Stripe has a card or other payment method on file for the subscription. */
@@ -138,6 +142,8 @@ export type PayMethodId =
 export type Property = {
   id: string;
   hostId?: string;
+  /** A room inside this property (see rooms.ts): not counted by the plan; location, rate and licence follow the property. */
+  roomOf?: string;
   name: string;
   regionId: string;
   accommodationTypeId: string;
@@ -346,6 +352,15 @@ export async function deleteProperty(id: string, hostId: string): Promise<boolea
   });
 }
 
+/** Rooms always have their property's location, tax rate and licence numbers. */
+function syncRooms(all: Property[], changed: Property) {
+  const parent = changed.roomOf ? all.find((p) => p.id === changed.roomOf && p.hostId === changed.hostId) : changed;
+  if (!parent) return;
+  const { regionId, accommodationTypeId, customTax, licenceNumber, extraLicences } = parent;
+  const rooms = changed.roomOf ? [changed] : all.filter((p) => p.roomOf === changed.id && p.hostId === changed.hostId);
+  for (const room of rooms) Object.assign(room, { regionId, accommodationTypeId, customTax, licenceNumber, extraLicences });
+}
+
 export async function saveProperty(
   data: Omit<Property, "id" | "createdAt" | "updatedAt"> & { id?: string },
 ): Promise<Property> {
@@ -356,11 +371,13 @@ export async function saveProperty(
     const existing = data.id ? db.properties.find((p) => p.id === data.id) : undefined;
     if (existing) {
       Object.assign(existing, data, { updatedAt: now });
+      syncRooms(db.properties, existing);
       await save(db);
       return existing;
     }
     const rec: Property = { ...data, id: newId(), createdAt: now, updatedAt: now };
     db.properties.push(rec);
+    syncRooms(db.properties, rec);
     await save(db);
     return rec;
   });

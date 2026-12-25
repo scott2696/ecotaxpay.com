@@ -294,7 +294,7 @@ export function FinalCta({ t, href, cta, copy }: { t: T; href: string; cta: stri
         <source srcSet="/media/corridor.avif" type="image/avif" />
         <img src="/media/corridor.jpg" alt="" loading="lazy" decoding="async" width={1920} height={1080} className="absolute inset-0 -z-10 h-full w-full object-cover" />
       </picture>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[var(--bg)] via-[rgba(5,5,6,0.35)] to-[var(--bg)]" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[var(--bg)] via-[rgba(5,7,15,0.35)] to-[var(--bg)]" />
       <div className="mx-auto flex min-h-[80vh] max-w-5xl flex-col items-center justify-center px-5 py-32 text-center">
         <h2 id="final-title" data-reveal className="text-[clamp(2.8rem,8vw,7rem)] font-semibold leading-[0.95] tracking-[-0.055em]">
           <span className="block text-silver">{copy?.title1 ?? t("final.title1")}</span>

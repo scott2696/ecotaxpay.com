@@ -32,7 +32,7 @@ export type MaltaCopy = {
   pricing: { title1: string; title2: string };
   calc: { eyebrow: string; title: string; body: string; example: string; cta: string };
   y2027: { eyebrow: string; title: string; body: string[]; cta: string };
-  audience: { eyebrow: string; title: string; items: (Item & { cta: "start" | "contact" })[] };
+  audience: { eyebrow: string; title: string; items: (Item & { cta: "start" | "contact" | "manager" })[] };
   compare: { eyebrow: string; title: string; cols: [string, string, string]; rows: [string, string, string, string][]; note: string };
   compliance: { eyebrow: string; title: string; body: string; items: Item[]; cta: string };
   trust: { eyebrow: string; title: string; body: string; points: string[]; cta: string };
@@ -119,7 +119,7 @@ const en = (v: MaltaVars): MaltaCopy => ({
     items: [
       { title: "One or two holiday lets", body: "Set up in ten minutes. Links go out from your phone, and the eco-tax is settled before the keys are.", cta: "start" },
       { title: "B&Bs and guest houses", body: "Many rooms, one list. See who has paid today and send the rest a reminder.", cta: "start" },
-      { title: "Property managers", body: "Every owner's properties in one account, with stays and receipts per property for each owner's return.", cta: "contact" },
+      { title: "Property managers", body: "Every owner's properties in one account, with stays and receipts per property for each owner's return. €2.50 per property, per month.", cta: "manager" },
       { title: "Hotels and aparthotels", body: "Hotel, aparthotel and hostel rates and caps are built in, including the announced 2027 hotel rate.", cta: "contact" },
     ],
   },
@@ -187,7 +187,7 @@ const en = (v: MaltaVars): MaltaCopy => ({
       { q: "When is the eco-contribution return due?", a: "Every quarter: by 15 May, 15 August, 15 November and 15 February, through the official eco-contribution portal. A nil return is due even when you had no bookings." },
       { q: "How do guests pay with Eco Tax Pay?", a: "Through a personal link: by card through your own payment link, bank transfer, Revolut, PayPal, Wise and more. The money goes straight to you, and card payments through Stripe are confirmed automatically." },
       { q: "Does Eco Tax Pay file my return?", a: "Not yet. You file it on the official portal as usual; Eco Tax Pay gives you a numbered receipt for every guest and an export of every stay, so the return takes minutes." },
-      { q: "What does it cost?", a: `${v.price} a month after a 30-day free trial, for unlimited properties. No fee for your guests and no commission on the eco-tax.` },
+      { q: "What does it cost?", a: `${v.price} a month after a 30-day free trial, for up to 3 properties with unlimited rooms. Property managers pay €2.50 per property, per month. No fee for your guests and no commission on the eco-tax.` },
     ],
   },
   beyond: { title: `Tourist tax rates for ${v.count} destinations`, body: "One account for every property you host: verified rates for Malta, Rome, Florence, Milan, Naples, Barcelona, the Balearic Islands, Lisbon, Porto, Greece, Amsterdam, Berlin, Vienna, Prague, Edinburgh, Dubrovnik, Ljubljana and Oʻahu, or your own local rate anywhere else." },
@@ -271,7 +271,7 @@ const mt = (v: MaltaVars): MaltaCopy => ({
     items: [
       { title: "Kiri wieħed jew tnejn għall-btajjel", body: "Tibda f'għaxar minuti. Il-links joħorġu mill-mowbajl tiegħek, u l-eco tax titħallas qabel ma tingħata ċ-ċavetta.", cta: "start" },
       { title: "B&Bs u guest houses", body: "Ħafna kmamar, lista waħda. Ara min ħallas illum u ibgħat reminder lill-bqija.", cta: "start" },
-      { title: "Property managers", body: "Il-proprjetajiet ta' kull sid f'kont wieħed, bis-soġġorni u r-riċevuti għal kull proprjetà għar-ritorn ta' kull sid.", cta: "contact" },
+      { title: "Property managers", body: "Il-proprjetajiet ta' kull sid f'kont wieħed, bis-soġġorni u r-riċevuti għal kull proprjetà għar-ritorn ta' kull sid. €2.50 għal kull proprjetà, kull xahar.", cta: "manager" },
       { title: "Lukandi u aparthotels", body: "Ir-rati u l-limiti tal-lukandi, aparthotels u hostels huma inklużi, inkluża r-rata mħabbra għal-lukandi tal-2027.", cta: "contact" },
     ],
   },
@@ -339,7 +339,7 @@ const mt = (v: MaltaVars): MaltaCopy => ({
       { q: "Meta jrid isir ir-ritorn tal-eco-contribution?", a: "Kull kwart: sal-15 ta' Mejju, 15 ta' Awwissu, 15 ta' Novembru u 15 ta' Frar, permezz tal-portal uffiċjali tal-eco-contribution. Ritorn nil huwa dovut anke meta ma kellekx bookings." },
       { q: "Kif iħallsu l-mistednin b'Eco Tax Pay?", a: "Permezz ta' link personali: bil-karta permezz tal-link tal-ħlas tiegħek, bank transfer, Revolut, PayPal, Wise u aktar. Il-flus jaslu direttament għandek, u l-ħlasijiet bil-karta permezz ta' Stripe jiġu kkonfermati awtomatikament." },
       { q: "Eco Tax Pay jagħmel ir-ritorn għalija?", a: "Għadu le. Tagħmlu fuq il-portal uffiċjali bħas-soltu; Eco Tax Pay jagħtik riċevuta numerata għal kull mistieden u export ta' kull soġġorn, għalhekk ir-ritorn jieħu ftit minuti." },
-      { q: "Kemm jiswa?", a: `${v.price} fix-xahar wara prova ta' 30 jum b'xejn, għal proprjetajiet bla limitu. L-ebda ħlas għall-mistednin u l-ebda kummissjoni fuq l-eco tax.` },
+      { q: "Kemm jiswa?", a: `${v.price} fix-xahar wara prova ta' 30 jum b'xejn, għal sa 3 proprjetajiet bi kmamar bla limitu. Il-property managers iħallsu €2.50 għal kull proprjetà, kull xahar. L-ebda ħlas għall-mistednin u l-ebda kummissjoni fuq l-eco tax.` },
     ],
   },
   beyond: { title: `Rati tat-taxxa turistika għal ${v.count} destinazzjoni`, body: "Kont wieħed għal kull proprjetà: rati ċċekkjati għal Malta, Ruma, Firenze, Milan, Napli, Barċellona, il-Baleari, Lisbona, Porto, il-Greċja, Amsterdam, Berlin, Vjenna, Praga, Edinburgh, Dubrovnik, Ljubljana u Oʻahu, jew ir-rata lokali tiegħek kullimkien ieħor." },

@@ -1,5 +1,6 @@
 import { subscribedHost } from "@/lib/auth";
 import { listPayments, listProperties } from "@/lib/store";
+import { withRooms } from "@/lib/rooms";
 
 // CSV export for accountants / tax declarations. Optional ?from=YYYY-MM-DD&to=YYYY-MM-DD (by check-in).
 export async function GET(req: Request) {
@@ -8,19 +9,22 @@ export async function GET(req: Request) {
   const url = new URL(req.url);
   const from = url.searchParams.get("from") ?? "0000-00-00";
   const to = url.searchParams.get("to") ?? "9999-99-99";
+  // One property: its rooms are included.
   const apartment = url.searchParams.get("apartment");
+  const properties = await listProperties(host.id);
+  const ids = new Set(apartment ? withRooms(apartment, properties).map((p) => p.id) : []);
   const stayDate = (p: { quote: { checkIn: string }; createdAt: string }) => p.quote.checkIn || p.createdAt.slice(0, 10);
   const rows = (await listPayments(host.id)).filter(
     (p) =>
       (p.status === "paid" || p.status === "paid_offline" || p.status === "refunded") &&
       stayDate(p) >= from &&
       stayDate(p) <= to &&
-      (!apartment || p.propertyId === apartment),
+      (!apartment || (!!p.propertyId && ids.has(p.propertyId))),
   );
 
   // Each apartment's licence / registration numbers (main one first, then any extra ones with their names).
   const licences = new Map(
-    (await listProperties(host.id)).map((prop) => [
+    properties.map((prop) => [
       prop.id,
       [prop.licenceNumber, ...(prop.extraLicences ?? []).map((x) => (x.name ? `${x.name}: ${x.number}` : x.number))].filter(Boolean).join("; "),
     ]),

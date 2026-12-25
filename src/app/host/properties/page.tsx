@@ -3,20 +3,31 @@ import { removeProperty } from "../actions";
 import { guideCount } from "@/lib/guide";
 import type { MessageKey } from "@/i18n/messages/en";
 import { getI18n } from "@/i18n/server";
-import { requireHost } from "@/lib/auth";
+import { propertyLimit, requireHost } from "@/lib/auth";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import PageHeader, { PageBody } from "@/components/PageHeader";
+import { afterPlanPayment } from "@/lib/billing";
+import ManagerPlan from "../ManagerPlan";
 import { listProperties } from "@/lib/store";
+import { inOrder, ownProperties, parentOf } from "@/lib/rooms";
 import { capSummary, rateSummary } from "@/lib/explain";
 import { resolveProperty } from "@/lib/resolve";
 
 export const dynamic = "force-dynamic";
 
-export default async function Properties({ searchParams }: { searchParams: Promise<{ saved?: string; deleted?: string }> }) {
-  const host = await requireHost();
+export default async function Properties({ searchParams }: { searchParams: Promise<{ saved?: string; deleted?: string; hasRooms?: string; planChanged?: string; badCount?: string; planFailed?: string; planStale?: string; payNeeded?: string }> }) {
+  const sp = await searchParams;
+  const host = await afterPlanPayment(await requireHost(), sp.payNeeded);
   const { t } = await getI18n();
-  const [properties, { saved, deleted }] = await Promise.all([listProperties(host.id), searchParams]);
+  const all = await listProperties(host.id);
+  const { saved, deleted, hasRooms } = sp;
+  const onManager = host.subscription.plan === "manager";
+  // Each property, followed by the rooms inside it.
+  const own = ownProperties(all);
+  const properties = inOrder(all);
+  const limit = propertyLimit(host);
+  const full = limit !== null && own.length >= limit;
   return (
     <PageBody>
       <PageHeader
@@ -25,10 +36,17 @@ export default async function Properties({ searchParams }: { searchParams: Promi
         actions={
           <>
             <Link href="/host/rates" className="btn btn-secondary"><Icon name="globe" size={15} /> {t("rates.title")}</Link>
-            <Link href="/host/properties/new" className="btn btn-primary"><Icon name="plus" size={15} strokeWidth={2.25} /> {t("props.add")}</Link>
+            {full ? (
+              <Link href={onManager ? "#manager-plan" : "/host/account#subscription"} className="btn btn-primary"><Icon name="plus" size={15} strokeWidth={2.25} /> {t("props.more")}</Link>
+            ) : (
+              <Link href="/host/properties/new" className="btn btn-primary"><Icon name="plus" size={15} strokeWidth={2.25} /> {t("props.add")}</Link>
+            )}
           </>
         }
       />
+      <ManagerPlan host={host} used={own.length} back="properties" result={sp} />
+      {limit !== null && !onManager && properties.length > 0 && <p className="mb-5 text-sm text-[var(--muted)]">{t("props.used", { count: own.length, limit })}. {t("props.roomsFree")}</p>}
+      {hasRooms && <p className="note note-danger rise mb-5">{t("props.hasRooms")}</p>}
       {saved && <p className="note note-success rise mb-5"><Icon name="check" size={16} className="mt-0.5" /> {t("account.notice.saved")}</p>}
       {deleted && <p className="note note-success rise mb-5"><Icon name="check" size={16} className="mt-0.5" /> {t("props.deleted")}</p>}
       {properties.length === 0 ? (
@@ -42,6 +60,7 @@ export default async function Properties({ searchParams }: { searchParams: Promi
           {properties.map((p) => {
             const r = resolveProperty(p);
             const acc = r?.acc;
+            const parent = parentOf(p, all);
             const today = new Date().toISOString().slice(0, 10);
             const count = guideCount(p.guide);
             const cals = Object.entries(p.calendars ?? {}).filter(([, v]) => v).map(([id]) => platformName(id));
@@ -51,6 +70,7 @@ export default async function Properties({ searchParams }: { searchParams: Promi
                 <div className="flex items-start gap-4 p-5 sm:p-6">
                   <span className="icon-chip h-11 w-11"><Icon name="building" size={19} /></span>
                   <div className="min-w-0 flex-1">
+                    {parent && <p className="eyebrow mb-1 truncate">{t("props.roomOf", { name: parent.name })}</p>}
                     <h2 className="truncate text-base font-semibold tracking-tight">{p.name}</h2>
                     <p className="mt-0.5 text-sm text-[var(--muted)]">
                       {r?.country.flag} {r?.region.name.split(" (")[0]}
@@ -73,6 +93,8 @@ export default async function Properties({ searchParams }: { searchParams: Promi
                 <div className="mt-auto flex flex-wrap items-center gap-1.5 border-t border-[var(--line)] px-5 py-3 sm:px-6">
                   <Link href={`/host/properties/${p.id}`} className="btn btn-secondary btn-sm"><Icon name="edit" size={14} /> {t("props.edit")}</Link>
                   <Link href={`/host/properties/new?from=${p.id}`} className="btn btn-quiet btn-sm" title={t("props.copyHint")}><Icon name="copy" size={14} /> {t("props.copy")}</Link>
+                  {all.length > 1 && <Link href={`/host?apartment=${p.id}`} className="btn btn-quiet btn-sm"><Icon name="dashboard" size={14} /> {t("nav.dashboard")}</Link>}
+                  {!parent && <Link href={`/host/properties/new?room=${p.id}`} className="btn btn-quiet btn-sm"><Icon name="plus" size={14} /> {t("props.addRoom")}</Link>}
                   {/* Two-step delete (no browser dialogs): open, then confirm. */}
                   <details className="group ms-auto">
                     <summary className="btn btn-quiet btn-sm list-none hover:text-red-300 group-open:bg-red-500/10 group-open:text-red-300 [&::-webkit-details-marker]:hidden">

@@ -23,16 +23,17 @@ export type SitemapPage = { path: string; priority: number; changefreq: Freq; up
 /** `updated`: when the page's content last changed (YYYY-MM-DD; legal pages follow LEGAL_UPDATED). */
 export const SITEMAPS: Record<string, SitemapPage[]> = {
   page: [
-    { path: "/", priority: 1, changefreq: "weekly", updated: "2026-12-14" }, // Blog link in the menu; WebSite schema links the blog
-    { path: "/register", priority: 0.8, changefreq: "monthly", updated: "2026-11-22" },
+    { path: "/", priority: 1, changefreq: "weekly", updated: "2026-12-26" }, // Property manager plan; host plans cover up to 3 properties
+    { path: "/register", priority: 0.8, changefreq: "monthly", updated: "2026-12-26" },
     { path: "/about", priority: 0.7, changefreq: "monthly", updated: "2026-11-22" },
     { path: "/contact", priority: 0.6, changefreq: "monthly", updated: "2026-11-20" },
     { path: "/tourist-tax", priority: 0.9, changefreq: "monthly", updated: EXPLAINER_CHECKED },
     { path: "/tourist-tax-calculator", priority: 0.8, changefreq: "monthly", updated: "2026-11-28" },
     { path: "/tourist-tax-index", priority: 0.8, changefreq: "monthly", updated: INDEX_UPDATED },
     { path: "/partners", priority: 0.6, changefreq: "monthly", updated: "2026-11-30", langs: PARTNER_PAGE_LOCALES },
+    { path: "/property-managers", priority: 0.8, changefreq: "monthly", updated: "2026-12-26", langs: ["en"] },
     { path: "/login", priority: 0.3, changefreq: "yearly", updated: "2026-11-20" },
-    { path: "/sitemap", priority: 0.2, changefreq: "monthly", updated: "2026-12-14" }, // Blog group
+    { path: "/sitemap", priority: 0.2, changefreq: "monthly", updated: "2026-12-26" }, // Property managers page
   ],
   destination: [
     { path: "/destinations", priority: 0.8, changefreq: "monthly", updated: DESTINATIONS.map((d) => d.region.verifiedOn).sort().at(-1)! },

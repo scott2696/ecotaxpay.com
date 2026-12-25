@@ -26,6 +26,7 @@ export function formatAmount(cents: number, currency: string) {
 export function planText(host: Host) {
   const p = host.subscription.price;
   if (!p) return "";
+  if (host.subscription.plan === "manager") return `Property manager, ${host.subscription.propertyLimit} properties (${formatAmount(Math.round(p.amount * 100), p.currency)} a month)`;
   return `${PERIOD[p.months ?? 1] ?? `${p.months} months`} (${formatAmount(Math.round(p.amount * 100), p.currency)})`;
 }
 

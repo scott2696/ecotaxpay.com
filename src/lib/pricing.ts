@@ -12,6 +12,21 @@ export type PlanId = (typeof PLANS)[number]["id"];
 export const isPlanId = (x: unknown): x is PlanId => PLANS.some((p) => p.id === x);
 export const planDef = (id: PlanId) => PLANS.find((p) => p.id === id)!;
 
+/** The €3 plan covers this many properties (apartments or rooms). Accounts opened before this limit keep unlimited properties. */
+export const HOST_PROPERTY_LIMIT = 3;
+/** Property manager plan: a monthly price per property, from one more than the host plan covers. */
+export const MANAGER_PLAN = { id: "manager", eurPerProperty: 2.5, min: HOST_PROPERTY_LIMIT + 1, max: 500 } as const;
+export type PlanChoice = PlanId | typeof MANAGER_PLAN.id;
+export const isPlanChoice = (x: unknown): x is PlanChoice => x === MANAGER_PLAN.id || isPlanId(x);
+
+/** A property count typed by the host: a whole number within the plan's range, or null. */
+export function parsePropertyCount(raw: unknown): number | null {
+  const s = String(raw ?? "").trim();
+  if (!/^\d{1,4}$/.test(s)) return null;
+  const n = Number(s);
+  return n >= MANAGER_PLAN.min && n <= MANAGER_PLAN.max ? n : null;
+}
+
 /** The monthly price, the reference for "save x%" on longer plans. */
 export const BASE_PRICE_EUR = PLANS[0].eur;
 
@@ -52,6 +67,32 @@ async function eurRates(): Promise<Record<string, number>> {
   } catch {
     return FALLBACK_RATES;
   }
+}
+
+/** Stripe's integer amount for this currency, and back. */
+export const toStripeAmount = (currency: string, amount: number) => (STRIPE_ZERO_DECIMAL.has(currency.toUpperCase()) ? Math.round(amount) : Math.round(amount * 100));
+export const fromStripeAmount = (currency: string, units: number) => (STRIPE_ZERO_DECIMAL.has(currency.toUpperCase()) ? units : units / 100);
+
+/** Today's ECB equivalent of a euro price, rounded the way it is shown and charged. */
+async function inCurrency(eur: number, currency: string): Promise<number> {
+  if (currency === "EUR") return eur;
+  const rate = (await eurRates())[currency] ?? FALLBACK_RATES[currency];
+  if (!rate) throw new Error(`No exchange rate for ${currency}`);
+  return WHOLE_UNITS.has(currency) ? Math.round(eur * rate) : Math.round(eur * rate * 100) / 100;
+}
+
+export type ManagerPrice = { currency: string; unit: number; stripeUnitAmount: number; label: string };
+
+/** The manager plan's monthly price per property, in one currency. */
+export async function managerPriceIn(currency: string, locale: string): Promise<ManagerPrice> {
+  const unit = await inCurrency(MANAGER_PLAN.eurPerProperty, currency);
+  return { currency, unit, stripeUnitAmount: toStripeAmount(currency, unit), label: formatPlan(currency, unit, locale) };
+}
+
+/** The same, for whoever is making this request. */
+export async function visitorManagerPrice(locale: string): Promise<ManagerPrice> {
+  const country = await safeCountry();
+  return managerPriceIn((country && COUNTRY_CURRENCY[country]) || "EUR", locale);
 }
 
 export type Plan = {

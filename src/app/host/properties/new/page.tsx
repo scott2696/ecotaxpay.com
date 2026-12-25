@@ -1,7 +1,9 @@
+import { redirect } from "next/navigation";
 import { getI18n } from "@/i18n/server";
-import { requireHost } from "@/lib/auth";
+import { propertyLimit, requireHost } from "@/lib/auth";
 import PageHeader, { PageBody } from "@/components/PageHeader";
-import { getProperty } from "@/lib/store";
+import { getProperty, listProperties } from "@/lib/store";
+import { ownProperties, parentOf } from "@/lib/rooms";
 import PropertyForm from "../PropertyForm";
 import { platformById } from "@/lib/platforms";
 import { visitorCountry } from "@/lib/geo";
@@ -9,22 +11,28 @@ import { visitorCountry } from "@/lib/geo";
 export const dynamic = "force-dynamic";
 
 // ?from=<id> copies another apartment's location, ID setting and arrival guide.
+// ?room=<id> adds a room inside that property (hotel, hostel, B&B): unlimited on every plan.
 // ?connect=<platform>: came from "Connect calendars": after saving, go straight back to connect that platform.
-export default async function NewProperty({ searchParams }: { searchParams: Promise<{ from?: string; connect?: string; then?: string }> }) {
-  const { from, connect, then } = await searchParams;
+export default async function NewProperty({ searchParams }: { searchParams: Promise<{ from?: string; room?: string; connect?: string; then?: string }> }) {
+  const { from, room, connect, then } = await searchParams;
   const host = await requireHost();
   const { t } = await getI18n();
+  // The plan is full: go to the plan controls instead of a form that can't be saved.
+  const mine = await listProperties(host.id);
   const found = from ? await getProperty(from) : null;
   const source = found?.hostId === host.id ? found : null;
+  const parent = parentOf({ id: "", roomOf: room ?? source?.roomOf }, mine);
+  const limit = propertyLimit(host);
+  if (!parent && limit !== null && ownProperties(mine).length >= limit) redirect("/host/account?planFull=1#subscription");
   return (
     <PageBody narrow>
-      <PageHeader back={{ href: "/host/properties", label: t("nav.apartments") }} title={t("props.add")} description={t("props.intro")} />
+      <PageHeader back={{ href: "/host/properties", label: t("nav.apartments") }} title={parent ? t("props.addRoom") : t("props.add")} description={t("props.intro")} />
       {source && (
         <p className="note note-info mb-6">
           {t("props.copiedFrom", { name: source.name })}
         </p>
       )}
-      <PropertyForm template={source ?? undefined} homeCountry={source ? null : await visitorCountry()} connectAfter={connect && platformById(connect) ? connect : undefined} returnToCalendars={then === "calendars"} />
+      <PropertyForm parents={ownProperties(mine).map((p) => ({ id: p.id, name: p.name }))} roomOf={parent?.id} template={source ?? parent ?? undefined} homeCountry={source || parent ? null : await visitorCountry()} connectAfter={connect && platformById(connect) ? connect : undefined} returnToCalendars={then === "calendars"} />
     </PageBody>
   );
 }

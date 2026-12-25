@@ -25,7 +25,7 @@ export default function SitemapPage() {
   const total = Object.values(SITEMAPS).reduce((n, g) => n + g.length, 0);
   return (
     <div className="min-h-screen bg-[#f4f4f2] text-[15px] text-[#17181b]">
-      <header className="border-b-[3px] border-[#c9ccd2] bg-gradient-to-b from-[#111215] to-[#050506] py-7 text-white">
+      <header className="border-b-[3px] border-[#c9ccd2] bg-gradient-to-b from-[#111215] to-[#05070f] py-7 text-white">
         <div className="mx-auto max-w-[1040px] px-6">
           <Link href="/" className="flex items-center gap-3 text-[22px] font-semibold tracking-tight">
             {/* eslint-disable-next-line @next/next/no-img-element -- small static logo */}

@@ -92,7 +92,7 @@ export function Audience({ t }: { t: T }) {
   const items = [
     { id: "host", href: appHref("/register"), cta: t("home.start") },
     { id: "bnb", href: appHref("/register"), cta: t("home.start") },
-    { id: "pm", href: publicHref("/contact"), cta: t("audience.pm.cta") },
+    { id: "pm", href: publicHref("/property-managers"), cta: t("audience.pm.cta") },
   ];
   return (
     <section className="mx-auto max-w-7xl px-5 py-28 sm:px-8 lg:py-32" aria-labelledby="audience-title">

@@ -19,6 +19,9 @@ import { loadMessages } from "@/i18n/server";
 import { makeT } from "@/i18n/translate";
 import ApartmentFilter from "./ApartmentFilter";
 import StayRangeFilter from "./StayRangeFilter";
+import { afterPlanPayment } from "@/lib/billing";
+import ManagerPlan from "./ManagerPlan";
+import { inOrder, ownProperties, withRooms } from "@/lib/rooms";
 import UpcomingGuests from "./UpcomingGuests";
 import ChooseFirst from "./connect/ChooseFirst";
 import { PlatformIcon } from "./BrandIcons";
@@ -44,25 +47,30 @@ const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
 /** Last day of a YYYY-MM month as YYYY-MM-DD. */
 const monthEnd = (m: string) => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)).toISOString().slice(0, 10);
 
-export default async function Host({ searchParams }: { searchParams: Promise<{ apartment?: string; month?: string; from?: string; to?: string; view?: string; at?: string; apt?: string; platform?: string; stays?: string }> }) {
+export default async function Host({ searchParams }: { searchParams: Promise<{ apartment?: string; month?: string; from?: string; to?: string; view?: string; at?: string; apt?: string; platform?: string; stays?: string; planChanged?: string; badCount?: string; planFailed?: string; planStale?: string; payNeeded?: string }> }) {
   const sp = await searchParams;
   const { apartment = "", month } = sp;
   // Stay range for the accountant: guests whose check-in falls between these months (inclusive).
   const from = sp.from && MONTH.test(sp.from) ? sp.from : "";
   const to = sp.to && MONTH.test(sp.to) ? sp.to : "";
-  const host = await requireHost();
-  const [payments, properties] = await Promise.all([listPayments(host.id), listProperties(host.id)]);
-  // Table filter: one apartment, or all of them.
-  const selected = properties.find((p) => p.id === apartment);
+  const host = await afterPlanPayment(await requireHost(), sp.payNeeded);
+  const [everyPayment, everyProperty] = await Promise.all([listPayments(host.id), listProperties(host.id)]);
+  // The whole dashboard shows one property (with the rooms inside it), or all of them.
+  const selected = everyProperty.find((p) => p.id === apartment);
+  const properties = selected ? withRooms(selected.id, everyProperty) : everyProperty;
+  const ids = new Set(properties.map((p) => p.id));
+  const payments = selected ? everyPayment.filter((p) => p.propertyId && ids.has(p.propertyId)) : everyPayment;
   const stayDate = (p: (typeof payments)[number]) => p.quote.checkIn || p.createdAt.slice(0, 10); // quick links: date sent
   const fromDate = from ? `${from}-01` : "";
   const toDate = to ? monthEnd(to) : "";
   const inRange = (p: (typeof payments)[number]) => (!fromDate || stayDate(p) >= fromDate) && (!toDate || stayDate(p) <= toDate);
-  const shown = payments.filter((p) => (!selected || p.propertyId === selected.id) && inRange(p));
-  const connected = properties.some((p) => Object.values(p.calendars ?? {}).some(Boolean));
-  const live = connected ? await upcomingStays(properties) : { stays: [], errors: [] };
+  const shown = payments.filter(inRange);
+  const hasCalendar = (p: (typeof everyProperty)[number]) => Object.values(p.calendars ?? {}).some(Boolean);
+  const connected = properties.some(hasCalendar);
+  // Calendars are always read for every property: bookings are remembered for the whole account.
+  const live = connected ? await upcomingStays(everyProperty) : { stays: [], errors: [] };
   // Bookings stay until the host removes them, even if a feed hiccups or a booking leaves a calendar.
-  const calendar = { stays: connected ? await rememberStays(host, properties, live) : [], errors: live.errors };
+  const calendar = { stays: connected ? (await rememberStays(host, everyProperty, live)).filter((s) => ids.has(s.propertyId)) : [], errors: live.errors.filter((e) => properties.some((p) => p.name === e.propertyName)) };
   const { t, locale } = await getI18n();
   const tzRaw = (await cookies()).get(TZ_COOKIE)?.value;
   const tz = (() => {
@@ -322,6 +330,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
         <p className="panel-sub mb-4 mt-2">{t("pf.calendarsSub")}</p>
         {properties.length ? (
           <ConnectForm
+            key={selected?.id ?? "all"} // its fields belong to the properties shown
             apartments={properties.map((p) => ({
               id: p.id,
               name: p.name,
@@ -344,8 +353,8 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
     <PageBody>
       <PageHeader
         eyebrow={today}
-        title={greeting}
-        description={t("dash.subtitle")}
+        title={selected ? selected.name : greeting}
+        description={t(selected ? "switch.scope" : "dash.subtitle")}
         actions={
           <>
             <StatementMatch />
@@ -355,7 +364,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
             <a href="/host/new?quick=1" className="btn btn-secondary">
               <Icon name="zap" size={15} /> {t("quick.tab.quick")}
             </a>
-            <a href="/host/new" className="btn btn-primary">
+            <a href={selected ? `/host/new?property=${selected.id}` : "/host/new"} className="btn btn-primary">
               <Icon name="plus" size={15} strokeWidth={2.25} /> {t("dash.newLink")}
             </a>
           </>
@@ -374,6 +383,8 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
       {isDemoMode() && (
         <p className="note note-info mb-6"><Icon name="info" size={16} className="mt-0.5" /> {t("dash.demo")}</p>
       )}
+
+      {!selected && <ManagerPlan host={host} used={ownProperties(everyProperty).length} back="dashboard" result={sp} />}
 
       <div className="stagger mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <Stat icon="check" label={t("dash.stat.paid")} value={String(paid.length)} />
@@ -430,7 +441,8 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
         </div>
         <ApartmentFilter
           value={selected ? apartment : ""}
-          apartments={properties.map((p) => ({ id: p.id, name: p.name, count: payments.filter((x) => x.propertyId === p.id).length }))}
+          total={everyPayment.length}
+          apartments={inOrder(everyProperty).map((p) => ({ id: p.id, name: p.name, count: everyPayment.filter((x) => withRooms(p.id, everyProperty).some((r) => r.id === x.propertyId)).length }))}
         />
       </div>
       <div className="panel mb-4 px-4 py-3">
@@ -457,7 +469,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
       {/* Malta hosts: one CSV per quarter for the Eco Contribution Portal (stays by check-in date). */}
       {(() => {
         const malta = properties.filter((p) => p.regionId === MALTA_REGION_ID);
-        if (!malta.length) return null;
+        if (selected || !malta.length) return null; // the file covers every property
         const missing = malta.filter((p) => !p.licenceNumber);
         return (
           <div className="panel mb-4 px-4 py-3 text-sm">

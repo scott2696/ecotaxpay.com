@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(site.baseUrl),
     title: t("meta.title"),
     description: t("meta.description"),
-    other: { "theme-color": "#050506" },
+    other: { "theme-color": "#05070f" },
   };
 }
 

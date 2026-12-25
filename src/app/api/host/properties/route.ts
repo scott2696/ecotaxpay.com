@@ -3,10 +3,11 @@ import { checkCalendarUrl } from "@/lib/calendar";
 import { platformById, platformName } from "@/lib/platforms";
 import type { MessageKey } from "@/i18n/messages/en";
 import { getI18n } from "@/i18n/server";
-import { subscribedHost } from "@/lib/auth";
+import { propertyLimit, subscribedHost } from "@/lib/auth";
 import { MAX_EXTRA_LICENCES, type ExtraLicence } from "@/lib/licences";
 import { getProperty, saveProperty, type DocumentsSetting, type Guide, type GuideTextField, type Property, listProperties } from "@/lib/store";
 import { parseDocumentsRequest } from "@/lib/documents";
+import { ownProperties, parentOf, roomsIn } from "@/lib/rooms";
 import { CUSTOM_REGION_ID, parseCustomTax, type CustomTax } from "@/lib/custom";
 import { findRegion } from "@/lib/taxRules";
 import { GUIDE_NOTES } from "@/lib/guideLimits";
@@ -24,12 +25,19 @@ export async function POST(req: Request) {
   const body = await req.json();
   const name = String(body.name ?? "").trim().slice(0, 120);
   if (!name) return NextResponse.json({ error: t("err.apartmentName") }, { status: 400 });
+  const mine = await listProperties(host.id);
+  // A room inside one of this host's properties: everything about the location comes from that property.
+  const editing = typeof body.id === "string" && body.id ? body.id : "";
+  const roomOf = body.roomOf ? String(body.roomOf) : undefined;
+  const parent = roomOf ? parentOf({ id: editing, roomOf }, mine) : null;
+  if (roomOf && (!parent || (editing && roomsIn(editing, mine).length))) return NextResponse.json({ error: t("err.unknownApartment") }, { status: 400 });
+  if (parent) Object.assign(body, { regionId: parent.regionId, accommodationTypeId: parent.accommodationTypeId, customTax: parent.customTax, licenceNumber: parent.licenceNumber, extraLicences: parent.extraLicences });
   // Built-in destination, or the host's own rate ("Other destination").
   let regionId = String(body.regionId ?? "");
   let accommodationTypeId = String(body.accommodationTypeId ?? "");
   let customTax: CustomTax | undefined;
   if (regionId === CUSTOM_REGION_ID) {
-    const parsed = parseCustomTax(body.customTax);
+    const parsed = parent ? parent.customTax! : parseCustomTax(body.customTax);
     if (typeof parsed === "string") return NextResponse.json({ error: t(parsed as MessageKey) }, { status: 400 });
     customTax = parsed;
     accommodationTypeId = "custom";
@@ -78,13 +86,20 @@ export async function POST(req: Request) {
   const id = typeof body.id === "string" && body.id ? body.id : undefined;
   // New apartment with exactly the same name as an existing one: almost always a double save.
   const norm = (v: string) => v.toLowerCase().replace(/\s+/g, " ").trim();
-  const twin = id ? undefined : (await listProperties(host.id)).find((p) => norm(p.name) === norm(name));
+  const twin = id ? undefined : mine.find((p) => norm(p.name) === norm(name));
   if (twin) return NextResponse.json({ error: t("err.duplicateApartment", { name: twin.name }) }, { status: 409 });
+  // One more property than the plan covers: a new one, or a room turned into a property of its own.
+  // Rooms are unlimited, and editing what's already there always works.
+  const limit = propertyLimit(host);
+  const current = id ? mine.find((p) => p.id === id) : undefined;
+  const addsProperty = !parent && (!id || (!!current && !!parentOf(current, mine)));
+  if (addsProperty && limit !== null && ownProperties(mine).length >= limit) return NextResponse.json({ error: t("err.propertyLimit", { limit }) }, { status: 403 });
   if (id && (await getProperty(id))?.hostId !== host.id) return NextResponse.json({ error: t("err.unknownApartment") }, { status: 404 });
 
   const property = await saveProperty({
     id,
     hostId: host.id,
+    roomOf: parent?.id,
     name,
     regionId,
     accommodationTypeId,

@@ -2,20 +2,21 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import PlanPicker, { type PlanOption } from "./PlanPicker";
+import PlanPicker, { managerTotal, type ManagerOption, type PlanOption } from "./PlanPicker";
 import type { MessageKey } from "@/i18n/messages/en";
 import { useT } from "@/i18n/client";
 import { publicHref } from "@/lib/urls";
 import { apiFetch, errorText } from "@/lib/api";
 
 /** Sign-up and log-in form (same layout, different fields and endpoint). */
-export default function AuthForm({ mode, next, plans = [], initialPlan, from }: { mode: "register" | "login"; next?: string; plans?: PlanOption[]; initialPlan?: string; from?: string }) {
+export default function AuthForm({ mode, next, plans = [], initialPlan, from, manager, trialDays = 30 }: { mode: "register" | "login"; next?: string; plans?: PlanOption[]; initialPlan?: string; from?: string; manager?: ManagerOption; trialDays?: number }) {
   const t = useT();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [acceptTerms, setAcceptTerms] = useState(false);
-  const [plan, setPlan] = useState(plans.some((p) => p.id === initialPlan) ? initialPlan! : plans[0]?.id ?? "monthly");
+  const [plan, setPlan] = useState(plans.some((p) => p.id === initialPlan) || (manager && initialPlan === "manager") ? initialPlan! : plans[0]?.id ?? "monthly");
+  const [properties, setProperties] = useState(String(manager?.min ?? ""));
   const chosen = plans.find((p) => p.id === plan);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -29,7 +30,7 @@ export default function AuthForm({ mode, next, plans = [], initialPlan, from }: 
       const res = await apiFetch(`/api/auth/${mode}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password, acceptTerms, next, ...(register ? { plan, from } : {}) }),
+        body: JSON.stringify({ name, email, password, acceptTerms, next, ...(register ? { plan, from, ...(plan === "manager" ? { properties } : {}) } : {}) }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
@@ -72,12 +73,12 @@ export default function AuthForm({ mode, next, plans = [], initialPlan, from }: 
           </Link>
         </p>
       )}
-      {register && plans.length > 0 && <PlanPicker plans={plans} value={plan} onChange={setPlan} />}
+      {register && plans.length > 0 && <PlanPicker plans={plans} value={plan} onChange={setPlan} manager={manager} count={properties} onCount={setProperties} />}
       {register && (
         <label className="flex items-start gap-2 text-sm">
           <input type="checkbox" className="mt-1 accent-[var(--accent)]" checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} required />
           <span>
-            {chosen ? t("auth.termsPlan", { amount: chosen.label, period: t(`plan.every.${chosen.id}` as MessageKey) }) : t("auth.terms")}{" "}
+            {plan === "manager" && manager ? t("auth.termsManager", { days: trialDays, amount: managerTotal(manager, Number(properties) || manager.min, t.locale), count: Number(properties) || manager.min }) : chosen ? t("auth.termsPlan", { days: trialDays, amount: chosen.label, period: t(`plan.every.${chosen.id}` as MessageKey) }) : t("auth.terms")}{" "}
             <span className="text-[var(--muted)]">
               {t("auth.readTerms")}{" "}
               <Link href={publicHref("/terms")} target="_blank" className="underline">{t("legal.terms")}</Link>,{" "}

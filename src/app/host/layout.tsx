@@ -7,12 +7,14 @@ import { currentHost, isSubscribed } from "@/lib/auth";
 import { hasPaymentMethods } from "@/lib/payMethods";
 import { settleDemoSubscription } from "@/lib/billing";
 import { site } from "@/lib/config";
-import { listPayments, updateHost } from "@/lib/store";
+import { listPayments, listProperties, updateHost } from "@/lib/store";
 import { logout, openBillingPortal } from "./account/actions";
 import { date } from "@/i18n/translate";
 import { Mark } from "@/components/SiteHeader";
 import HostMenu from "./HostMenu";
 import SupportChat from "@/components/SupportChat";
+import PropertySwitcher from "./shell/PropertySwitcher";
+import { inOrder, parentOf } from "@/lib/rooms";
 import { SidebarLinks, TabBar, type NavItem } from "./shell/HostNav";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +31,11 @@ export default async function HostLayout({ children }: { children: React.ReactNo
   const languages = await languageOptions();
 
   // Guests who said they paid and wait for the host to check the bank and confirm.
-  const toConfirm = host ? (await listPayments(host.id)).filter((p) => p.status === "pending" && p.reportedPaidAt && !p.removedAt).length : 0;
+  const waiting = host ? (await listPayments(host.id)).filter((p) => p.status === "pending" && p.reportedPaidAt && !p.removedAt) : [];
+  const toConfirm = waiting.length;
+  // Hosts with several properties can move between them from every page.
+  const owned = host ? await listProperties(host.id) : [];
+  const places = inOrder(owned).map((p) => ({ id: p.id, name: p.name, room: !!parentOf(p, owned), waiting: waiting.filter((w) => w.propertyId === p.id).length }));
   const nav: NavItem[] = [
     { href: "/host", label: t("nav.dashboard"), icon: "dashboard", badge: toConfirm, badgeLabel: t.plural("nav.toConfirm", toConfirm) },
     { href: "/host/properties", label: t("nav.apartments"), icon: "building" },
@@ -53,6 +59,7 @@ export default async function HostLayout({ children }: { children: React.ReactNo
             <Icon name="plus" size={16} strokeWidth={2.25} /> {create.label}
           </Link>
         </div>
+        {places.length > 1 && <div className="mt-3 px-3"><PropertySwitcher items={places} /></div>}
         <nav aria-label={t("nav.main")} className="mt-6 flex-1 overflow-y-auto px-4">
           <SidebarLinks items={nav} />
         </nav>
@@ -77,7 +84,7 @@ export default async function HostLayout({ children }: { children: React.ReactNo
       </aside>
 
       {/* Phone / tablet: top bar */}
-      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[rgba(5,5,6,0.82)] backdrop-blur-xl lg:hidden">
+      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[rgba(5,7,15,0.82)] backdrop-blur-xl lg:hidden">
         <div className="flex h-14 items-center justify-between gap-3 px-4">
           <Link href="/host" className="flex min-w-0 items-center gap-2.5 font-semibold tracking-tight">
             <Mark size={24} /> <span className="truncate">{site.name}</span>
@@ -87,6 +94,7 @@ export default async function HostLayout({ children }: { children: React.ReactNo
             <HostMenu links={[...nav, create].map(({ href, label }) => ({ href, label }))} logout={host ? logout : undefined} />
           </div>
         </div>
+        {places.length > 1 && <div className="px-2 pb-2"><PropertySwitcher items={places} /></div>}
       </header>
 
       <div className="lg:ps-[var(--sidebar-w)]">

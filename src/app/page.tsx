@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
+import { hostOffer, managerOffer } from "@/lib/offers";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/home/Hero";
@@ -64,7 +65,8 @@ export default async function Home() {
         "Guests pay the host directly: Visa, Mastercard, Amex, Apple Pay, Google Pay (via the host's card link, e.g. Stripe or SumUp), bank transfer, Revolut, PayPal, Wise, Bizum, MB WAY, Satispay, TWINT, Wero",
         "Guests are prompted to confirm once they have paid; the host confirms and the receipt is issued",
         `Calendar sync with ${PLATFORMS.length - 1}+ platforms: Airbnb, Booking.com, Vrbo, Misterb&b, Expedia, Agoda, channel managers and any iCal link`,
-        "Several apartments: upcoming guests combined or one apartment at a time",
+        "Several properties: switch between them, or see upcoming guests and payments for all of them together",
+        "Hotels, hostels and B&Bs: unlimited rooms inside each property",
         "Synced bookings are kept until the host removes them, with restore",
         "Numbered PDF receipts by email and WhatsApp",
         "Optional passport / ID collection",
@@ -75,17 +77,7 @@ export default async function Home() {
         "Live chat support from the host dashboard, with an email fallback if the chat is blocked",
         `${TRIAL_DAYS}-day free trial: the card is verified by Stripe at sign-up and nothing is charged until the trial ends`,
       ],
-      offers: {
-        "@type": "Offer",
-        url: appHref("/register"),
-        price: "3.00",
-        priceCurrency: "EUR",
-        availability: "https://schema.org/InStock",
-        category: "subscription",
-        description: `${TRIAL_DAYS}-day free trial, then €3 a month (or 3, 6 or 12 months at once). Card verified at sign-up; cancel before the trial ends and nothing is charged.`,
-        priceSpecification: { "@type": "UnitPriceSpecification", price: "3.00", priceCurrency: "EUR", billingDuration: "P1M", unitText: "MONTH", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" } },
-        seller: { "@id": `${site.baseUrl}/#organization` },
-      },
+      offers: [hostOffer(), managerOffer()],
       publisher: { "@id": `${site.baseUrl}/#organization` },
     },
     {

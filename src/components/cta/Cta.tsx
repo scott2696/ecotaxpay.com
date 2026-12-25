@@ -17,10 +17,10 @@ export function CtaBand({
 }) {
   const T = titleAs;
   return (
-    <section id={id} className="cta-band relative isolate my-12 overflow-hidden rounded-[28px] border border-[var(--line-strong)] bg-[#050506] p-7 sm:p-10">
+    <section id={id} className="cta-band relative isolate my-12 overflow-hidden rounded-[28px] border border-[var(--line-strong)] bg-[#05070f] p-7 sm:p-10">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/media/cta/cta-band.jpg" alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-right opacity-80" />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#050506_0%,rgba(5,5,6,0.92)_45%,rgba(5,5,6,0.35)_100%)]" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#05070f_0%,rgba(5,7,15,0.92)_45%,rgba(5,7,15,0.35)_100%)]" aria-hidden />
       {eyebrow && <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[var(--muted)]">{eyebrow}</p>}
       <T className="text-silver mt-3 max-w-xl text-[clamp(1.6rem,3.4vw,2.35rem)] font-semibold leading-[1.05] tracking-[-0.035em]">{title}</T>
       <p className="mt-4 max-w-lg leading-relaxed text-[var(--ink)]/80">{body}</p>

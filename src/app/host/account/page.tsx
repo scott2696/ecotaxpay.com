@@ -4,14 +4,14 @@ import PageHeader, { PageBody } from "@/components/PageHeader";
 import CardWalletTip from "./CardWalletTip";
 import { getI18n } from "@/i18n/server";
 import { date, type T } from "@/i18n/translate";
-import { isAdmin, isSubscribed, requireHost } from "@/lib/auth";
+import { isAdmin, isSubscribed, propertyLimit, requireHost } from "@/lib/auth";
 import { confirmSubscriptionCheckout, settleDemoSubscription } from "@/lib/billing";
 import { activeMethods, METHOD_ORDER, methodTitle, PHONE_APP_NAMES, PHONE_APPS } from "@/lib/payMethods";
 import PayBadges, { BRAND_NAMES, CARD_BRANDS, MethodLogo } from "@/components/PayBadges";
 import type { CardBrandId } from "@/lib/store";
-import { formatPlan, visitorPlans } from "@/lib/pricing";
+import { formatPlan, HOST_PROPERTY_LIMIT, MANAGER_PLAN, managerPriceIn, visitorManagerPrice, visitorPlans } from "@/lib/pricing";
 import PlanPicker from "@/components/PlanPicker";
-import { cancel, changePassword, disconnectStripeHook, disconnectStripeConnect, openBillingPortal, resume, saveProfile, savePaymentMethods, saveStripeHook, subscribe } from "./actions";
+import { cancel, changePassword, changeProperties, disconnectStripeHook, disconnectStripeConnect, openBillingPortal, resume, saveProfile, savePaymentMethods, saveStripeHook, subscribe } from "./actions";
 import { newHookId } from "@/lib/stripeHook";
 import CopyText from "@/components/CopyText";
 import SupportChat from "@/components/SupportChat";
@@ -19,7 +19,10 @@ import { connectAvailable } from "@/lib/stripeConnect";
 
 /** Opens the host's own Stripe on "Add event destination" with the two payment events already ticked. */
 const STRIPE_HOOK_LINK = "https://dashboard.stripe.com/workbench/webhooks/create?events=checkout.session.completed%2Ccheckout.session.async_payment_succeeded";
-import { updateHost } from "@/lib/store";
+import { listProperties, updateHost } from "@/lib/store";
+import ManagerForm from "./ManagerForm";
+import { PlanChangeProblem } from "../ManagerPlan";
+import { ownProperties } from "@/lib/rooms";
 import { isDemoMode, site } from "@/lib/config";
 import ChangePasswordForm from "./ChangePasswordForm";
 import MethodsForm from "./MethodsForm";
@@ -48,12 +51,21 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   const months = sub.price?.months ?? 1;
   const periodLabel = t(months === 12 ? "plan.per.year" : months > 1 ? "plan.per.months" : "plan.per.month", { count: months });
   const plans = (await visitorPlans(locale)).map(({ id, months: m, label, perMonthLabel, savePct }) => ({ id, months: m, label, perMonthLabel, savePct }));
+  // Manager plan: subscribers keep the currency (and, once on the plan, the price per property) they signed up with.
+  const limit = propertyLimit(host);
+  const onManager = sub.plan === MANAGER_PLAN.id && !!sub.price && !!sub.propertyLimit;
+  const unit = onManager && active
+    ? { currency: sub.price!.currency, unit: sub.price!.amount / sub.propertyLimit!, label: formatPlan(sub.price!.currency, sub.price!.amount / sub.propertyLimit!, locale) }
+    : active && sub.price ? await managerPriceIn(sub.price.currency, locale) : await visitorManagerPrice(locale);
+  const manager = { currency: unit.currency, unit: unit.unit, label: unit.label, min: MANAGER_PLAN.min, max: MANAGER_PLAN.max };
+  const owned = ownProperties(await listProperties(host.id)).length;
   const fmt = (iso?: string) => (iso ? date(iso, locale, { day: "numeric", month: "long", year: "numeric" }) : "-");
 
   const notice =
     sp.welcome ? t("account.notice.welcome") :
     sp.subscribed ? t("account.notice.subscribed") :
     sp.cancelled ? t("account.notice.cancelled", { date: fmt(sub.currentPeriodEnd) }) :
+    sp.planChanged ? t("account.notice.planChanged") :
     sp.resumed ? t("account.notice.resumed") :
     sp.saved ? t("account.notice.saved") :
     sp.cancelled_checkout ? t("account.notice.checkoutCancelled") :
@@ -94,6 +106,9 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         </ul>
       </nav>
       <div className="min-w-0 space-y-6">
+      <PlanChangeProblem host={host} result={sp} />
+      {(sp.badCount || sp.planFailed) && <p className="note note-danger rise">{sp.planFailed ? t("account.notice.planFailed") : t("err.propertyCount", { min: Math.max(owned, MANAGER_PLAN.min), max: MANAGER_PLAN.max })}</p>}
+      {sp.planFull && limit !== null && owned >= limit && <p className="note rise">{t("err.propertyLimit", { limit })}</p>}
       {notice && <p className="note note-success rise"><Icon name="check" size={16} className="mt-0.5" /> {notice}</p>}
 
       <section id="subscription" className="panel panel-pad scroll-mt-8">
@@ -134,9 +149,17 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         </div>
         {!active && (
           <form id="subscribe" action={subscribe} className="mt-5 max-w-md scroll-mt-24 space-y-4">
-            <PlanPicker plans={plans} defaultValue={sp.plan} />
+            <PlanPicker plans={plans} defaultValue={sp.plan ?? sub.plan} manager={manager} defaultCount={Math.max(owned, sub.plan ? (sub.propertyLimit ?? 0) : 0, MANAGER_PLAN.min)} />
             <button className="btn btn-primary btn-lg w-full">{t("account.subscribeFor")}</button>
           </form>
+        )}
+        {active && limit !== null && !sub.cancelAtPeriodEnd && (
+          <div className="mt-6 max-w-md border-t border-[var(--line)] pt-5">
+            <h3 className="font-medium">{onManager ? t("account.manager.changeTitle") : t("account.manager.title", { limit: HOST_PROPERTY_LIMIT })}</h3>
+            <p className="mt-1 text-sm text-[var(--muted)]">{onManager ? t("props.used", { count: owned, limit }) : t("account.manager.switchText", { managerPrice: unit.label })}</p>
+            <ManagerForm action={changeProperties} manager={manager} min={Math.max(owned, MANAGER_PLAN.min)} initial={onManager ? limit : Math.max(owned + 1, MANAGER_PLAN.min)} label={t(onManager ? "account.manager.update" : "account.manager.switch")} />
+            <p className="mt-3 text-xs text-[var(--muted)]">{t("account.manager.billing")}</p>
+          </div>
         )}
         {!active && (
           <div className="mt-4 flex flex-wrap items-center gap-3">

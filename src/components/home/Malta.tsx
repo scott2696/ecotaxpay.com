@@ -150,6 +150,8 @@ export function MaltaAudience({ c, t }: { c: MaltaCopy; t: T }) {
             <p className="mt-3 flex-1 leading-relaxed text-[var(--muted)]">{i.body}</p>
             {i.cta === "start" ? (
               <Link href={registerHref("home-mt-audience")} className="btn-silver mt-6 h-12 justify-center px-6 text-[15px]">{t("home.start")} <Arrow /></Link>
+            ) : i.cta === "manager" ? (
+              <Link href={publicHref("/property-managers")} className="btn-ghost mt-6 h-12 justify-center px-6 text-[15px]">{t("audience.pm.cta")} <Arrow /></Link>
             ) : (
               <Link href={publicHref("/contact")} className="btn-ghost mt-6 h-12 justify-center px-6 text-[15px]">{t("nav.contact")} <Arrow /></Link>
             )}

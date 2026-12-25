@@ -135,6 +135,8 @@ export function isAdmin(h: Pick<Host, "email">): boolean {
  * charge ("past_due") locks the dashboard straight away until the host pays (see /subscribe).
  */
 export const isSubscribed = (h: Host) => isAdmin(h) || ["active", "trialing"].includes(h.subscription.status);
+/** How many properties this account may have; null = no limit (admins, and accounts from before the limit). */
+export const propertyLimit = (h: Host): number | null => (isAdmin(h) ? null : h.subscription.propertyLimit ?? null);
 
 /** Stripe could not charge the card (first charge after the trial, or a renewal) and is retrying. */
 export const paymentFailed = (h: Host) => h.subscription.status === "past_due";

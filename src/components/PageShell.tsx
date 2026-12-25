@@ -22,7 +22,7 @@ export default function PageShell({ title, lead, schema, crumbs, meta, image, ch
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={image.src} alt={image.alt} fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-            <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(5,5,6,0.55)_0%,rgba(5,5,6,0.62)_55%,var(--bg)_100%)]" aria-hidden />
+            <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(5,7,15,0.55)_0%,rgba(5,7,15,0.62)_55%,var(--bg)_100%)]" aria-hidden />
           </>
         )}
         {crumbs && <div className={`page-enter mx-auto -mt-8 mb-10 max-w-6xl px-5 text-sm ${soft} sm:-mt-14 sm:mb-14`}>{crumbs}</div>}

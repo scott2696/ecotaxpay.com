@@ -6,7 +6,8 @@ import { requireActiveHost as requireHost } from "@/lib/auth";
 import { CALENDAR_CACHE_TAG } from "@/lib/calendar";
 import { syncNow } from "@/lib/bookings";
 import { notifyPaid } from "@/lib/notify";
-import { deleteProperty, refundPayment, getPayment, listPayments, markPaid, updateHost, updatePayment } from "@/lib/store";
+import { roomsIn } from "@/lib/rooms";
+import { deleteProperty, refundPayment, getPayment, listPayments, listProperties, markPaid, updateHost, updatePayment } from "@/lib/store";
 
 /** Host confirms the guest's direct payment arrived (or cash was handed over): issue the receipt. */
 export async function markPaidOffline(id: string) {
@@ -41,6 +42,7 @@ export async function saveBookingName(key: string, booking: { propertyId: string
 /** Delete one of this host's apartments (after a confirmation step on the Apartments page). */
 export async function removeProperty(id: string) {
   const host = await requireHost();
+  if (roomsIn(id, await listProperties(host.id)).length) redirect("/host/properties?hasRooms=1");
   await deleteProperty(id, host.id);
   revalidatePath("/host/properties");
   revalidatePath("/host");

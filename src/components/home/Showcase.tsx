@@ -46,7 +46,7 @@ export default function Showcase({ demo, title }: { demo: DemoCard; title?: [str
     <DemoCtx.Provider value={demo}>
     <section id="how" className="relative isolate scroll-mt-16 overflow-clip border-t border-[var(--line)]" aria-labelledby="how-title">
       <LazyVideo src="/media/ribbons.mp4" poster="/media/ribbons-poster.jpg" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-30" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[var(--bg)] via-[rgba(5,5,6,0.6)] to-[var(--bg)]" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[var(--bg)] via-[rgba(5,7,15,0.6)] to-[var(--bg)]" />
 
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_minmax(0,400px)] lg:gap-24 lg:py-32">
         <div>

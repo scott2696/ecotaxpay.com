@@ -39,15 +39,17 @@ const LICENCE_HINT_COUNTRIES = ["MT", "IT", "ES", "PT", "GR", "AT", "HR", "CZ", 
 
 /**
  * `property` = edit it; `template` = new one prefilled from another apartment.
+ * `parents` = the host's properties this one could be a room in; `roomOf` = the one it is a room in.
  * `homeCountry` = where the host is (best guess): a brand-new apartment starts in that country when we cover it.
  */
-export default function PropertyForm({ property, template, connectAfter, returnToCalendars, homeCountry }: { property?: Property; template?: Property; connectAfter?: string; returnToCalendars?: boolean; homeCountry?: string | null }) {
+export default function PropertyForm({ property, template, connectAfter, returnToCalendars, homeCountry, parents = [], roomOf: startRoomOf }: { parents?: { id: string; name: string }[]; roomOf?: string; property?: Property; template?: Property; connectAfter?: string; returnToCalendars?: boolean; homeCountry?: string | null }) {
   const base = property ?? template;
   const t = useT();
   const k = (key: string, vars?: Record<string, string | number>) => t(key as MessageKey, vars);
   const router = useRouter();
   const home = COUNTRIES.find((c) => c.code === homeCountry);
   const startRegion = findRegion(base?.regionId ?? home?.regions[0].id ?? DEFAULT_REGION_ID) ?? findRegion(COUNTRIES[0].regions[0].id)!;
+  const [roomOf, setRoomOf] = useState(startRoomOf ?? "");
   const [name, setName] = useState(property?.name ?? "");
   // Licence numbers belong to one property, so they are never copied from another apartment.
   const [licenceNumber, setLicenceNumber] = useState(property?.licenceNumber ?? "");
@@ -100,6 +102,7 @@ export default function PropertyForm({ property, template, connectAfter, returnT
         body: JSON.stringify({
           id: property?.id,
           name,
+          roomOf: roomOf || undefined,
           licenceNumber,
           extraLicences,
           ...(custom
@@ -133,6 +136,16 @@ export default function PropertyForm({ property, template, connectAfter, returnT
           <Field label={t("pf.name")} className="sm:col-span-2" hint={t("pf.nameHint")}>
             <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder={t("pf.namePh")} required />
           </Field>
+          {parents.length > 0 && (
+            <Field label={t("pf.partOf")} className="sm:col-span-2" hint={t("pf.partOf.hint")}>
+              <select className="input" value={roomOf} onChange={(e) => setRoomOf(e.target.value)}>
+                <option value="">{t("pf.partOf.no")}</option>
+                {parents.map((p) => <option key={p.id} value={p.id}>{t("pf.partOf.yes", { name: p.name })}</option>)}
+              </select>
+            </Field>
+          )}
+          {!roomOf && (
+          <>
           <Field label={t("pf.country")}>
             <select className="input" value={custom ? "__custom" : countryCode} onChange={(e) => pickCountry(e.target.value)}>
               {sortedCountries.map((c) => (
@@ -238,6 +251,8 @@ export default function PropertyForm({ property, template, connectAfter, returnT
             )}
             <p className="help">{t("pf.licencePerApartment")}</p>
           </div>
+          </>
+          )}
         </div>
       </Card>
 

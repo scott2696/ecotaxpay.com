@@ -10,8 +10,8 @@ import { redirect } from "next/navigation";
 import { endSession, requireHost, setPassword, startSession, verifyPassword } from "@/lib/auth";
 import { getI18n } from "@/i18n/server";
 import type { PasswordResult } from "./ChangePasswordForm";
-import { billingPortalUrl, cancelSubscription, resumeSubscription, startSubscription, unpaidInvoiceUrl } from "@/lib/billing";
-import { isPlanId } from "@/lib/pricing";
+import { billingPortalUrl, cancelSubscription, quoteManagerChange, resumeSubscription, setManagerProperties, startSubscription, unpaidInvoiceUrl } from "@/lib/billing";
+import { formatPlan, isPlanChoice, MANAGER_PLAN, parsePropertyCount } from "@/lib/pricing";
 import { activeMethods, isWiseUrl, normalizeAccountNumber, normalizeBic, normalizeRouting, normalizeSortCode, normalizeIban, normalizeIntlPhone, normalizePaypal, normalizeRevtag, normalizeUrl, normalizeWero } from "@/lib/payMethods";
 import { CARD_BRANDS } from "@/components/PayBadges";
 import type { CardBrandId } from "@/lib/store";
@@ -20,7 +20,50 @@ import { getHost, updateHost } from "@/lib/store";
 export async function subscribe(form: FormData) {
   const host = await requireHost();
   const plan = form.get("plan");
-  redirect(await startSubscription(host, isPlanId(plan) ? plan : "monthly"));
+  const choice = isPlanChoice(plan) ? plan : "monthly";
+  const properties = parsePropertyCount(form.get("properties"));
+  if (choice === MANAGER_PLAN.id && !properties) redirect(`/subscribe?plan=${MANAGER_PLAN.id}&badCount=1`);
+  redirect(await startSubscription(host, choice, properties ?? undefined));
+}
+
+export type PlanQuote = { due?: string; at?: number; error?: boolean };
+
+/** What the saved card is charged now for this many properties (`due` is left out when nothing is). */
+export async function quoteProperties(count: number): Promise<PlanQuote> {
+  const host = await requireHost();
+  const properties = parsePropertyCount(String(count));
+  if (!properties) return { error: true };
+  try {
+    const quote = await quoteManagerChange(host, properties);
+    if (!quote) return {};
+    const { locale } = await getI18n();
+    return { due: quote.amount > 0 ? formatPlan(quote.currency, quote.amount, locale) : undefined, at: quote.at };
+  } catch (err) {
+    console.error("[billing] could not work out the plan change", err);
+    return { error: true };
+  }
+}
+
+/** Switch to the manager plan, or change how many properties it covers. */
+export async function changeProperties(form: FormData) {
+  const host = await requireHost();
+  const properties = parsePropertyCount(form.get("properties"));
+  const at = Number(form.get("at")) || undefined; // when the amount they agreed to was worked out
+  const result = await (async () => {
+    if (!properties) return "tooFew" as const;
+    try {
+      return await setManagerProperties(host, properties, at);
+    } catch (err) {
+      console.error("[billing] could not change the plan", err);
+      return "unavailable" as const;
+    }
+  })();
+  revalidatePath("/host", "layout");
+  // Back to the page the change was made on.
+  const back = form.get("back");
+  const page = back === "dashboard" ? "/host" : back === "properties" ? "/host/properties" : "/host/account";
+  const outcome = { ok: "planChanged=1", tooFew: "badCount=1", unavailable: "planFailed=1", stale: "planStale=1", unpaid: `payNeeded=${properties}` }[result];
+  redirect(`${page}?${outcome}#${page === "/host/account" ? "subscription" : "manager-plan"}`);
 }
 
 export async function cancel() {

@@ -6,8 +6,10 @@ import PlanPicker from "@/components/PlanPicker";
 import { getI18n } from "@/i18n/server";
 import { date } from "@/i18n/translate";
 import { isSubscribed, paymentFailed, requireHost, subscriptionEnded } from "@/lib/auth";
+import { listProperties } from "@/lib/store";
+import { ownProperties } from "@/lib/rooms";
 import { confirmSubscriptionCheckout, refreshSubscription, settleDemoSubscription } from "@/lib/billing";
-import { visitorPlans } from "@/lib/pricing";
+import { MANAGER_PLAN, visitorManagerPrice, visitorPlans } from "@/lib/pricing";
 import { logout, openBillingPortal, payFailedInvoice, subscribe } from "../host/account/actions";
 
 export const dynamic = "force-dynamic";
@@ -53,6 +55,8 @@ export default async function Subscribe({ searchParams }: { searchParams: Promis
   const ended = subscriptionEnded(host);
   const first = host.name.split(/\s+/)[0] || host.name;
   const plans = (await visitorPlans(locale)).map(({ id, months, label, perMonthLabel, savePct }) => ({ id, months, label, perMonthLabel, savePct }));
+  const manager = { ...(await visitorManagerPrice(locale)), min: MANAGER_PLAN.min, max: MANAGER_PLAN.max };
+  const owned = ownProperties(await listProperties(host.id)).length;
   const endedOn = host.subscription.currentPeriodEnd ? date(host.subscription.currentPeriodEnd, locale, { day: "numeric", month: "long", year: "numeric" }) : "";
 
   return (
@@ -61,11 +65,13 @@ export default async function Subscribe({ searchParams }: { searchParams: Promis
       subtitle={ended ? (endedOn ? t("gate.endedOn", { date: endedOn }) : t("gate.endedSub")) : t("gate.newSub")}
     >
       {sp.cancelled && <p className="note mb-4 text-sm">{t("gate.cancelled")}</p>}
+      {sp.badCount && <p className="note note-danger mb-4 text-sm">{t("err.propertyCount", { min: MANAGER_PLAN.min, max: MANAGER_PLAN.max })}</p>}
+      {sp.tooFew && <p className="note note-danger mb-4 text-sm">{t("err.propertyTooFew", { count: Math.max(owned, MANAGER_PLAN.min) })}</p>}
       {sp.session_id && <p className="note mb-4 text-sm">{t("gate.confirming")}</p>}
       {ended && <p className="mb-5 text-sm text-[var(--muted)]">{t("gate.endedText")}</p>}
 
       <form action={subscribe} className="space-y-4">
-        <PlanPicker plans={plans} defaultValue={sp.plan} />
+        <PlanPicker plans={plans} defaultValue={sp.plan ?? host.subscription.plan} manager={manager} defaultCount={Math.max(owned, host.subscription.plan ? (host.subscription.propertyLimit ?? 0) : 0, MANAGER_PLAN.min)} />
         <button className="btn btn-primary btn-lg w-full">{t(ended ? "gate.again" : host.subscription.trialUsed ? "gate.continue" : "gate.startTrial")}</button>
         {!ended && !host.subscription.trialUsed && <p className="text-center text-xs text-[var(--muted)]">{partnerCode(host.signupFrom) ? t("gate.trialNotePartner") : t("gate.trialNote")}</p>}
       </form>

@@ -8,9 +8,9 @@
 :root {
   color-scheme: dark;
 
-  --bg: #050506; /* obsidian */
-  --surface: #0c0d0f; /* raised panels */
-  --surface-2: #131417; /* inputs, nested panels */
+  --bg: #05070f; /* obsidian with a navy tint, so the cobalt hero flows into the page */
+  --surface: #0b0e17; /* raised panels */
+  --surface-2: #12161f; /* inputs, nested panels */
   --ink: #ececef; /* primary text */
   --muted: #8d9098; /* secondary text */
   --line: rgba(255, 255, 255, 0.09); /* hairlines */
@@ -43,7 +43,7 @@ body {
 }
 ::selection {
   background: #d9dbe0;
-  color: #050506;
+  color: #05070f;
 }
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -131,7 +131,8 @@ html.lenis body {
     letter-spacing: -0.01em;
   }
 
-  /* Primary action: a silver bar with a light sheen that sweeps across on hover */
+  /* Primary action (website): an amber bar with a light sheen that sweeps across on hover.
+     The class keeps its old name so every page picks it up. */
   .btn-silver {
     position: relative;
     isolation: isolate;
@@ -141,10 +142,10 @@ html.lenis body {
     justify-content: center;
     gap: 0.5rem;
     border-radius: 999px;
-    background: linear-gradient(180deg, #f7f8fa 0%, #c9ccd2 100%);
-    color: var(--on-accent);
+    background: linear-gradient(180deg, #ffc24d 0%, #ffa816 100%);
+    color: #1a1200;
     font-weight: 600;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 30px -12px rgba(220, 224, 232, 0.45);
+    box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.9), 0 10px 30px -12px rgba(255, 176, 32, 0.55);
     transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
   }
   .btn-silver::after {
@@ -152,13 +153,13 @@ html.lenis body {
     position: absolute;
     inset: -2px;
     z-index: -1;
-    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.95) 50%, transparent 65%);
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 248, 225, 0.85) 50%, transparent 65%);
     transform: translateX(-120%);
     transition: transform 0.9s var(--ease-out);
   }
   .btn-silver:hover {
     transform: translateY(-1px);
-    box-shadow: inset 0 1px 0 #fff, 0 16px 40px -12px rgba(230, 233, 240, 0.55);
+    box-shadow: inset 0 1px 0 #fff3d6, 0 16px 40px -12px rgba(255, 176, 32, 0.7);
   }
   .btn-silver:hover::after {
     transform: translateX(120%);

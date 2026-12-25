@@ -55,7 +55,7 @@ export default function HeaderChrome({
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500 [transition-timing-function:var(--ease-out)] ${
           hidden && !open ? "-translate-y-full" : ""
-        } ${scrolled || open ? "border-b border-[var(--line)] bg-[rgba(5,5,6,0.78)] backdrop-blur-xl" : "border-b border-transparent"}`}
+        } ${scrolled || open ? "border-b border-[var(--line)] bg-[rgba(5,7,15,0.78)] backdrop-blur-xl" : "border-b border-transparent"}`}
       >
         <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-8 lg:gap-6">
           {brand}
