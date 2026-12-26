@@ -1526,7 +1526,7 @@ export const mt: LocaleMessages = {
   "hero.line1": "Iġbor it-taxxa turistika",
   "hero.line2": "qabel ma",
   "hero.line3": "jaslu l-mistednin.",
-  "hero.sub": "Eco Tax Pay jikkalkula t-taxxa turistika jew ambjentali eżatta għal kull soġġorn, jibgħat lill-mistieden link tal-ħlas bil-lingwa tiegħu, u jagħtik riċevuti numerati u rapporti. Il-mistednin iħallsuk direttament. B'xejn għal 30 jum, imbagħad {price} fix-xahar, bla tariffi fuq it-tranżazzjonijiet.",
+  "hero.sub": "Eco Tax Pay jikkalkula t-taxxa t-tajba għal kull booking u jibgħat lill-mistieden link tal-ħlas bil-lingwa tiegħu. Il-mistieden iħallas direttament lilek u jirċievi riċevuta numerata.",
   "hero.b1": "Rati lokali preċiżi għal 13-il pajjiż, ikkalkulati awtomatikament, jew issettja r-rata tiegħek kullimkien fid-dinja",
   "hero.b2": "Il-mistednin iħallsuk direttament qabel jaslu: Visa, Mastercard, Amex, Apple Pay, Google Pay, Revolut, PayPal, Wise, Bizum, MB WAY, Satispay, TWINT, Wero, trasferiment bankarju u aktar",
   "hero.b3": "Riċevuti awtomatiċi, kopja fakultattiva tal-passaport jew ID tal-mistieden, u gwida tal-wasla privata",

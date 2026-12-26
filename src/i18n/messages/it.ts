@@ -1493,7 +1493,7 @@ export const it: LocaleMessages = {
   "hero.line1": "Incassa la tassa di soggiorno",
   "hero.line2": "prima che",
   "hero.line3": "arrivino gli ospiti.",
-  "hero.sub": "Eco Tax Pay calcola l'esatta tassa di soggiorno o ecologica di ogni soggiorno, invia all'ospite un link di pagamento nella sua lingua e ti dà ricevute numerate e report. Gli ospiti pagano direttamente te. Gratis per 30 giorni, poi {price} al mese, senza commissioni.",
+  "hero.sub": "Eco Tax Pay calcola la tassa esatta di ogni soggiorno e invia all'ospite un link di pagamento nella sua lingua. L'ospite paga direttamente te e riceve una ricevuta numerata.",
   "hero.b1": "Tariffe locali precise per 13 paesi, calcolate automaticamente, oppure imposta la tua ovunque nel mondo",
   "hero.b2": "Gli ospiti ti pagano direttamente prima dell'arrivo: Visa, Mastercard, Amex, Apple Pay, Google Pay, Revolut, PayPal, Wise, Bizum, MB WAY, Satispay, TWINT, Wero, bonifico e altro ancora",
   "hero.b3": "Ricevute automatiche, copia facoltativa del passaporto o documento dell'ospite e una guida all'arrivo riservata",

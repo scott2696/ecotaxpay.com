@@ -1493,7 +1493,7 @@ export const de: LocaleMessages = {
   "hero.line1": "Kassieren Sie die Kurtaxe",
   "hero.line2": "bevor",
   "hero.line3": "Gäste anreisen.",
-  "hero.sub": "Eco Tax Pay berechnet die genaue Touristen- oder Ökosteuer für jeden Aufenthalt, schickt Ihrem Gast einen Zahlungslink in seiner Sprache und liefert nummerierte Belege und Berichte. Gäste zahlen direkt an Sie. 30 Tage kostenlos, danach {price} pro Monat, keine Transaktionsgebühren.",
+  "hero.sub": "Eco Tax Pay berechnet die genaue Steuer für jeden Aufenthalt und schickt Ihrem Gast einen Zahlungslink in seiner Sprache. Er zahlt direkt an Sie und erhält einen nummerierten Beleg.",
   "hero.b1": "Genaue lokale Sätze für 13 Länder, automatisch berechnet, oder Ihr eigener Satz überall auf der Welt",
   "hero.b2": "Gäste bezahlen Sie direkt vor der Anreise: Visa, Mastercard, Amex, Apple Pay, Google Pay, Revolut, PayPal, Wise, Bizum, MB WAY, Satispay, TWINT, Wero, Überweisung und mehr",
   "hero.b3": "Automatische Quittungen, optionale Pass- oder Ausweiskopie des Gastes und private Anreiseinfos",

@@ -1493,7 +1493,7 @@ export const fr: LocaleMessages = {
   "hero.line1": "Encaissez la taxe de séjour",
   "hero.line2": "avant l'arrivée",
   "hero.line3": "de vos voyageurs.",
-  "hero.sub": "Eco Tax Pay calcule la taxe de séjour ou écologique exacte de chaque séjour, envoie à votre voyageur un lien de paiement dans sa langue et vous fournit reçus numérotés et rapports. Les voyageurs vous paient directement. Gratuit 30 jours, puis {price} par mois, sans frais de transaction.",
+  "hero.sub": "Eco Tax Pay calcule la taxe exacte de chaque séjour et envoie à votre voyageur un lien de paiement dans sa langue. Il vous paie directement et reçoit un reçu numéroté.",
   "hero.b1": "Tarifs locaux exacts pour 13 pays, calculés automatiquement, ou fixez le vôtre partout dans le monde",
   "hero.b2": "Les voyageurs vous paient directement avant leur arrivée : Visa, Mastercard, Amex, Apple Pay, Google Pay, Revolut, PayPal, Wise, Bizum, MB WAY, Satispay, TWINT, Wero, virement et plus encore",
   "hero.b3": "Reçus automatiques, copie facultative du passeport ou de la pièce d'identité et guide d'arrivée privé",

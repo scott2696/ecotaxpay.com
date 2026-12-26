@@ -1493,7 +1493,7 @@ export const es: LocaleMessages = {
   "hero.line1": "Cobra la tasa turística",
   "hero.line2": "antes de que",
   "hero.line3": "lleguen tus huéspedes.",
-  "hero.sub": "Eco Tax Pay calcula la tasa turística o ecológica exacta de cada estancia, envía a tu huésped un enlace de pago en su idioma y te da recibos numerados e informes. Los huéspedes te pagan directamente. Gratis 30 días, después {price} al mes, sin comisiones.",
+  "hero.sub": "Eco Tax Pay calcula la tasa exacta de cada estancia y envía a tu huésped un enlace de pago en su idioma. Te paga directamente y recibe un recibo numerado.",
   "hero.b1": "Tarifas locales exactas para 13 países, calculadas automáticamente, o fija la tuya en cualquier lugar del mundo",
   "hero.b2": "Los huéspedes te pagan directamente antes de llegar: Visa, Mastercard, Amex, Apple Pay, Google Pay, Revolut, PayPal, Wise, Bizum, MB WAY, Satispay, TWINT, Wero, transferencia y más",
   "hero.b3": "Recibos automáticos, copia opcional del pasaporte o DNI del huésped y una guía de llegada privada",

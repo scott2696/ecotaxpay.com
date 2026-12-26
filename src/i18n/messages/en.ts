@@ -1482,7 +1482,7 @@ export const en = {
   "hero.line1": "Collect tourist tax",
   "hero.line2": "before",
   "hero.line3": "guests arrive.",
-  "hero.sub": "Eco Tax Pay calculates the exact tourist or eco tax for each stay, sends your guest a payment link in their language, and gives you numbered receipts and reports. Guests pay you directly. Free for 30 days, then {price} a month, no transaction fees.",
+  "hero.sub": "Eco Tax Pay works out the right tax for each booking and sends your guest a payment link in their language. They pay you directly and get a numbered receipt.",
   "hero.b1": "Accurate local rates for 13 countries, calculated automatically, or set your own anywhere in the world",
   "hero.b2": "Guests pay you directly before they arrive: Visa, Mastercard, Amex, Apple Pay, Google Pay, Revolut, PayPal, Wise, Bizum, MB WAY, Satispay, TWINT, Wero, bank transfer and more",
   "hero.b3": "Automatic receipts, optional passport or ID copy and a private arrival guide",

@@ -52,7 +52,7 @@ const en = (v: MaltaVars): MaltaCopy => ({
     line1: "Collect tourist\u00a0tax",
     line2: "before",
     line3: "your guests arrive.",
-    sub: `Eco Tax Pay works out the right tourist, city or eco tax for every booking in ${v.count} destinations, or your own local rate anywhere, sends your guest a payment link in their language, and gives you a numbered receipt. Your guest pays the tax and nothing else, straight to you.`,
+    sub: "Eco Tax Pay works out the right tax for each booking and sends your guest a payment link in their language. They pay you directly and get a numbered receipt.",
     points: [
       `Verified rates for ${v.count} destinations, from Malta and Rome to Barcelona and Lisbon, or set your own`,
       "Airbnb, Booking.com, Vrbo and 20+ more calendars",
@@ -204,7 +204,7 @@ const mt = (v: MaltaVars): MaltaCopy => ({
     line1: "Iġbor it-taxxa\u00a0turistika",
     line2: "qabel",
     line3: "jaslu l-mistednin tiegħek.",
-    sub: `Eco Tax Pay jikkalkula t-taxxa turistika, tal-belt jew eco t-tajba għal kull booking f'${v.count} destinazzjoni, jew ir-rata lokali tiegħek kullimkien, jibgħat lill-mistieden link tal-ħlas bil-lingwa tiegħu, u jagħtik riċevuta numerata. Il-mistieden iħallas it-taxxa biss, direttament lilek.`,
+    sub: "Eco Tax Pay jikkalkula t-taxxa t-tajba għal kull booking u jibgħat lill-mistieden link tal-ħlas bil-lingwa tiegħu. Il-mistieden iħallas direttament lilek u jirċievi riċevuta numerata.",
     points: [
       `Rati ċċekkjati għal ${v.count} destinazzjoni, minn Malta u Ruma sa Barċellona u Lisbona, jew issettja r-rata tiegħek`,
       "Airbnb, Booking.com, Vrbo u aktar minn 20 kalendarju ieħor",

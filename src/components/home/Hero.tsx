@@ -71,7 +71,7 @@ export default function Hero({ card: demo, copy }: { card: DemoCard; copy?: Hero
               </span>
             </span>
           </h1>
-          <p className="hero-fade mt-5 max-w-xl text-lg leading-relaxed text-white/90" style={{ animationDelay: "0.35s" }}>
+          <p className="hero-fade mt-5 max-w-xl text-base leading-relaxed sm:text-lg text-white/90" style={{ animationDelay: "0.35s" }}>
             {copy?.sub ?? t("hero.sub")}
           </p>
           <ul className="hero-fade mt-5 grid gap-2.5 text-[15px] text-white" style={{ animationDelay: "0.45s" }}>
