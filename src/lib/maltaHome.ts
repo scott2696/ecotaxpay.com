@@ -48,7 +48,7 @@ const en = (v: MaltaVars): MaltaCopy => ({
     desc: "Collect tourist tax from every guest before they arrive, in any city or country, from Malta's eco tax to Rome and Barcelona. No guest fees. Try it for free.",
   },
   hero: {
-    eyebrow: "For hosts everywhere · from Malta to Rome",
+    eyebrow: "For hosts everywhere",
     line1: "Collect tourist\u00a0tax",
     line2: "before",
     line3: "your guests arrive.",
@@ -200,7 +200,7 @@ const mt = (v: MaltaVars): MaltaCopy => ({
     desc: "Iġbor it-taxxa turistika mingħand kull mistieden qabel jasal, f'kull belt jew pajjiż: l-eco tax ta' Malta, Ruma, Barċellona u aktar. Links f'6 lingwi. Ipprovah b'xejn.",
   },
   hero: {
-    eyebrow: "Għal hosts kullimkien · minn Malta sa Ruma",
+    eyebrow: "Għal hosts kullimkien",
     line1: "Iġbor it-taxxa\u00a0turistika",
     line2: "qabel",
     line3: "jaslu l-mistednin tiegħek.",
