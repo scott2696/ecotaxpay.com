@@ -30,7 +30,7 @@ const FEATURES = [
   { h: "Bookings from your calendars", p: "Connect the Airbnb, Booking.com or other calendar link for each property. See every arrival in one place." },
   { h: "A link in the guest's language", p: "Send it by chat, WhatsApp or email. Guests see how the amount was calculated and can pay before they arrive." },
   { h: "A receipt for every guest", p: "When the payment is confirmed, the guest gets a numbered PDF receipt and you see the stay marked as paid." },
-  { h: "Exports for each return", p: "Download stays by period, with the property and its licence number on every row. For Malta there is a quarterly export for the eco-contribution return." },
+  { h: "Exports for each return", p: "Download stays by period, with the property and its licence number on every row. For Malta there is an export for each eco-contribution return, monthly from January 2027." },
   { h: "Add your whole list at once", p: "Import your properties from Excel, Google Sheets or a CSV file, with their licence numbers and calendar links. You check everything before it is added." },
 ];
 

@@ -93,9 +93,9 @@ export default async function MaltaGuide({ params }: Props) {
             )}
             {s.table && (
               <div className="panel mt-5 overflow-x-auto">
-                <table className="table-pro min-w-[28rem]">
+                <table className="table-pro">
                   <thead><tr>{s.table.head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
-                  <tbody>{s.table.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className={i === 2 ? "font-semibold" : ""}>{c}</td>)}</tr>)}</tbody>
+                  <tbody>{s.table.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className={i === 1 ? "font-semibold" : ""}>{c}</td>)}</tr>)}</tbody>
                 </table>
               </div>
             )}

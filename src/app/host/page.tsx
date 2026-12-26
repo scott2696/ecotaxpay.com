@@ -34,7 +34,7 @@ import PageHeader, { PageBody } from "@/components/PageHeader";
 import { cookies } from "next/headers";
 import { minorToCents } from "@/lib/currencies";
 import { TZ_COOKIE } from "@/lib/geo";
-import { MALTA_REGION_ID, recentQuarters } from "@/lib/maltaExport";
+import { MALTA_REGION_ID, recentPeriods } from "@/lib/maltaExport";
 
 export const dynamic = "force-dynamic";
 
@@ -529,7 +529,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
           <a href={exportHref} className="btn btn-primary btn-sm"><Icon name="download" size={14} /> {t("range.export")}</a>
         </div>
       )}
-      {/* Malta hosts: one CSV per quarter for the Eco Contribution Portal (stays by check-in date). */}
+      {/* Malta hosts: one CSV per return for the Eco Contribution Portal (stays by check-in date). */}
       {(() => {
         const malta = properties.filter((p) => p.regionId === MALTA_REGION_ID);
         if (selected || !malta.length) return null; // the file covers every property
@@ -542,8 +542,8 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                 <p className="mt-0.5 text-xs text-[var(--muted)]">{t("dash.maltaExportHint")}</p>
               </div>
               <div className="flex flex-wrap gap-2">
-                {recentQuarters(new Date().toISOString().slice(0, 10)).map((q) => (
-                  <a key={q} href={`/api/host/export/malta?quarter=${q}`} className="btn btn-secondary btn-sm"><Icon name="download" size={13} /> {q.replace("-", " ")}</a>
+                {recentPeriods(new Date().toISOString().slice(0, 10)).map((q) => (
+                  <a key={q} href={`/api/host/export/malta?period=${q}`} className="btn btn-secondary btn-sm"><Icon name="download" size={13} /> {q.includes("Q") ? q.replace("-", " ") : date(`${q}-01`, locale, { month: "long", year: "numeric" })}</a>
                 ))}
               </div>
             </div>

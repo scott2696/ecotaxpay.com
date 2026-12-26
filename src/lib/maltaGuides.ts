@@ -3,7 +3,7 @@
 // read on CHECKED. Keep amounts in sync with src/lib/taxRules.ts (mt-all).
 
 export const GUIDE_LOCALES = ["en", "mt"] as const;
-export const GUIDE_CHECKED = "2026-12-23";
+export const GUIDE_CHECKED = "2026-12-26";
 
 export type GuideSection = { h2: string; paras?: string[]; list?: string[]; table?: { head: string[]; rows: string[][] } };
 export type Guide = {
@@ -24,33 +24,36 @@ export const GUIDE_SOURCES: Record<GuideSlug, { label: string; url: string }[]> 
   "mta-licence": [
     { label: "Malta Tourism Authority: Short-let rented accommodation", url: "https://mta.com.mt/licenses-applications/short-let-rented-accommodation/" },
     { label: "Malta Tourism Authority: Environmental contribution", url: "https://mta.com.mt/services/environmental-contribution/" },
-    { label: "MTA Guidelines on the eco contribution (2026)", url: "https://mta.com.mt/docs/Eco-Contribution-Accommodation-Guidelines-2026.pdf" },
+    { label: "MTA Guidelines on the eco contribution (including the changes from 1 January 2027)", url: "https://cms.mta.com.mt/api/media/file/Eco-Contribution-Guidelines-2027.pdf" },
   ],
   "eco-contribution-return": [
     { label: "Eco Contribution Portal: How it works and deadlines", url: "https://eco-contribution.com/how-it-works" },
-    { label: "MTA and MHRA: Notice on the new reporting framework (1 July 2026)", url: "https://cms.mta.com.mt/api/media/file/Important%20Notice%20to%20Accommodation%20Operators%20and%20Providers.pdf" },
-    { label: "MTA Guidelines on the eco contribution (2026)", url: "https://mta.com.mt/docs/Eco-Contribution-Accommodation-Guidelines-2026.pdf" },
+    { label: "MTA and MHRA: Notice to operators on the changes from 1 January 2027", url: "https://cms.mta.com.mt/api/media/file/Eco-Contribution-2027-Notice-to-Accommodation-Operators.pdf" },
+    { label: "MTA Guidelines on the eco contribution (including the changes from 1 January 2027)", url: "https://cms.mta.com.mt/api/media/file/Eco-Contribution-Guidelines-2027.pdf" },
     { label: "Eco-Contribution Act (Cap. 473)", url: "https://legislation.mt/eli/cap/473/eng/pdf" },
   ],
   "airbnb-eco-tax": [
     { label: "Airbnb Help Centre: Areas where tax collection by Airbnb is available", url: "https://www.airbnb.com/help/article/2509" },
     { label: "Malta Tourism Authority: Environmental contribution", url: "https://mta.com.mt/services/environmental-contribution/" },
-    { label: "MTA Guidelines on the eco contribution (2026)", url: "https://mta.com.mt/docs/Eco-Contribution-Accommodation-Guidelines-2026.pdf" },
+    { label: "MTA Guidelines on the eco contribution (including the changes from 1 January 2027)", url: "https://cms.mta.com.mt/api/media/file/Eco-Contribution-Guidelines-2027.pdf" },
   ],
   "booking-com-eco-tax": [
     { label: "Malta Tourism Authority: Environmental contribution", url: "https://mta.com.mt/services/environmental-contribution/" },
-    { label: "MTA Guidelines on the eco contribution (2026)", url: "https://mta.com.mt/docs/Eco-Contribution-Accommodation-Guidelines-2026.pdf" },
+    { label: "MTA Guidelines on the eco contribution (including the changes from 1 January 2027)", url: "https://cms.mta.com.mt/api/media/file/Eco-Contribution-Guidelines-2027.pdf" },
     { label: "Eco Contribution Portal: How it works", url: "https://eco-contribution.com/how-it-works" },
   ],
 };
 
-const deadlineTable = (q: string[], head: string[]) => ({
+// Quarterly up to Q4 2026, monthly from January 2027 (by the last day of the following month).
+const deadlineTable = (head: string[], m: { oct: string; dec: string; jan: string; feb: string; mar: string; apr: string; may: string }, then: string[]) => ({
   head,
   rows: [
-    [q[0], "1 Jan – 31 Mar", "15 May"],
-    [q[1], "1 Apr – 30 Jun", "15 Aug"],
-    [q[2], "1 Jul – 30 Sep", "15 Nov"],
-    [q[3], "1 Oct – 31 Dec", "15 Feb"],
+    [`Q4 2026 (${m.oct} – ${m.dec})`, `15 ${m.feb} 2027`],
+    [`${m.jan} 2027`, `28 ${m.feb} 2027`],
+    [`${m.feb} 2027`, `31 ${m.mar} 2027`],
+    [`${m.mar} 2027`, `30 ${m.apr} 2027`],
+    [`${m.apr} 2027`, `31 ${m.may} 2027`],
+    then,
   ],
 });
 
@@ -102,7 +105,7 @@ const EN: Record<GuideSlug, Guide> = {
       {
         h2: "Your licence and the eco contribution",
         paras: [
-          "The licence holder is legally responsible for collecting the eco contribution from every guest aged 18 or over and paying it over. You can let a third party collect it for you, but the responsibility stays with you. Licence holders are registered for the eco contribution automatically from MTA records, and file quarterly returns on the official Eco Contribution Portal.",
+          "The licence holder is legally responsible for collecting the eco contribution from every guest aged 18 or over and paying it over. You can let a third party collect it for you, but the responsibility stays with you. Licence holders are registered for the eco contribution automatically from MTA records, and file their returns on the official Eco Contribution Portal: every month from January 2027.",
         ],
       },
     ],
@@ -112,19 +115,23 @@ const EN: Record<GuideSlug, Guide> = {
       { q: "How long does an MTA licence take?", a: "About 5 days for vetting, then an inspection, with a decision within 60 days of a complete application." },
       { q: "Who collects the eco contribution on a licensed short let?", a: "The licence holder. It can be collected by someone else on your behalf, but the legal responsibility stays with the licence holder." },
     ],
-    cta: { title: "Licensed? Collect the eco contribution before guests arrive.", body: "Eco Tax Pay works out the eco tax for every booking, sends your guest a link in their language, and keeps a record of every stay for your quarterly return." },
+    cta: { title: "Licensed? Collect the eco contribution before guests arrive.", body: "Eco Tax Pay works out the eco tax for every booking, sends your guest a link in their language, and keeps a record of every stay for your monthly return." },
   },
   "eco-contribution-return": {
     slug: "eco-contribution-return",
     title: "Eco Contribution Return Malta: Deadlines & Filing | Eco Tax Pay",
-    desc: "How to file and pay Malta's eco contribution return: quarterly deadlines, the Eco Contribution Portal, nil returns, which quarter a stay goes in, what to keep.",
+    desc: "Malta's eco contribution return is monthly from January 2027. The deadlines, the last quarterly return, late penalties, nil returns and what to keep.",
     h1: "How to file and pay the eco contribution return in Malta",
-    lead: "Licensed accommodation providers file an eco contribution return every quarter and pay it at the same time: by 15 May, 15 August, 15 November and 15 February. From Q3 2026, returns are filed on the official Eco Contribution Portal (eco-contribution.com), run by the MHRA on behalf of the Malta Tourism Authority. A nil return is due even when you had no bookings.",
+    lead: "From 1 January 2027, licensed accommodation providers in Malta file an eco contribution return and pay it every month, by the last day of the following month: January's return is due by 28 February 2027. The last quarterly return, for October to December 2026, is due by 15 February 2027. Returns are filed on the official Eco Contribution Portal (eco-contribution.com), run by the MHRA on behalf of the Malta Tourism Authority.",
     sections: [
       {
         h2: "Return deadlines",
-        paras: ["Each return can only be filed once its quarter has ended. A deadline that falls on a weekend or public holiday moves to the next Malta working day: for Q3 2026, Monday 16 November 2026."],
-        table: deadlineTable(["Q1", "Q2", "Q3", "Q4"], ["Quarter", "Stays checking in", "File and pay by"]),
+        paras: ["The Malta Tourism Authority published the monthly rule with the 2027 rates. It is based on Bill No. 15 of 2026, and different periods can still be set by regulations, so check the MTA page before your first monthly return."],
+        table: deadlineTable(["Stays checking in", "File and pay by"], { oct: "October", dec: "December", jan: "January", feb: "February", mar: "March", apr: "April", may: "May" }, ["Every month after that", "The last day of the following month"]),
+      },
+      {
+        h2: "Penalties for a late return",
+        paras: ["For returns due from 1 January 2027, a late return costs €100 for the first month, €150 for the second, €200 for the third and so on, up to €2,250 per return. If the eco contribution due for the period is under €250, the penalty is at most €50. Late payment is separate: interest of 0.6% for each month or part of a month on the unpaid amount."],
       },
       {
         h2: "Where to file",
@@ -139,12 +146,13 @@ const EN: Record<GuideSlug, Guide> = {
           "Check-in and check-out date of each stay",
           "The number of adults (18 or over) per booking",
           "The MTA licence number of the property each guest stayed in",
+          "Totals for the period: person-nights, nights of guests under 18, nights over 10 per person, chargeable nights and the amount due",
         ],
-        paras: ["A stay belongs to the quarter of its check-in date, even if it ends in the next quarter. The rate and cap are also set by the check-in date."],
+        paras: ["A stay goes in the return for the period it starts in, even if it ends in the next one. The nights are not split, and the check-in date also sets the rate and cap (except for stays invoiced to a business by 31 December 2026)."],
       },
       {
         h2: "Nil returns",
-        paras: ["If the property had no short-stay bookings in a quarter, was let long-term, or was closed, you still file a nil return. If some nights in the quarter were short stays, declare those bookings."],
+        paras: ["If the property had no short-stay bookings in a period, was let long-term, or was closed, you still file a nil return. If some nights in the period were short stays, declare those bookings."],
       },
       {
         h2: "Paying",
@@ -154,26 +162,28 @@ const EN: Record<GuideSlug, Guide> = {
         h2: "Records and receipts to keep",
         list: [
           "A fiscal receipt for every guest showing the eco contribution separately from the accommodation price (it carries no VAT or commission).",
-          "For guests under 18, a record that you checked their age. Guests are presumed to be 18 or over unless you can show otherwise. Do not keep copies of ID documents for this.",
-          "For a guest who already paid at another property in Malta during the same visit, a copy of that earlier receipt, because the cap (€80 per person from 1 January 2027, €22.50 before) covers the whole visit.",
+          "A register of guests' ages, with the evidence for anyone under 18, such as a passport, ID card or birth certificate. The MTA can ask to see it, and without evidence a guest counts as 18 or over. This changed with the 2027 guidelines: the earlier ones said not to keep copies of ID. Don't send these documents with your return.",
+          "For check-ins up to 31 December 2026 only: if a guest already paid at another property on the same visit, a copy of that receipt. From 1 January 2027 each property is a separate visit, so the full cap applies again and there is no reduction.",
+          "For an English-language student who is exempt from 1 January 2027 (staying with a licensed host family at the host's home, or in the school's own student-only accommodation), the school's confirmation of enrolment and course dates.",
         ],
       },
     ],
     faq: [
-      { q: "When is the eco contribution return due in Malta?", a: "Quarterly: by 15 May (Q1), 15 August (Q2), 15 November (Q3) and 15 February (Q4). A deadline on a weekend or holiday moves to the next working day." },
+      { q: "When is the eco contribution return due in Malta?", a: "From January 2027, every month: by the last day of the following month, so January is due by 28 February 2027. The last quarterly return, for October to December 2026, is due by 15 February 2027." },
       { q: "Where do I file the eco contribution return?", a: "From Q3 2026, on the Eco Contribution Portal (eco-contribution.com). Returns up to Q2 2026 go through the MTCA's existing channel." },
-      { q: "Do I need to file if I had no bookings?", a: "Yes. A nil return is required for every quarter, even with no short-stay bookings." },
-      { q: "Which quarter does a stay over two quarters belong to?", a: "The quarter of the check-in date. A guest arriving on 29 September and leaving on 4 October is declared in Q3." },
-      { q: "Can Eco Tax Pay file my return?", a: "Not yet. Eco Tax Pay records every stay with its dates, adults and amount, and exports them for the quarter, so you can enter or upload the figures in the portal in minutes." },
+      { q: "Do I need to file if I had no bookings?", a: "Yes. A nil return is required for every period, even with no short-stay bookings." },
+      { q: "Which return does a stay over two months go in?", a: "The one for the month it starts in. A guest arriving on 30 January and leaving on 4 February is declared in January's return." },
+      { q: "What is the penalty for a late eco contribution return?", a: "From 1 January 2027, €100 for the first month, €150 for the second, €200 for the third and so on, up to €2,250 per return (at most €50 if less than €250 is due). Unpaid amounts also carry 0.6% interest a month." },
+      { q: "Can Eco Tax Pay file my return?", a: "Not yet. Eco Tax Pay records every stay with its dates, adults and amount, and exports them for each month, so you can enter or upload the figures in the portal in minutes." },
     ],
-    cta: { title: "Make the quarterly return a five-minute job.", body: "Eco Tax Pay collects the eco tax before arrival and keeps every stay's dates, adults and amount ready to export for your return." },
+    cta: { title: "Make the monthly return a five-minute job.", body: "Eco Tax Pay collects the eco tax before arrival and keeps every stay's dates, adults and amount ready to export for your return." },
   },
   "airbnb-eco-tax": {
     slug: "airbnb-eco-tax",
     title: "Malta Eco Tax on Airbnb: What Hosts Must Do | Eco Tax Pay",
     desc: "Airbnb does not collect Malta's eco contribution. How Airbnb hosts in Malta charge it: the rate, the 18+ rule, the nightly price, receipts and payment.",
     h1: "Malta eco tax on Airbnb: what hosts must do",
-    lead: "Airbnb does not collect Malta's eco contribution: Malta is not on Airbnb's list of places where it collects and pays tax for hosts. As the licence holder, you collect it from each guest aged 18 or over (€10 a night from 1 January 2027, up to €80 per person per visit; €1.50, up to €22.50, for check-ins until 31 December 2026) and declare it every quarter.",
+    lead: "Airbnb does not collect Malta's eco contribution: Malta is not on Airbnb's list of places where it collects and pays tax for hosts. As the licence holder, you collect it from each guest aged 18 or over (€10 a night from 1 January 2027, up to €80 per person per visit; €1.50, up to €22.50, for check-ins until 31 December 2026) and declare it every month from January 2027.",
     sections: [
       {
         h2: "Does Airbnb collect the eco tax in Malta?",
@@ -185,7 +195,7 @@ const EN: Record<GuideSlug, Guide> = {
       },
       {
         h2: "Airbnb's guest count is not the 18+ count",
-        paras: ["Airbnb's booking only tells you how many guests are coming, and its 'adults' are not the same as Malta's 18-or-over rule. Ask the guest how many are 18 or over. If someone is under 18, record that you checked their age (without keeping a copy of their ID)."],
+        paras: ["Airbnb's booking only tells you how many guests are coming, and its 'adults' are not the same as Malta's 18-or-over rule. Ask the guest how many are 18 or over. If someone is under 18, record their age and keep the evidence, such as a passport or ID: from 2027 the MTA can ask to see it."],
       },
       {
         h2: "How to collect it from Airbnb guests",
@@ -193,7 +203,7 @@ const EN: Record<GuideSlug, Guide> = {
           "Say in your listing that Malta's eco contribution (€10 per adult per night from 1 January 2027, max €80) is paid separately.",
           "Before arrival, message the guest with the amount and a way to pay: a payment link, bank transfer or Revolut.",
           "Give a fiscal receipt that shows the eco contribution on its own line.",
-          "Record the stay (dates, adults, amount) for your quarterly return.",
+          "Record the stay (dates, adults, amount) for your monthly return.",
         ],
       },
       {
@@ -218,7 +228,7 @@ const EN: Record<GuideSlug, Guide> = {
     sections: [
       {
         h2: "Who collects the eco tax on Booking.com bookings?",
-        paras: ["You do, as the licence holder. Under the Eco-Contribution Act and the MTA's 2026 guidelines, the duty to collect and pay cannot be shifted: someone else may collect for you, but you stay responsible. The official portal cross-checks Booking.com data."],
+        paras: ["You do, as the licence holder. Under the Eco-Contribution Act and the MTA's guidelines, the duty to collect and pay cannot be shifted: someone else may collect for you, but you stay responsible. The official portal cross-checks Booking.com data."],
       },
       {
         h2: "Show it to guests before they book",
@@ -230,7 +240,7 @@ const EN: Record<GuideSlug, Guide> = {
       },
       {
         h2: "Count adults aged 18 or over",
-        paras: ["Check how many guests are 18 or over before you charge. For a guest under 18, record that you checked their age, but don't keep a copy of their ID for this."],
+        paras: ["Check how many guests are 18 or over before you charge. For a guest under 18, record their age and keep the evidence, such as a passport or ID: from 2027 the MTA can ask to see it."],
       },
       {
         h2: "Collecting it from Booking.com guests",
@@ -291,7 +301,7 @@ const MT: Record<GuideSlug, Guide> = {
       },
       {
         h2: "Il-liċenzja tiegħek u l-kontribuzzjoni ambjentali",
-        paras: ["Id-detentur tal-liċenzja huwa legalment responsabbli biex jiġbor il-kontribuzzjoni ambjentali mingħand kull mistieden ta' 18-il sena jew aktar u jħallasha. Tista' tħalli lil ħaddieħor jiġborha għalik, iżda r-responsabbiltà tibqa' tiegħek. Id-detenturi tal-liċenzji jiġu rreġistrati awtomatikament mir-rekords tal-MTA, u jagħmlu r-ritorni kull kwart fuq il-Portal uffiċjali tal-Eco Contribution."],
+        paras: ["Id-detentur tal-liċenzja huwa legalment responsabbli biex jiġbor il-kontribuzzjoni ambjentali mingħand kull mistieden ta' 18-il sena jew aktar u jħallasha. Tista' tħalli lil ħaddieħor jiġborha għalik, iżda r-responsabbiltà tibqa' tiegħek. Id-detenturi tal-liċenzji jiġu rreġistrati awtomatikament mir-rekords tal-MTA, u jagħmlu r-ritorni fuq il-Portal uffiċjali tal-Eco Contribution: kull xahar minn Jannar 2027."],
       },
     ],
     faq: [
@@ -300,19 +310,23 @@ const MT: Record<GuideSlug, Guide> = {
       { q: "Kemm tieħu żmien liċenzja tal-MTA?", a: "Madwar 5 ijiem għall-verifika, imbagħad spezzjoni, b'deċiżjoni fi żmien 60 jum minn applikazzjoni kompluta." },
       { q: "Min jiġbor il-kontribuzzjoni ambjentali fuq short let liċenzjat?", a: "Id-detentur tal-liċenzja. Tista' tinġabar minn ħaddieħor f'ismek, iżda r-responsabbiltà legali tibqa' tad-detentur tal-liċenzja." },
     ],
-    cta: { title: "Liċenzjat? Iġbor il-kontribuzzjoni ambjentali qabel jaslu l-mistednin.", body: "Eco Tax Pay jikkalkula l-eco tax għal kull booking, jibgħat lill-mistieden link bil-lingwa tiegħu, u jżomm rekord ta' kull soġġorn għar-ritorn ta' kull kwart." },
+    cta: { title: "Liċenzjat? Iġbor il-kontribuzzjoni ambjentali qabel jaslu l-mistednin.", body: "Eco Tax Pay jikkalkula l-eco tax għal kull booking, jibgħat lill-mistieden link bil-lingwa tiegħu, u jżomm rekord ta' kull soġġorn għar-ritorn ta' kull xahar." },
   },
   "eco-contribution-return": {
     slug: "eco-contribution-return",
     title: "Ritorn tal-Eco Contribution f'Malta: Skadenzi | Eco Tax Pay",
-    desc: "Kif tagħmel u tħallas ir-ritorn tal-eco contribution f'Malta: skadenzi kull kwart, il-Portal, ritorni nil, f'liema kwart jaqa' soġġorn, u x'iżżomm.",
+    desc: "Ir-ritorn tal-eco contribution f'Malta jsir kull xahar minn Jannar 2027. L-iskadenzi, l-aħħar ritorn ta' kull kwart, il-penali, ritorni nil u x'iżżomm.",
     h1: "Kif tagħmel u tħallas ir-ritorn tal-eco contribution f'Malta",
-    lead: "Il-fornituri ta' akkomodazzjoni liċenzjata jagħmlu ritorn tal-eco contribution kull kwart u jħallsu fl-istess ħin: sal-15 ta' Mejju, 15 ta' Awwissu, 15 ta' Novembru u 15 ta' Frar. Mill-Q3 2026, ir-ritorni jsiru fuq il-Portal uffiċjali tal-Eco Contribution (eco-contribution.com), immexxi mill-MHRA f'isem l-Awtorità Maltija għat-Turiżmu. Ritorn nil huwa dovut anke meta ma kellekx bookings.",
+    lead: "Mill-1 ta' Jannar 2027, il-fornituri ta' akkomodazzjoni liċenzjata f'Malta jagħmlu r-ritorn tal-eco contribution u jħallsu kull xahar, sal-aħħar jum tax-xahar ta' wara: ir-ritorn ta' Jannar huwa dovut sat-28 ta' Frar 2027. L-aħħar ritorn ta' kull kwart, għal Ottubru sa Diċembru 2026, huwa dovut sal-15 ta' Frar 2027. Ir-ritorni jsiru fuq il-Portal uffiċjali tal-Eco Contribution (eco-contribution.com), immexxi mill-MHRA f'isem l-Awtorità Maltija għat-Turiżmu.",
     sections: [
       {
         h2: "L-iskadenzi tar-ritorn",
-        paras: ["Kull ritorn jista' jsir biss wara li jintemm il-kwart tiegħu. Skadenza li taħbat f'tmiem il-ġimgħa jew btala pubblika timxi għall-jum tax-xogħol ta' wara f'Malta: għall-Q3 2026, it-Tnejn 16 ta' Novembru 2026."],
-        table: deadlineTable(["Q1", "Q2", "Q3", "Q4"], ["Kwart", "Soġġorni li jibdew", "Ritorn u ħlas sa"]),
+        paras: ["L-Awtorità Maltija għat-Turiżmu ppubblikat ir-regola ta' kull xahar mar-rati tal-2027. Hija bbażata fuq l-Abbozz ta' Liġi Nru 15 tal-2026, u perjodi differenti għadhom jistgħu jiġu stabbiliti b'regolamenti, għalhekk iċċekkja l-paġna tal-MTA qabel l-ewwel ritorn ta' xahar."],
+        table: deadlineTable(["Soġġorni li jibdew", "Ritorn u ħlas sa"], { oct: "Ottubru", dec: "Diċembru", jan: "Jannar", feb: "Frar", mar: "Marzu", apr: "April", may: "Mejju" }, ["Kull xahar wara dan", "L-aħħar jum tax-xahar ta' wara"]),
+      },
+      {
+        h2: "Penali għal ritorn tard",
+        paras: ["Għal ritorni dovuti mill-1 ta' Jannar 2027, ritorn tard jiswa €100 għall-ewwel xahar, €150 għat-tieni, €200 għat-tielet u jibqa' jiżdied, sa €2,250 għal kull ritorn. Jekk l-eco contribution dovuta għall-perjodu tkun inqas minn €250, il-penali ma taqbiżx €50. Il-ħlas tard huwa separat: imgħax ta' 0.6% għal kull xahar jew parti minn xahar fuq l-ammont mhux imħallas."],
       },
       {
         h2: "Fejn issir ir-ritorn",
@@ -323,12 +337,12 @@ const MT: Record<GuideSlug, Guide> = {
       },
       {
         h2: "X'jeħtieġ ir-ritorn",
-        list: ["Id-data tal-wasla u tat-tluq ta' kull soġġorn", "In-numru ta' adulti (18-il sena jew aktar) f'kull booking", "In-numru tal-liċenzja tal-MTA tal-proprjetà fejn qagħad kull mistieden"],
-        paras: ["Soġġorn jaqa' fil-kwart tad-data tal-wasla, anke jekk jintemm fil-kwart ta' wara. Ir-rata u l-limitu huma wkoll stabbiliti mid-data tal-wasla."],
+        list: ["Id-data tal-wasla u tat-tluq ta' kull soġġorn", "In-numru ta' adulti (18-il sena jew aktar) f'kull booking", "In-numru tal-liċenzja tal-MTA tal-proprjetà fejn qagħad kull mistieden", "It-totali tal-perjodu: iljieli-persuna, iljieli ta' mistednin taħt it-18, iljieli 'l fuq minn 10 għal kull persuna, iljieli taxxabbli u l-ammont dovut"],
+        paras: ["Soġġorn jidħol fir-ritorn tal-perjodu li jibda fih, anke jekk jintemm fil-perjodu ta' wara. L-iljieli ma jinqasmux, u d-data tal-wasla tistabbilixxi wkoll ir-rata u l-limitu (ħlief għal soġġorni ffatturati lil negozju sal-31 ta' Diċembru 2026)."],
       },
       {
         h2: "Ritorni nil",
-        paras: ["Jekk il-proprjetà ma kellha l-ebda booking qasir f'kwart, kienet mikrija fit-tul, jew kienet magħluqa, xorta trid tagħmel ritorn nil. Jekk xi iljieli fil-kwart kienu soġġorni qosra, iddikjara dawk il-bookings."],
+        paras: ["Jekk il-proprjetà ma kellha l-ebda booking qasir f'perjodu, kienet mikrija fit-tul, jew kienet magħluqa, xorta trid tagħmel ritorn nil. Jekk xi iljieli fil-perjodu kienu soġġorni qosra, iddikjara dawk il-bookings."],
       },
       {
         h2: "Il-ħlas",
@@ -338,26 +352,28 @@ const MT: Record<GuideSlug, Guide> = {
         h2: "Rekords u riċevuti li għandek iżżomm",
         list: [
           "Riċevuta fiskali għal kull mistieden li turi l-kontribuzzjoni ambjentali separata mill-prezz tal-akkomodazzjoni (mingħajr VAT jew kummissjoni).",
-          "Għal mistednin taħt it-18-il sena, rekord li ċċekkjajt l-età tagħhom. Il-mistednin jitqiesu ta' 18-il sena jew aktar sakemm ma turix mod ieħor. Iżżommx kopji tad-dokumenti tal-identità għal dan.",
-          "Għal mistieden li diġà ħallas f'proprjetà oħra f'Malta matul l-istess żjara, kopja ta' dik ir-riċevuta, għax il-limitu (€80 għal kull persuna mill-1 ta' Jannar 2027, €22.50 qabel) ikopri ż-żjara kollha.",
+          "Reġistru tal-etajiet tal-mistednin, bil-prova għal kull min għandu inqas minn 18-il sena, bħal passaport, karta tal-identità jew ċertifikat tat-twelid. L-MTA tista' titlob li tarah, u mingħajr prova mistieden jitqies ta' 18-il sena jew aktar. Dan inbidel bil-linji gwida tal-2027: dawk ta' qabel qalu li m'għandekx iżżomm kopji tal-ID. Tibgħatx dawn id-dokumenti mar-ritorn.",
+          "Għal check-ins sal-31 ta' Diċembru 2026 biss: jekk mistieden diġà ħallas f'proprjetà oħra matul l-istess żjara, kopja ta' dik ir-riċevuta. Mill-1 ta' Jannar 2027 kull proprjetà hija żjara separata, għalhekk il-limitu sħiħ japplika mill-ġdid u m'hemmx tnaqqis.",
+          "Għal student tal-Ingliż li huwa eżentat mill-1 ta' Jannar 2027 (joqgħod ma' familja ospitanti liċenzjata fid-dar tagħha, jew f'akkomodazzjoni tal-iskola għall-istudenti biss), il-konferma tal-iskola tar-reġistrazzjoni u tad-dati tal-kors.",
         ],
       },
     ],
     faq: [
-      { q: "Meta jrid isir ir-ritorn tal-eco contribution f'Malta?", a: "Kull kwart: sal-15 ta' Mejju (Q1), 15 ta' Awwissu (Q2), 15 ta' Novembru (Q3) u 15 ta' Frar (Q4). Skadenza f'tmiem il-ġimgħa jew btala timxi għall-jum tax-xogħol ta' wara." },
+      { q: "Meta jrid isir ir-ritorn tal-eco contribution f'Malta?", a: "Minn Jannar 2027, kull xahar: sal-aħħar jum tax-xahar ta' wara, għalhekk Jannar huwa dovut sat-28 ta' Frar 2027. L-aħħar ritorn ta' kull kwart, għal Ottubru sa Diċembru 2026, huwa dovut sal-15 ta' Frar 2027." },
       { q: "Fejn nagħmel ir-ritorn tal-eco contribution?", a: "Mill-Q3 2026, fuq il-Portal tal-Eco Contribution (eco-contribution.com). Ir-ritorni sal-Q2 2026 isiru mill-kanal eżistenti tal-MTCA." },
-      { q: "Irrid nagħmel ritorn jekk ma kellix bookings?", a: "Iva. Ritorn nil huwa meħtieġ għal kull kwart, anke mingħajr bookings qosra." },
-      { q: "F'liema kwart jaqa' soġġorn li jaqsam żewġ kwarti?", a: "Fil-kwart tad-data tal-wasla. Mistieden li jasal fid-29 ta' Settembru u jitlaq fl-4 ta' Ottubru jiġi ddikjarat fil-Q3." },
-      { q: "Eco Tax Pay jista' jagħmel ir-ritorn għalija?", a: "Għadu le. Eco Tax Pay jirreġistra kull soġġorn bid-dati, l-adulti u l-ammont, u jesportahom għall-kwart, biex iddaħħal jew ittella' ċ-ċifri fil-portal fi ftit minuti." },
+      { q: "Irrid nagħmel ritorn jekk ma kellix bookings?", a: "Iva. Ritorn nil huwa meħtieġ għal kull perjodu, anke mingħajr bookings qosra." },
+      { q: "F'liema ritorn jidħol soġġorn fuq xahrejn?", a: "Fir-ritorn tax-xahar li jibda fih. Mistieden li jasal fit-30 ta' Jannar u jitlaq fl-4 ta' Frar jiġi ddikjarat fir-ritorn ta' Jannar." },
+      { q: "X'inhi l-penali għal ritorn tard?", a: "Mill-1 ta' Jannar 2027, €100 għall-ewwel xahar, €150 għat-tieni, €200 għat-tielet u jibqa' jiżdied, sa €2,250 għal kull ritorn (sa €50 jekk ikun dovut inqas minn €250). Ammonti mhux imħallsa jġorru wkoll imgħax ta' 0.6% fix-xahar." },
+      { q: "Eco Tax Pay jista' jagħmel ir-ritorn għalija?", a: "Għadu le. Eco Tax Pay jirreġistra kull soġġorn bid-dati, l-adulti u l-ammont, u jesportahom għal kull xahar, biex iddaħħal jew ittella' ċ-ċifri fil-portal fi ftit minuti." },
     ],
-    cta: { title: "Agħmel ir-ritorn ta' kull kwart xogħol ta' ħames minuti.", body: "Eco Tax Pay jiġbor l-eco tax qabel il-wasla u jżomm id-dati, l-adulti u l-ammont ta' kull soġġorn lesti biex tesportahom għar-ritorn." },
+    cta: { title: "Agħmel ir-ritorn ta' kull xahar xogħol ta' ħames minuti.", body: "Eco Tax Pay jiġbor l-eco tax qabel il-wasla u jżomm id-dati, l-adulti u l-ammont ta' kull soġġorn lesti biex tesportahom għar-ritorn." },
   },
   "airbnb-eco-tax": {
     slug: "airbnb-eco-tax",
     title: "L-Eco Tax ta' Malta fuq Airbnb: Gwida għall-Hosts | Eco Tax Pay",
     desc: "Airbnb ma jiġborx l-eco contribution ta' Malta. Kif il-hosts fuq Airbnb jiġbruha: ir-rata, ir-regola tat-18, il-prezz tal-lejl, ir-riċevuti u l-ħlas.",
     h1: "L-eco tax ta' Malta fuq Airbnb: x'għandhom jagħmlu l-hosts",
-    lead: "Airbnb ma jiġborx il-kontribuzzjoni ambjentali ta' Malta: Malta mhix fil-lista ta' Airbnb tal-postijiet fejn jiġbor u jħallas it-taxxa għall-hosts. Bħala detentur tal-liċenzja, int tiġborha mingħand kull mistieden ta' 18-il sena jew aktar (€10 kull lejl mill-1 ta' Jannar 2027, sa €80 għal kull persuna kull żjara; €1.50, sa €22.50, għal check-ins sal-31 ta' Diċembru 2026) u tiddikjaraha kull kwart.",
+    lead: "Airbnb ma jiġborx il-kontribuzzjoni ambjentali ta' Malta: Malta mhix fil-lista ta' Airbnb tal-postijiet fejn jiġbor u jħallas it-taxxa għall-hosts. Bħala detentur tal-liċenzja, int tiġborha mingħand kull mistieden ta' 18-il sena jew aktar (€10 kull lejl mill-1 ta' Jannar 2027, sa €80 għal kull persuna kull żjara; €1.50, sa €22.50, għal check-ins sal-31 ta' Diċembru 2026) u tiddikjaraha kull xahar minn Jannar 2027.",
     sections: [
       {
         h2: "Airbnb jiġbor l-eco tax f'Malta?",
@@ -369,7 +385,7 @@ const MT: Record<GuideSlug, Guide> = {
       },
       {
         h2: "L-għadd tal-mistednin ta' Airbnb mhux l-għadd ta' 18+",
-        paras: ["Il-booking ta' Airbnb jgħidlek biss kemm ġejjin mistednin, u l-'adulti' tiegħu mhumiex l-istess bħar-regola ta' Malta ta' 18-il sena jew aktar. Staqsi lill-mistieden kemm minnhom għandhom 18-il sena jew aktar. Jekk xi ħadd għandu inqas minn 18, żomm rekord li ċċekkjajt l-età tiegħu (mingħajr ma żżomm kopja tal-ID)."],
+        paras: ["Il-booking ta' Airbnb jgħidlek biss kemm ġejjin mistednin, u l-'adulti' tiegħu mhumiex l-istess bħar-regola ta' Malta ta' 18-il sena jew aktar. Staqsi lill-mistieden kemm minnhom għandhom 18-il sena jew aktar. Jekk xi ħadd għandu inqas minn 18, niżżel l-età tiegħu u żomm il-prova, bħal passaport jew ID: mill-2027 l-MTA tista' titlob li taraha."],
       },
       {
         h2: "Kif tiġborha mingħand il-mistednin ta' Airbnb",
@@ -377,7 +393,7 @@ const MT: Record<GuideSlug, Guide> = {
           "Għid fil-listing li l-kontribuzzjoni ambjentali ta' Malta (€10 kull adult kull lejl mill-1 ta' Jannar 2027, massimu €80) titħallas separatament.",
           "Qabel il-wasla, ibgħat messaġġ lill-mistieden bl-ammont u mod kif iħallas: link tal-ħlas, bank transfer jew Revolut.",
           "Agħti riċevuta fiskali li turi l-kontribuzzjoni ambjentali fuq linja għaliha.",
-          "Irreġistra s-soġġorn (dati, adulti, ammont) għar-ritorn ta' kull kwart.",
+          "Irreġistra s-soġġorn (dati, adulti, ammont) għar-ritorn ta' kull xahar.",
         ],
       },
       {

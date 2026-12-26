@@ -95,6 +95,16 @@ async function main() {
   const kept = await listPayments(d);
   assert.equal(maltaRows(kept, await listProperties(d), "2026-10-01", "2026-12-31")[0].licence, "H/2");
 
+  // Malta returns: quarterly up to Q4 2026, monthly from January 2027.
+  const { periodRange, recentPeriods } = await import("../src/lib/maltaExport");
+  assert.deepEqual(recentPeriods("2026-12-26", 5), ["2026-Q4", "2026-Q3", "2026-Q2", "2026-Q1", "2025-Q4"]);
+  assert.deepEqual(recentPeriods("2027-02-10", 4), ["2027-02", "2027-01", "2026-Q4", "2026-Q3"]);
+  assert.deepEqual(recentPeriods("2028-01-01", 2), ["2028-01", "2027-12"]);
+  assert.deepEqual(periodRange("2026-Q4"), { from: "2026-10-01", to: "2026-12-31" });
+  assert.deepEqual(periodRange("2027-02"), { from: "2027-02-01", to: "2027-02-28" });
+  assert.deepEqual(periodRange("2028-02"), { from: "2028-02-01", to: "2028-02-29" });
+  assert.equal(periodRange("2027-13"), null);
+
   // The payments list: search ignores accents and case, each payment is in one group, pages stay in range.
   const { groupOf, matchesSearch, pageOf } = await import("../src/lib/paymentFilter");
   assert.ok(matchesSearch(kept[0], "zoe MULLER hotel"));

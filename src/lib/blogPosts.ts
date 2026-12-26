@@ -201,10 +201,10 @@ export const LAUNCH_POSTS: BlogPost[] = [
     title: "Is There a Tourist Tax in Malta? 2026 & 2027 | Eco Tax Pay",
     desc: "Yes. From 1 January 2027 Malta's eco contribution is €10 per adult per night in holiday rentals (cap €80) and €8 in hotels (cap €64). What hosts collect, with examples.",
     h1: "Is there a tourist tax in Malta? The eco contribution in 2026 and 2027",
-    lead: `Yes. Guests aged 18 or over staying in licensed accommodation in Malta and Gozo pay the eco contribution. For stays checking in from 1 January 2027 it is ${rate("mt-all", "apartment", 1)} per night in holiday rentals (up to €80 per person per stay) and ${rate("mt-all", "hotel", 1)} in hotels (up to €64); stays checking in up to 31 December 2026 pay ${rate("mt-all", "apartment", 0)} (up to €22.50). The host collects it and pays it over every quarter.`,
+    lead: `Yes. Guests aged 18 or over staying in licensed accommodation in Malta and Gozo pay the eco contribution. For stays checking in from 1 January 2027 it is ${rate("mt-all", "apartment", 1)} per night in holiday rentals (up to €80 per person per stay) and ${rate("mt-all", "hotel", 1)} in hotels (up to €64); stays checking in up to 31 December 2026 pay ${rate("mt-all", "apartment", 0)} (up to €22.50). The host collects it and, from January 2027, declares and pays it every month.`,
     topic: "Malta",
     published: "2026-12-14",
-    updated: "2026-12-23",
+    updated: "2026-12-26",
     regions: ["mt-all"],
     sections: [
       {
@@ -215,7 +215,7 @@ export const LAUNCH_POSTS: BlogPost[] = [
           `Check-ins up to 31 December 2026: ${rate("mt-all", "apartment", 0)} per night, capped at €22.50, for the whole stay.`,
           "Guests under 18 do not pay.",
           "The rate in force on the check-in date applies to the whole stay.",
-          "The licence holder collects it, files a quarterly return and pays it on the Eco Contribution Portal.",
+          "The licence holder collects it, files a return and pays it on the Eco Contribution Portal: every month from January 2027, by the last day of the following month.",
         ],
       },
       {
@@ -241,11 +241,11 @@ export const LAUNCH_POSTS: BlogPost[] = [
     faq: [
       { q: "Do you pay tourist tax in Malta?", a: `Yes. Adults aged 18 or over pay the eco contribution, collected by the accommodation: from 1 January 2027, ${rate("mt-all", "apartment", 1)} per night in holiday rentals and ${rate("mt-all", "hotel", 1)} in hotels, up to a maximum per stay.` },
       { q: "Is Malta's eco tax going up in 2027?", a: "Yes. From 1 January 2027 it is €10 per adult per night for holiday rentals (capped at €80 per stay) and €8 for hotels and other collective accommodation (capped at €64). Stays checking in up to 31 December 2026 keep the €1.50 rate." },
-      { q: "Who pays the eco contribution in Malta: host or guest?", a: "The guest pays it, but the licence holder is responsible for collecting it and paying it to the authorities each quarter." },
+      { q: "Who pays the eco contribution in Malta: host or guest?", a: "The guest pays it, but the licence holder is responsible for collecting it and paying it to the authorities, every month from January 2027." },
     ],
     cta: {
       title: "Malta host? Make the eco contribution the easy part of every stay.",
-      body: `Eco Tax Pay applies the right rate, the 18+ rule and the cap to every booking, gets it paid before arrival and keeps each stay's dates, adults and amount ready for your quarterly return. ${peace}`,
+      body: `Eco Tax Pay applies the right rate, the 18+ rule and the cap to every booking, gets it paid before arrival and keeps each stay's dates, adults and amount ready for your monthly return. ${peace}`,
     },
   },
   {

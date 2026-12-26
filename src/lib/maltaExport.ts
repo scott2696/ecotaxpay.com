@@ -1,15 +1,21 @@
-// Malta eco contribution export: one row per Malta stay in a quarter, with the details the official
+// Malta eco contribution export: one row per Malta stay in a return period, with the details the official
 // Eco Contribution Portal asks for (check-in, check-out, adults aged 18+, MTA licence number).
-// Rules (eco-contribution.com/how-it-works, MTA guidelines 2026): a stay belongs to the quarter of its
-// check-in date; rate and cap are set by the check-in date; nil returns are still due.
+// Rules (MTA guidelines 2027, checked 26 Dec 2026): returns are quarterly up to Q4 2026 and monthly from
+// January 2027; a stay belongs to the period it starts in; the check-in date sets the rate and cap; nil
+// returns are still due.
 import { seasonsInForce } from "./explain";
 import type { PaymentRecord, Property } from "./store";
 import { findRegion } from "./taxRules";
 
 export const MALTA_REGION_ID = "mt-all";
 
-/** "2026-Q3" → { from: "2026-07-01", to: "2026-09-30" }. */
-export function quarterRange(q: string): { from: string; to: string } | null {
+/** First month with a monthly return. */
+const MONTHLY_FROM = "2027-01";
+
+/** "2026-Q3" → { from: "2026-07-01", to: "2026-09-30" }; "2027-02" → { from: "2027-02-01", to: "2027-02-28" }. */
+export function periodRange(q: string): { from: string; to: string } | null {
+  const month = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(q);
+  if (month) return { from: `${q}-01`, to: new Date(Date.UTC(+month[1], +month[2], 0)).toISOString().slice(0, 10) };
   const m = /^(\d{4})-Q([1-4])$/.exec(q);
   if (!m) return null;
   const y = m[1];
@@ -19,15 +25,18 @@ export function quarterRange(q: string): { from: string; to: string } | null {
   return { from: `${y}-${start}`, to: `${y}-${end}` };
 }
 
-/** The current quarter and the ones before it, newest first: ["2026-Q4", "2026-Q3", …]. */
-export function recentQuarters(today: string, count = 4): string[] {
+/** The current return period and the ones before it, newest first: ["2027-02", "2027-01", "2026-Q4", …]. */
+export function recentPeriods(today: string, count = 6): string[] {
   let y = +today.slice(0, 4);
-  let q = Math.floor((+today.slice(5, 7) - 1) / 3) + 1;
+  let m = +today.slice(5, 7);
   const out: string[] = [];
-  for (let i = 0; i < count; i++) {
-    out.push(`${y}-Q${q}`);
-    q--;
-    if (q === 0) { q = 4; y--; }
+  while (out.length < count) {
+    const month = `${y}-${String(m).padStart(2, "0")}`;
+    const monthly = month >= MONTHLY_FROM;
+    const quarter = Math.ceil(m / 3);
+    out.push(monthly ? month : `${y}-Q${quarter}`);
+    m = monthly ? m - 1 : (quarter - 1) * 3; // the last month of the period before
+    if (m === 0) { m = 12; y--; }
   }
   return out;
 }
@@ -69,6 +78,10 @@ export function maltaRows(payments: PaymentRecord[], properties: Property[], fro
         adults: p.quote.taxableGuests,
         under18,
         chargeableNights: chargeableNights(p, rateAtCheckIn(p, prop)),
+        // The return also asks for these totals.
+        personNights: (p.quote.adults + p.quote.childAges.length) * p.quote.nights,
+        under18Nights: under18 * p.quote.nights,
+        nightsOver10: (p.quote.adults + p.quote.childAges.length) * Math.max(0, p.quote.nights - 10),
         eco: p.quote.taxCents,
         collected: p.status === "paid" || p.status === "paid_offline",
         receipt: p.receiptNumber ?? "",
