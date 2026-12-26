@@ -182,6 +182,8 @@ export type PaymentRecord = {
   bookingRef?: string;
   propertyId?: string;
   propertyName?: string;
+  /** Set when the property is deleted, so past stays still export with its licence number and rate. */
+  deletedProperty?: Pick<Property, "licenceNumber" | "extraLicences" | "accommodationTypeId">;
   documents?: GuestDocument[];
   /** The guest's proof of payment (bank-transfer confirmation, screenshot or PDF), for the host to match. */
   proofs?: GuestDocument[];
@@ -345,6 +347,11 @@ export async function deleteProperty(id: string, hostId: string): Promise<boolea
   return withLock(async () => {
     const db = await load();
     const before = db.properties?.length ?? 0;
+    const gone = db.properties?.find((p) => p.id === id && p.hostId === hostId);
+    if (gone) {
+      const { licenceNumber, extraLicences, accommodationTypeId } = gone;
+      for (const p of db.payments) if (p.propertyId === id) p.deletedProperty = { licenceNumber, extraLicences, accommodationTypeId };
+    }
     db.properties = (db.properties ?? []).filter((p) => !(p.id === id && p.hostId === hostId));
     if (db.properties.length === before) return false;
     await save(db);

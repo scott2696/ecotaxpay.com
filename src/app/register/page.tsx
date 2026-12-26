@@ -26,7 +26,7 @@ export default async function Register({ searchParams }: { searchParams: Promise
   const manager = { ...(await visitorManagerPrice(locale)), min: MANAGER_PLAN.min, max: MANAGER_PLAN.max };
   const schema = graph(siteSchema(), pageSchema("WebPage", "/register", t("auth.registerTitle"), t("auth.registerSub"), locale));
   return (
-    <AuthShell schema={schema} title={t("auth.registerTitle")} subtitle={subtitle}>
+    <AuthShell schema={schema} title={t(plan === MANAGER_PLAN.id ? "auth.registerManager" : "auth.registerTitle")} subtitle={subtitle}>
       <AuthForm mode="register" plans={plans} initialPlan={plan} from={from} manager={manager} trialDays={trialDaysFor(from)} />
     </AuthShell>
   );

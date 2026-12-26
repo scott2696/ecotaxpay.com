@@ -13,6 +13,9 @@ import Icon from "@/components/Icon";
 
 
 
+/** Bookings shown before "Show more". */
+const FIRST = 12;
+
 /** Upcoming stays from connected Airbnb / Booking.com calendars, matched to payment links already created. */
 export default async function UpcomingGuests({
   calendar,
@@ -124,11 +127,22 @@ export default async function UpcomingGuests({
         </div>
       </div>
 
-      {calendar.errors.map((e) => (
-        <p key={`${e.propertyName}${e.source}`} className="note note-danger mx-5 mb-3">
-          {t("upcoming.calError", { platform: platformName(e.source), name: e.propertyName })} {calendarErrorText(e.error, t)}
-        </p>
-      ))}
+      {(() => {
+        const notes = calendar.errors.map((e) => (
+          <p key={`${e.propertyName}${e.source}`} className="note note-danger mx-5 mb-3">
+            {t("upcoming.calError", { platform: platformName(e.source), name: e.propertyName })} {calendarErrorText(e.error, t)}
+          </p>
+        ));
+        if (notes.length < 3) return notes;
+        return (
+          <details className="group mb-3">
+            <summary className="note note-danger mx-5 cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+              {t("upcoming.calErrors", { count: notes.length })} <Icon name="chevronDown" size={15} className="shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="mt-3">{notes}</div>
+          </details>
+        );
+      })()}
 
       {apartments.length > 1 && (
         <nav className="flex gap-1.5 overflow-x-auto border-t border-[var(--line)] px-5 py-3 text-sm [scrollbar-width:none]" aria-label={t("upcoming.whichApartments")}>
@@ -179,8 +193,8 @@ export default async function UpcomingGuests({
           {view === "all" ? t("upcoming.none") : t("upcoming.noneInPeriod")}
         </div>
       ) : (
-        <ul className="divide-y divide-[var(--line)]">
-          {stays.map((s) => {
+        (() => {
+          const row = (s: (typeof stays)[number]) => {
             const link = linkFor(s.propertyId, s.checkIn);
             const paid = link && (link.status === "paid" || link.status === "paid_offline");
             const key = bookingKey(s);
@@ -262,8 +276,20 @@ export default async function UpcomingGuests({
                 </div>
               </li>
             );
-          })}
-        </ul>
+          };
+          const rest = stays.slice(FIRST);
+          return (
+            <>
+              <ul className="divide-y divide-[var(--line)]">{stays.slice(0, FIRST).map(row)}</ul>
+              {rest.length > 0 && (
+                <details className="group border-t border-[var(--line)]">
+                  <summary className="cursor-pointer list-none px-5 py-3 text-center text-sm font-medium hover:bg-white/[0.03] group-open:hidden [&::-webkit-details-marker]:hidden">{t("upcoming.more", { count: rest.length })}</summary>
+                  <ul className="divide-y divide-[var(--line)]">{rest.map(row)}</ul>
+                </details>
+              )}
+            </>
+          );
+        })()
       )}
       {removed.length > 0 && (
         <details className="group border-t border-[var(--line)] px-5 py-3 text-sm">

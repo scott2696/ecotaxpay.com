@@ -21,6 +21,8 @@ import ApartmentFilter from "./ApartmentFilter";
 import StayRangeFilter from "./StayRangeFilter";
 import { afterPlanPayment } from "@/lib/billing";
 import ManagerPlan from "./ManagerPlan";
+import { groupOf, matchesSearch, pageOf, PAYMENT_GROUPS, type PaymentGroup } from "@/lib/paymentFilter";
+import PaymentSearch from "./PaymentSearch";
 import { inOrder, ownProperties, withRooms } from "@/lib/rooms";
 import UpcomingGuests from "./UpcomingGuests";
 import ChooseFirst from "./connect/ChooseFirst";
@@ -47,7 +49,7 @@ const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
 /** Last day of a YYYY-MM month as YYYY-MM-DD. */
 const monthEnd = (m: string) => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)).toISOString().slice(0, 10);
 
-export default async function Host({ searchParams }: { searchParams: Promise<{ apartment?: string; month?: string; from?: string; to?: string; view?: string; at?: string; apt?: string; platform?: string; stays?: string; planChanged?: string; badCount?: string; planFailed?: string; planStale?: string; payNeeded?: string }> }) {
+export default async function Host({ searchParams }: { searchParams: Promise<{ apartment?: string; month?: string; from?: string; to?: string; view?: string; at?: string; apt?: string; platform?: string; stays?: string; q?: string; status?: string; page?: string; planChanged?: string; badCount?: string; planFailed?: string; planStale?: string; payNeeded?: string }> }) {
   const sp = await searchParams;
   const { apartment = "", month } = sp;
   // Stay range for the accountant: guests whose check-in falls between these months (inclusive).
@@ -65,6 +67,16 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
   const toDate = to ? monthEnd(to) : "";
   const inRange = (p: (typeof payments)[number]) => (!fromDate || stayDate(p) >= fromDate) && (!toDate || stayDate(p) <= toDate);
   const shown = payments.filter(inRange);
+  // The list itself: search, status and pages (a busy manager has hundreds of guests).
+  const q = (sp.q ?? "").trim().slice(0, 80);
+  const status = PAYMENT_GROUPS.find((g) => g === sp.status) ?? "";
+  const found = shown.filter((p) => (!status || groupOf(p) === status) && (!q || matchesSearch(p, q)));
+  const list = pageOf(found, Number(sp.page));
+  const count = (g: PaymentGroup) => payments.filter((p) => groupOf(p) === g).length;
+  const listHref = (patch: Record<string, string>) => {
+    const next = new URLSearchParams(Object.entries({ apartment: selected ? apartment : "", from, to, q, status, ...patch }).filter(([, v]) => v));
+    return `/host${next.size ? `?${next}` : ""}#payments`;
+  };
   const hasCalendar = (p: (typeof everyProperty)[number]) => Object.values(p.calendars ?? {}).some(Boolean);
   const connected = properties.some(hasCalendar);
   // Calendars are always read for every property: bookings are remembered for the whole account.
@@ -102,11 +114,21 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
     }
   // Totals for the period shown (paid stays only for money; everything for the guest count).
   const rangePaid = shown.filter((p) => p.status === "paid" || p.status === "paid_offline");
-  const rangeTax = (() => {
+  const taxOf = (rows: typeof payments) => {
     const m = new Map<string, number>();
-    for (const p of rangePaid) m.set(p.quote.currency, (m.get(p.quote.currency) ?? 0) + p.quote.taxCents);
+    for (const p of rows) if (groupOf(p) === "paid") m.set(p.quote.currency, (m.get(p.quote.currency) ?? 0) + p.quote.taxCents);
     return [...m].map(([cur, v]) => fm(v, cur)).join(" + ") || fm(0);
-  })();
+  };
+  const rangeTax = taxOf(rangePaid);
+  // Each property (with its rooms) for the dates chosen: what a manager passes on to each owner.
+  const own = ownProperties(everyProperty);
+  const byProperty = selected || own.length < 2 ? [] : [
+    ...own.map((p) => {
+      const inside = new Set(withRooms(p.id, everyProperty).map((r) => r.id));
+      return { id: p.id, name: p.name, rows: shown.filter((x) => x.propertyId && inside.has(x.propertyId)) };
+    }),
+    { id: "", name: t("byprop.other"), rows: shown.filter((x) => !x.propertyId || !ids.has(x.propertyId)) },
+  ].filter((r) => r.id || r.rows.length);
   const exportHref = `/api/host/export?${new URLSearchParams({
     ...(fromDate ? { from: fromDate } : {}),
     ...(toDate ? { to: toDate } : {}),
@@ -184,7 +206,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
       </>
     ),
     actions: (
-                  <div className="flex items-center justify-end gap-1.5 max-md:flex-wrap max-md:justify-start">
+                  <div className="flex flex-wrap items-center justify-end gap-1.5 max-xl:justify-start">
                   {p.receiptNumber ? (
                     <>
                       <a href={`/api/receipt/${p.id}`} target="_blank" className="btn btn-secondary btn-sm">
@@ -223,8 +245,8 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                           <Icon name="edit" size={14} />
                         </a>
                       )}
-                      <span className="md:hidden"><CopyLink path={`/p/${p.id}`} /></span>
-                      <span className="max-md:hidden"><CopyLink path={`/p/${p.id}`} compact /></span>
+                      <span className="xl:hidden"><CopyLink path={`/p/${p.id}`} /></span>
+                      <span className="max-xl:hidden"><CopyLink path={`/p/${p.id}`} compact /></span>
                       {/* Cash / card at check-in: confirm straight away. Transfers and apps: ask to check the bank first. */}
                       {paysOnArrival(p.paidVia) ? (
                         <form action={markPaidOffline.bind(null, p.id)}>
@@ -233,11 +255,11 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                           </button>
                         </form>
                       ) : (
-                        <details className="group relative">
+                        <details className="group open:w-full">
                           <summary className={`btn btn-sm list-none [&::-webkit-details-marker]:hidden ${p.reportedPaidAt ? "btn-primary" : "btn-secondary"}`}>
                             <Icon name="check" size={14} /> {t(p.reportedPaidAt ? "dash.confirmReceived" : "dash.markCash")}
                           </summary>
-                          <div className="dialog absolute end-0 z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] whitespace-normal p-4 text-start text-sm">
+                          <div className="dialog ms-auto mt-2 w-80 max-w-full whitespace-normal p-4 text-start text-sm">
                             <p className="font-medium">{t("dash.checkBankTitle", { amount: fm(p.quote.totalCents, p.quote.currency), name: p.guestName || p.guestEmail || "—" })}</p>
                             <p className="mt-1.5 text-[var(--muted)]">{t("dash.checkBankText", { ref: paymentReference(p) })}</p>
                             <form action={markPaidOffline.bind(null, p.id)} className="mt-3">
@@ -340,7 +362,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
           />
         ) : null}
         {properties.length ? (
-          <Link href="/host/properties/new?then=calendars" className="btn btn-quiet btn-sm mt-3 border border-dashed border-[var(--line-strong)]">
+          <Link href="/host/properties/new?then=calendars" className="btn btn-quiet btn-sm mt-3 border border-dashed border-[var(--line-strong)] h-auto min-h-8 max-w-full whitespace-normal py-1.5 text-start">
             <Icon name="plus" size={14} /> {t("connect.addApartment")}
           </Link>
         ) : (
@@ -387,10 +409,10 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
       {!selected && <ManagerPlan host={host} used={ownProperties(everyProperty).length} back="dashboard" result={sp} />}
 
       <div className="stagger mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        <Stat icon="check" label={t("dash.stat.paid")} value={String(paid.length)} />
-        <Stat icon="clock" label={t("dash.stat.awaiting")} value={String(payments.length - paid.length)} />
+        <Stat icon="check" label={t("dash.stat.paid")} value={String(paid.length)} href={listHref({ status: "paid", q: "", from: "", to: "" })} />
+        <Stat icon="clock" label={t("dash.stat.awaiting")} value={String(count("waiting"))} href={listHref({ status: "waiting", q: "", from: "", to: "" })} />
         <Stat icon="coins" label={t("dash.stat.tax")} value={taxTotal} />
-        <Stat icon="clock" label={t("dash.stat.toConfirm")} value={String(payments.filter((x) => x.status === "pending" && x.reportedPaidAt).length)} />
+        <Stat icon="clock" label={t("dash.stat.toConfirm")} value={String(count("confirm"))} href={listHref({ status: "confirm", q: "", from: "", to: "" })} />
       </div>
 
       <div className="mb-10 grid grid-cols-1 gap-6 xl:grid-cols-3">
@@ -405,7 +427,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
               month={month}
               view={sp.view}
               at={sp.at}
-              keep={{ ...(apartment ? { apartment } : {}), ...(from ? { from } : {}), ...(to ? { to } : {}) }}
+              keep={{ ...(apartment ? { apartment } : {}), ...(from ? { from } : {}), ...(to ? { to } : {}), ...(q ? { q } : {}), ...(status ? { status } : {}) }}
               apartments={properties.filter((p) => Object.values(p.calendars ?? {}).some(Boolean)).map((p) => ({ id: p.id, name: p.name }))}
               only={sp.stays}
             />
@@ -415,7 +437,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
         </div>
         <aside className="min-w-0 space-y-6">
           {methodsCard}
-          <details className="panel panel-pad group" open={payments.some((x) => x.status === "pending" && x.reportedPaidAt)}>
+          <details className="panel panel-pad group" open={!paid.length && count("confirm") > 0}>
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
               <span className="flex items-center gap-2 font-semibold"><Icon name="bank" size={16} /> {t("howPaid.title")}</span>
               <Icon name="chevronDown" size={16} className="text-[var(--muted)] transition-transform group-open:rotate-180" />
@@ -447,7 +469,48 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
       </div>
       <div className="panel mb-4 px-4 py-3">
         <StayRangeFilter months={rangeMonths} from={from} to={to} />
+        <div className="mt-3 border-t border-[var(--line)] pt-3">
+          <PaymentSearch
+            q={q}
+            status={status}
+            statuses={PAYMENT_GROUPS.map((g) => ({ value: g, label: t(({ confirm: "dash.stat.toConfirm", waiting: "dash.stat.awaiting", paid: "dash.stat.paid", refunded: "status.refunded" } as const)[g]) }))}
+          />
+        </div>
       </div>
+      {byProperty.length > 0 && (
+        <details className="panel group mb-4 text-sm">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+            <span>
+              <span className="block font-medium">{t("byprop.title")}</span>
+              <span className="mt-0.5 block text-xs text-[var(--muted)]">{t("byprop.hint")}</span>
+            </span>
+            <Icon name="chevronDown" size={16} className="shrink-0 text-[var(--muted)] transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="max-h-[34rem] overflow-auto border-t border-[var(--line)]">
+            <table className="table-pro">
+              <thead>
+                <tr>{[t("receipt.property"), t("dash.stat.paid"), t("dash.stat.awaiting"), t("dash.stat.toConfirm"), t("dash.stat.tax"), ""].map((h, i) => <th key={i}>{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {byProperty.map((r) => {
+                  const n = (g: PaymentGroup) => r.rows.filter((x) => groupOf(x) === g).length;
+                  const dates = { ...(fromDate ? { from: fromDate } : {}), ...(toDate ? { to: toDate } : {}) };
+                  return (
+                    <tr key={r.id || "other"}>
+                      <td className="min-w-40 font-medium">{r.id ? <Link href={listHref({ apartment: r.id, q: "", status: "" }).replace("#payments", "")} className="hover:underline">{r.name}</Link> : r.name}</td>
+                      <td className="tabular-nums">{n("paid")}</td>
+                      <td className="tabular-nums">{n("waiting")}</td>
+                      <td className="tabular-nums">{n("confirm")}</td>
+                      <td className="whitespace-nowrap font-semibold tabular-nums">{taxOf(r.rows)}</td>
+                      <td className="text-end">{r.id && <a href={`/api/host/export?${new URLSearchParams({ apartment: r.id, ...dates })}`} className="btn btn-quiet btn-sm" aria-label={`${t("dash.export")}: ${r.name}`}><Icon name="download" size={14} /> CSV</a>}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      )}
       {(from || to) && (
         <div className="note mb-4 flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-x-5 gap-y-1">
@@ -496,9 +559,9 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
         );
       })()}
       {/* Phones: one card per transaction (every field visible). Wider screens: the table. */}
-      <section className="space-y-3 md:hidden">
-        {shown.length === 0 && <p className="panel px-4 py-10 text-center text-sm text-[var(--muted)]">{from || to ? t("range.none") : selected ? t("dash.noGuestsFor", { name: selected.name }) : t("dash.noLinks")}</p>}
-        {shown.map((p) => {
+      <section className="space-y-3 xl:hidden">
+        {list.rows.length === 0 && <p className="panel px-4 py-10 text-center text-sm text-[var(--muted)]">{q || status ? t("find.none") : from || to ? t("range.none") : selected ? t("dash.noGuestsFor", { name: selected.name }) : t("dash.noLinks")}</p>}
+        {list.rows.map((p) => {
           const c = rowCells(p);
           return (
             <article key={p.id} className="panel p-4 text-sm">
@@ -516,8 +579,8 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
           );
         })}
       </section>
-      <section className="panel hidden overflow-x-auto md:block">
-        <table className="table-pro min-w-[760px]">
+      <section className="panel hidden overflow-x-auto xl:block">
+        <table className="table-pro min-w-[760px] [&_td]:px-2.5 [&_th]:px-2.5">
           <thead>
             <tr>
               {[t("dash.col.guest"), t("dash.col.stay"), t("receipt.guests"), t("dash.col.total"), t("dash.col.status"), ""].map((h, i) => (
@@ -526,10 +589,10 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
             </tr>
           </thead>
           <tbody>
-            {shown.length === 0 && (
-              <tr><td colSpan={6} className="py-12 text-center text-[var(--muted)]">{from || to ? t("range.none") : selected ? t("dash.noGuestsFor", { name: selected.name }) : t("dash.noLinks")}</td></tr>
+            {list.rows.length === 0 && (
+              <tr><td colSpan={6} className="py-12 text-center text-[var(--muted)]">{q || status ? t("find.none") : from || to ? t("range.none") : selected ? t("dash.noGuestsFor", { name: selected.name }) : t("dash.noLinks")}</td></tr>
             )}
-            {shown.map((p) => {
+            {list.rows.map((p) => {
               const c = rowCells(p);
               return (
                 <tr key={p.id}>
@@ -538,20 +601,29 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                   <td className="whitespace-nowrap">{c.guests}</td>
                   <td className="font-semibold tabular-nums">{c.total}</td>
                   <td>{c.status}</td>
-                  <td className="text-end whitespace-nowrap">{c.actions}</td>
+                  <td className="min-w-36 text-end">{c.actions}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </section>
+      {list.pages > 1 && (
+        <nav aria-label={t("page.nav")} className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+          <span className="text-[var(--muted)]">{t("page.range", { from: list.from, to: list.to, total: found.length })}</span>
+          <span className="flex gap-2">
+            {list.page > 1 && <Link href={listHref({ page: String(list.page - 1) })} className="btn btn-secondary btn-sm"><Icon name="chevronLeft" size={14} /> {t("page.prev")}</Link>}
+            {list.page < list.pages && <Link href={listHref({ page: String(list.page + 1) })} className="btn btn-secondary btn-sm">{t("page.next")} <Icon name="chevronRight" size={14} /></Link>}
+          </span>
+        </nav>
+      )}
     </PageBody>
   );
 }
 
-function Stat({ label, value, icon }: { label: string; value: string; icon: IconName }) {
-  return (
-    <div className="kpi min-w-0">
+function Stat({ label, value, icon, href }: { label: string; value: string; icon: IconName; href?: string }) {
+  const card = (
+    <div className="kpi h-full min-w-0">
       <div className="flex items-center justify-between gap-2">
         <div className="truncate text-xs font-medium text-[var(--muted)] sm:text-[0.8125rem]">{label}</div>
         <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--line)] bg-white/[0.03] text-[var(--muted)]">
@@ -561,4 +633,6 @@ function Stat({ label, value, icon }: { label: string; value: string; icon: Icon
       <div className="kpi-value mt-3 truncate">{value}</div>
     </div>
   );
+  // Opens the list of exactly those payments.
+  return href ? <Link href={href} className="block min-w-0 rounded-[var(--r-xl)] transition hover:brightness-125">{card}</Link> : card;
 }

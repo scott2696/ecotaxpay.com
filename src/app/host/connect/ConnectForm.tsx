@@ -11,6 +11,7 @@ import PlatformPicker from "./PlatformPicker";
 import { apiFetch, errorText } from "@/lib/api";
 
 type Apt = { id: string; name: string; calendars: Record<string, string> };
+const MANY = 4;
 type Check = { ok: true; upcoming: number } | { ok: false; error: CalendarError };
 
 
@@ -29,10 +30,14 @@ export default function ConnectForm({ apartments, focus }: { apartments: Apt[]; 
     ),
   );
   const [results, setResults] = useState<Record<string, Record<string, Check>>>({});
+  const [saved, setSaved] = useState<Record<string, Record<string, string>>>(Object.fromEntries(apartments.map((a) => [a.id, Object.fromEntries(Object.entries(a.calendars).filter(([, v]) => v))])));
   const router = useRouter();
   // Once calendars are set up the section stays small: a one-line summary per apartment, "Edit" to open.
   // Stay small as soon as ANY apartment is connected: apartments without a calendar just say so (it's optional).
   const [collapsed, setCollapsed] = useState(!focus && apartments.some((a) => Object.values(a.calendars).some(Boolean)));
+  // Many properties: edit one at a time, and list only the connected ones.
+  const many = apartments.length > MANY;
+  const [editing, setEditing] = useState(focus?.apt ?? apartments[0]?.id ?? "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -55,7 +60,12 @@ export default function ConnectForm({ apartments, focus }: { apartments: Apt[]; 
     setError(null);
     setResults({});
     try {
-      const calendars = Object.fromEntries(Object.entries(links).map(([apt, rows]) => [apt, Object.fromEntries(rows.filter(([, v]) => v.trim()))]));
+      // Only what changed is saved and tested (everything, if nothing did: a re-check).
+      const filled = (rows: [string, string][]) => Object.fromEntries(rows.map(([id, v]) => [id, v.trim()]).filter(([, v]) => v));
+      const same = (a: Record<string, string>, b: Record<string, string>) => Object.keys(a).length === Object.keys(b).length && Object.entries(a).every(([k, v]) => b[k] === v);
+      const all = Object.entries(links).map(([apt, rows]) => [apt, filled(rows)] as const);
+      const changed = all.filter(([apt, now]) => !same(now, saved[apt] ?? {}));
+      const calendars = Object.fromEntries(changed.length ? changed : many ? all.filter(([apt]) => apt === editing) : all);
       const res = await apiFetch("/api/host/calendars", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -64,6 +74,7 @@ export default function ConnectForm({ apartments, focus }: { apartments: Apt[]; 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setResults(data.results);
+      setSaved({ ...saved, ...calendars });
       // Saved: fold the section back to its summary and refresh the bookings below.
       setCollapsed(true);
       router.refresh();
@@ -79,7 +90,8 @@ export default function ConnectForm({ apartments, focus }: { apartments: Apt[]; 
   if (collapsed)
     return (
       <div className="space-y-2">
-        {apartments.map((a) => {
+        <div className={many ? "max-h-96 space-y-2 overflow-y-auto" : "space-y-2"}>
+        {apartments.filter((a) => !many || links[a.id].some(([, v]) => v.trim())).map((a) => {
           const rows = links[a.id].filter(([, v]) => v.trim());
           return (
             <div key={a.id} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-[var(--r-md)] border border-[var(--line)] bg-white/[0.02] px-4 py-3 text-sm">
@@ -98,6 +110,8 @@ export default function ConnectForm({ apartments, focus }: { apartments: Apt[]; 
             </div>
           );
         })}
+        </div>
+        {many && <p className="text-xs text-[var(--muted)]">{t("connect.without", { count: apartments.filter((a) => !links[a.id].some(([, v]) => v.trim())).length })}</p>}
         {Object.keys(results).length > 0 && <p className="text-xs text-emerald-300">✓ {t("connect.savedSynced")}</p>}
         <button type="button" onClick={() => setCollapsed(false)} className="btn btn-secondary btn-sm">
           {t("connect.editCalendars")}
@@ -107,7 +121,15 @@ export default function ConnectForm({ apartments, focus }: { apartments: Apt[]; 
 
   return (
     <form onSubmit={sync} className="space-y-4">
-      {apartments.map((a) => {
+      {many && (
+        <label className="block">
+          <span className="label">{t("connect.choose")}</span>
+          <select className="input" value={editing} onChange={(e) => setEditing(e.target.value)}>
+            {apartments.map((a) => <option key={a.id} value={a.id}>{links[a.id].some(([, v]) => v.trim()) ? "✓ " : ""}{a.name}</option>)}
+          </select>
+        </label>
+      )}
+      {apartments.filter((a) => !many || a.id === editing).map((a) => {
         const used = new Set(links[a.id].map(([id]) => id));
         return (
           <section key={a.id} className="panel-inset p-4 sm:p-5">

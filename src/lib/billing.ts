@@ -351,7 +351,9 @@ export async function recordSubscriptionPayment(invoice: Stripe.Invoice) {
   const customerId = typeof invoice.customer === "string" ? invoice.customer : invoice.customer?.id;
   const host = customerId ? await getHostBy((h) => h.subscription.stripeCustomerId === customerId) : null;
   if (!host) return;
-  const first = invoice.billing_reason === "subscription_create";
+  // The first money from this host: at sign-up, or (after a free trial, whose own invoice is €0) the first renewal.
+  const earlier = customerId ? await stripe()?.invoices.list({ customer: customerId, status: "paid", created: { lt: invoice.created }, limit: 100 }) : null;
+  const first = !earlier?.data.some((i) => i.amount_paid > 0 && i.id !== invoice.id);
   const upgrade = invoice.billing_reason === "subscription_update";
   const paid = formatAmount(invoice.amount_paid, invoice.currency);
   await alertOwner({

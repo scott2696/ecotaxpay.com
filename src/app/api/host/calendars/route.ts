@@ -44,8 +44,9 @@ export async function POST(req: Request) {
     const property = (await getProperty(id))!;
     await saveProperty({ ...property, calendars: links });
     results[id] = {};
-    for (const [src, url] of Object.entries(links)) results[id][src] = await testCalendar(src, url!);
   }
+  // Test them side by side: one slow platform doesn't hold up the others.
+  await Promise.all(updates.flatMap(({ id, links }) => Object.entries(links).map(async ([src, url]) => { results[id][src] = await testCalendar(src, url!); })));
   revalidateTag(CALENDAR_CACHE_TAG);
   // Saved: read every calendar live and store the bookings, so they show (and stay) straight away.
   await syncNow(host).catch(() => undefined);

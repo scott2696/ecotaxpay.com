@@ -86,6 +86,23 @@ async function main() {
   // A room whose property is gone, or that points at itself or another room, counts as a property.
   assert.equal(ownProperties([{ id: "a", roomOf: "gone" }, { id: "b", roomOf: "b" }, { id: "c", roomOf: "a" }]).length, 3);
 
+  // Deleting a property keeps its licence number and type on its past stays (tax exports).
+  const { createPayment, deleteProperty, listPayments } = await import("../src/lib/store");
+  const quote = { regionId: "mt-all", checkIn: "2026-11-01", childAges: [], lines: [] } as never;
+  await createPayment({ hostId: d, guestName: "Zoë Müller", guestEmail: "z@example.com", propertyId: hotel.id, propertyName: "Hotel", quote });
+  const { maltaRows } = await import("../src/lib/maltaExport");
+  await deleteProperty(hotel.id, d);
+  const kept = await listPayments(d);
+  assert.equal(maltaRows(kept, await listProperties(d), "2026-10-01", "2026-12-31")[0].licence, "H/2");
+
+  // The payments list: search ignores accents and case, each payment is in one group, pages stay in range.
+  const { groupOf, matchesSearch, pageOf } = await import("../src/lib/paymentFilter");
+  assert.ok(matchesSearch(kept[0], "zoe MULLER hotel"));
+  assert.ok(!matchesSearch(kept[0], "zoe smith"));
+  assert.deepEqual([{ status: "pending" }, { status: "pending", reportedPaidAt: "x" }, { status: "paid_offline" }, { status: "refunded", reportedPaidAt: "x" }].map((p) => groupOf(p as never)), ["waiting", "confirm", "paid", "refunded"]);
+  const sixty = Array.from({ length: 60 }, (_, i) => i);
+  assert.deepEqual([pageOf(sixty, 3).rows.length, pageOf(sixty, 99).page, pageOf(sixty, NaN).page, pageOf([], 1).from], [10, 3, 1, 0]);
+
   console.log("✓ plan and property limit tests passed");
 }
 main().catch((e) => { console.error(e); process.exit(1); });

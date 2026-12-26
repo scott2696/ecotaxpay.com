@@ -12,6 +12,7 @@ export default function ApartmentFilter({ apartments, value, total }: { apartmen
 
   function change(id: string) {
     const next = new URLSearchParams(params);
+    next.delete("page");
     if (id) next.set("apartment", id);
     else next.delete("apartment");
     router.push(next.size ? `${pathname}?${next}` : pathname, { scroll: false });

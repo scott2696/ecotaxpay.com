@@ -121,7 +121,26 @@ export function toStays(events: VEvent[], source: Source, property: Pick<Propert
 
 export const CALENDAR_CACHE_TAG = "calendars";
 
+// A calendar that failed isn't asked again on every page load (that made the dashboard slow): only
+// after a few minutes, or when the host taps "Sync now" or saves the link.
+const RETRY_AFTER = 5 * 60_000;
+const failedAt = new Map<string, { until: number; error: unknown }>();
+
 async function fetchIcs(url: string, fresh = false): Promise<string> {
+  const failed = failedAt.get(url);
+  if (!fresh && failed && failed.until > Date.now()) throw failed.error;
+  try {
+    const text = await readIcs(url, fresh);
+    failedAt.delete(url);
+    return text;
+  } catch (error) {
+    if (failedAt.size > 5000) failedAt.clear();
+    failedAt.set(url, { until: Date.now() + RETRY_AFTER, error });
+    throw error;
+  }
+}
+
+async function readIcs(url: string, fresh: boolean): Promise<string> {
   // Follow up to 3 redirects by hand, checking every address on the way.
   let current = new URL(url);
   let res: Response | undefined;

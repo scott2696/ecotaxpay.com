@@ -15,6 +15,7 @@ export default function StayRangeFilter({ months, from, to }: { months: { value:
 
   function apply(nextFrom: string, nextTo: string) {
     const next = new URLSearchParams(params);
+    next.delete("page");
     // Keep the range the right way round.
     if (nextFrom && nextTo && nextFrom > nextTo) [nextFrom, nextTo] = [nextTo, nextFrom];
     for (const [k, v] of [["from", nextFrom], ["to", nextTo]] as const) {

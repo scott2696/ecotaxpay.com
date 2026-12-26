@@ -35,7 +35,7 @@ export function recentQuarters(today: string, count = 4): string[] {
 const stayDate = (p: PaymentRecord) => p.quote.checkIn || p.createdAt.slice(0, 10);
 
 /** Nightly rate (cents) in force at check-in for this property's accommodation type. */
-function rateAtCheckIn(p: PaymentRecord, prop?: Property): number {
+function rateAtCheckIn(p: PaymentRecord, prop?: Pick<Property, "accommodationTypeId">): number {
   const region = findRegion(MALTA_REGION_ID)?.region;
   const acc = region?.accommodationTypes.find((a) => a.id === prop?.accommodationTypeId) ?? region?.accommodationTypes[0];
   return seasonsInForce(acc?.seasons ?? [], p.quote.checkIn)[0]?.rateCents ?? 0;
@@ -58,11 +58,11 @@ export function maltaRows(payments: PaymentRecord[], properties: Property[], fro
     .filter((p) => stayDate(p) >= from && stayDate(p) <= to)
     .sort((a, b) => stayDate(a).localeCompare(stayDate(b)))
     .map((p) => {
-      const prop = p.propertyId ? byId.get(p.propertyId) : undefined;
+      const prop = (p.propertyId ? byId.get(p.propertyId) : undefined) ?? p.deletedProperty;
       const under18 = p.quote.childAges.filter((a) => a < 18).length;
       return {
         licence: prop?.licenceNumber ?? "",
-        property: p.propertyName ?? prop?.name ?? "",
+        property: p.propertyName ?? "",
         checkIn: p.quote.checkIn,
         checkOut: p.quote.checkOut,
         nights: p.quote.nights,
