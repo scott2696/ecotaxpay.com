@@ -53,7 +53,7 @@ export default function Hero({ card: demo, copy }: { card: DemoCard; copy?: Hero
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[var(--bg)] to-transparent" />
       </div>
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 pb-20 pt-[104px] sm:px-8 lg:min-h-[min(88vh,860px)] lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:pb-28 lg:pt-32">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 pb-20 pt-[84px] sm:px-8 lg:min-h-[min(88vh,860px)] lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:pb-24 lg:pt-[88px]">
         <div className="max-w-[600px]">
           <p
             className="hero-fade inline-flex items-center rounded-full border px-3.5 py-1.5 text-[12px] font-medium uppercase tracking-[0.08em]"
@@ -61,7 +61,7 @@ export default function Hero({ card: demo, copy }: { card: DemoCard; copy?: Hero
           >
             {copy?.eyebrow ?? t("hero.eyebrow")}
           </p>
-          <h1 id="hero-title" className="mt-6 text-[clamp(2.5rem,5vw,4.25rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-white">
+          <h1 id="hero-title" className="mt-5 text-[clamp(2.5rem,5vw,4.25rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-white">
             <span className="block overflow-hidden pb-[0.06em]">
               <span className="hero-rise block" style={{ animationDelay: "0.1s" }}>{copy?.line1 ?? t("hero.line1")}</span>
             </span>
@@ -71,10 +71,10 @@ export default function Hero({ card: demo, copy }: { card: DemoCard; copy?: Hero
               </span>
             </span>
           </h1>
-          <p className="hero-fade mt-6 max-w-xl text-lg leading-relaxed text-white/90" style={{ animationDelay: "0.35s" }}>
+          <p className="hero-fade mt-5 max-w-xl text-lg leading-relaxed text-white/90" style={{ animationDelay: "0.35s" }}>
             {copy?.sub ?? t("hero.sub")}
           </p>
-          <ul className="hero-fade mt-7 grid gap-2.5 text-[15px] text-white" style={{ animationDelay: "0.45s" }}>
+          <ul className="hero-fade mt-5 grid gap-2.5 text-[15px] text-white" style={{ animationDelay: "0.45s" }}>
             {points.map((p) => (
               <li key={p} className="flex items-center gap-3">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] text-[#1a1200]" style={{ background: AMBER }} aria-hidden>✓</span>
@@ -82,7 +82,7 @@ export default function Hero({ card: demo, copy }: { card: DemoCard; copy?: Hero
               </li>
             ))}
           </ul>
-          <div className="hero-fade mt-9 flex flex-wrap items-center gap-3" style={{ animationDelay: "0.55s" }}>
+          <div className="hero-fade mt-6 flex flex-wrap items-center gap-3" style={{ animationDelay: "0.55s" }}>
             <Link
               href={appHref("/register")}
               className="btn-silver h-14 px-8 text-[15px]"
