@@ -17,7 +17,7 @@ import { resolveProperty } from "@/lib/resolve";
 
 export const dynamic = "force-dynamic";
 
-export default async function Properties({ searchParams }: { searchParams: Promise<{ q?: string; saved?: string; deleted?: string; hasRooms?: string; planChanged?: string; badCount?: string; planFailed?: string; planStale?: string; payNeeded?: string }> }) {
+export default async function Properties({ searchParams }: { searchParams: Promise<{ q?: string; added?: string; saved?: string; deleted?: string; hasRooms?: string; planChanged?: string; badCount?: string; planFailed?: string; planStale?: string; payNeeded?: string }> }) {
   const sp = await searchParams;
   const host = await afterPlanPayment(await requireHost(), sp.payNeeded);
   const { t } = await getI18n();
@@ -39,6 +39,7 @@ export default async function Properties({ searchParams }: { searchParams: Promi
         actions={
           <>
             <Link href="/host/rates" className="btn btn-secondary"><Icon name="globe" size={15} /> {t("rates.title")}</Link>
+            <Link href="/host/properties/import" className="btn btn-secondary"><Icon name="upload" size={15} /> {t("imp.button")}</Link>
             {full ? (
               <Link href={onManager ? "#manager-plan" : "/host/account#subscription"} className="btn btn-primary"><Icon name="plus" size={15} strokeWidth={2.25} /> {t("props.more")}</Link>
             ) : (
@@ -51,6 +52,7 @@ export default async function Properties({ searchParams }: { searchParams: Promi
       {limit !== null && !onManager && own.length > 0 && <p className="mb-5 text-sm text-[var(--muted)]">{t("props.used", { count: own.length, limit })}. {t("props.roomsFree")}</p>}
       {hasRooms && <p className="note note-danger rise mb-5">{t("props.hasRooms")}</p>}
       {saved && <p className="note note-success rise mb-5"><Icon name="check" size={16} className="mt-0.5" /> {t("account.notice.saved")}</p>}
+      {Number(sp.added) > 0 && <p className="note note-success rise mb-5"><Icon name="check" size={16} className="mt-0.5" /> {t("imp.done", { count: Number(sp.added) })}</p>}
       {deleted && <p className="note note-success rise mb-5"><Icon name="check" size={16} className="mt-0.5" /> {t("props.deleted")}</p>}
       {(all.length >= 8 || q) && (
         <form role="search" className="mb-5 flex max-w-md gap-2">
@@ -65,6 +67,7 @@ export default async function Properties({ searchParams }: { searchParams: Promi
           <span className="icon-chip mb-4"><Icon name="building" size={17} /></span>
           <p className="max-w-sm text-sm text-[var(--muted)]">{t("props.empty")}</p>
           <Link href="/host/properties/new" className="btn btn-primary mt-5"><Icon name="plus" size={15} /> {t("props.add")}</Link>
+          <Link href="/host/properties/import" className="link mt-4 text-sm">{t("imp.button")}</Link>
         </div>
       ) : (
         <ul className="stagger grid grid-cols-1 gap-4 lg:grid-cols-2">

@@ -390,6 +390,21 @@ export async function saveProperty(
   });
 }
 
+/**
+ * Add several properties in one go. `decide` sees what the host has at that moment, with nothing else
+ * able to save in between, and returns what to add.
+ */
+export async function addProperties(hostId: string, decide: (mine: Property[], newId: () => string) => Property[]): Promise<void> {
+  await withLock(async () => {
+    const db = await load();
+    db.properties ??= [];
+    const added = decide(db.properties.filter((p) => p.hostId === hostId), newId);
+    if (!added.length) return;
+    db.properties.push(...added);
+    await save(db);
+  });
+}
+
 // ---------- Guest documents (ID / passports) ----------
 // Files live in data/uploads/<paymentId>/ — never in /public. Only the host can download them.
 

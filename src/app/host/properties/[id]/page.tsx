@@ -4,13 +4,14 @@ import PageHeader, { PageBody } from "@/components/PageHeader";
 import { notFound } from "next/navigation";
 import { getProperty, listProperties } from "@/lib/store";
 import { ownProperties, parentOf, roomsIn } from "@/lib/rooms";
+import { countryOptions } from "@/lib/countryOptions";
 import PropertyForm from "../PropertyForm";
 
 export const dynamic = "force-dynamic";
 
 export default async function EditProperty({ params }: { params: Promise<{ id: string }> }) {
   const host = await requireHost();
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
   const property = await getProperty((await params).id);
   if (!property || property.hostId !== host.id) notFound();
   const mine = await listProperties(host.id);
@@ -19,7 +20,7 @@ export default async function EditProperty({ params }: { params: Promise<{ id: s
   return (
     <PageBody narrow>
       <PageHeader back={{ href: "/host/properties", label: t("nav.apartments") }} eyebrow={t("props.edit")} title={property.name} />
-      <PropertyForm property={property} parents={parents} roomOf={parentOf(property, mine)?.id} />
+      <PropertyForm countries={countryOptions(locale)} property={property} parents={parents} roomOf={parentOf(property, mine)?.id} />
     </PageBody>
   );
 }

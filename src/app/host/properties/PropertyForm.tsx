@@ -10,6 +10,7 @@ import type { Property, Guide, GuideNote, GuideTextField, DocumentsSetting } fro
 import { MAX_EXTRA_LICENCES, type ExtraLicence } from "@/lib/licences";
 import { DEFAULT_DOCUMENTS_REQUEST, type DocumentsRequest } from "@/lib/documents";
 import { capSummary, rateSummary } from "@/lib/explain";
+import type { CountryOption } from "@/lib/countryOptions";
 import { COUNTRIES, DEFAULT_REGION_ID, findRegion } from "@/lib/taxRules";
 
 import CustomTaxFields, { toForm, type CustomTaxForm } from "./CustomTaxFields";
@@ -42,7 +43,7 @@ const LICENCE_HINT_COUNTRIES = ["MT", "IT", "ES", "PT", "GR", "AT", "HR", "CZ", 
  * `parents` = the host's properties this one could be a room in; `roomOf` = the one it is a room in.
  * `homeCountry` = where the host is (best guess): a brand-new apartment starts in that country when we cover it.
  */
-export default function PropertyForm({ property, template, connectAfter, returnToCalendars, homeCountry, parents = [], roomOf: startRoomOf }: { parents?: { id: string; name: string }[]; roomOf?: string; property?: Property; template?: Property; connectAfter?: string; returnToCalendars?: boolean; homeCountry?: string | null }) {
+export default function PropertyForm({ countries, property, template, connectAfter, returnToCalendars, homeCountry, parents = [], roomOf: startRoomOf }: { countries: CountryOption[]; parents?: { id: string; name: string }[]; roomOf?: string; property?: Property; template?: Property; connectAfter?: string; returnToCalendars?: boolean; homeCountry?: string | null }) {
   const base = property ?? template;
   const t = useT();
   const k = (key: string, vars?: Record<string, string | number>) => t(key as MessageKey, vars);
@@ -72,14 +73,6 @@ export default function PropertyForm({ property, template, connectAfter, returnT
   // A new apartment for a host in a country we don't cover starts on "my destination isn't listed".
   const [custom, setCustom] = useState(base ? base.regionId === "custom" : !!homeCountry && !home);
   const [customForm, setCustomForm] = useState<CustomTaxForm>(toForm(base?.customTax));
-  const countryName = (code: string, fallback: string) => {
-    try {
-      return new Intl.DisplayNames([t.locale], { type: "region" }).of(code) ?? fallback;
-    } catch {
-      return fallback;
-    }
-  };
-  const sortedCountries = [...COUNTRIES].sort((a, b) => countryName(a.code, a.name).localeCompare(countryName(b.code, b.name), t.locale));
   const today = new Date().toISOString().slice(0, 10);
 
   function pickCountry(code: string) {
@@ -148,11 +141,7 @@ export default function PropertyForm({ property, template, connectAfter, returnT
           <>
           <Field label={t("pf.country")}>
             <select className="input" value={custom ? "__custom" : countryCode} onChange={(e) => pickCountry(e.target.value)}>
-              {sortedCountries.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.flag} {countryName(c.code, c.name)}
-                </option>
-              ))}
+              {countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
               <option value="__custom">{t("pf.other")}</option>
             </select>
             {/* The manual option, visible without opening the list. */}
@@ -207,7 +196,7 @@ export default function PropertyForm({ property, template, connectAfter, returnT
               if (!next) return null;
               const cap = capSummary(region, acc, next, t);
               return (
-                <div className="mt-1 text-amber-200">
+                <div className="mt-1 text-amber-200" suppressHydrationWarning>
                   {t("pf.fromDate", { date: new Date(next + "T00:00:00").toLocaleDateString(t.locale, { day: "numeric", month: "long", year: "numeric" }) })}{" "}
                   {rateSummary(region, acc, next, t)}
                   {cap ? ` · ${t("pf.capped", { cap })}` : ""}

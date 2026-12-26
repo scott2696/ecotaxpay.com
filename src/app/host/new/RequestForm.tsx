@@ -221,7 +221,7 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
             <p className="-mt-1 text-sm text-[var(--muted)] sm:col-span-2">
               {nights >= 1 ? (
                 <>
-                  <span className="font-medium text-[var(--ink)]">{t.plural("line.nights", nights)}</span> · {fmtLong(checkIn)} → {fmtLong(checkOut)}
+                  <span className="font-medium text-[var(--ink)]">{t.plural("line.nights", nights)}</span> · <span suppressHydrationWarning>{`${fmtLong(checkIn)} → ${fmtLong(checkOut)}`}</span>
                 </>
               ) : (
                 <span className="text-red-300">{t("form.checkoutAfter")}</span>

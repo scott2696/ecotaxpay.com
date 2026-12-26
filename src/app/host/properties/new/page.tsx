@@ -6,6 +6,7 @@ import { getProperty, listProperties } from "@/lib/store";
 import { ownProperties, parentOf } from "@/lib/rooms";
 import PropertyForm from "../PropertyForm";
 import { platformById } from "@/lib/platforms";
+import { countryOptions } from "@/lib/countryOptions";
 import { visitorCountry } from "@/lib/geo";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +17,7 @@ export const dynamic = "force-dynamic";
 export default async function NewProperty({ searchParams }: { searchParams: Promise<{ from?: string; room?: string; connect?: string; then?: string }> }) {
   const { from, room, connect, then } = await searchParams;
   const host = await requireHost();
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
   // The plan is full: go to the plan controls instead of a form that can't be saved.
   const mine = await listProperties(host.id);
   const found = from ? await getProperty(from) : null;
@@ -32,7 +33,7 @@ export default async function NewProperty({ searchParams }: { searchParams: Prom
           {t("props.copiedFrom", { name: source.name })}
         </p>
       )}
-      <PropertyForm parents={ownProperties(mine).map((p) => ({ id: p.id, name: p.name }))} roomOf={parent?.id} template={source ?? parent ?? undefined} homeCountry={source || parent ? null : await visitorCountry()} connectAfter={connect && platformById(connect) ? connect : undefined} returnToCalendars={then === "calendars"} />
+      <PropertyForm countries={countryOptions(locale)} parents={ownProperties(mine).map((p) => ({ id: p.id, name: p.name }))} roomOf={parent?.id} template={source ?? parent ?? undefined} homeCountry={source || parent ? null : await visitorCountry()} connectAfter={connect && platformById(connect) ? connect : undefined} returnToCalendars={then === "calendars"} />
     </PageBody>
   );
 }

@@ -7,12 +7,12 @@ import { paymentReference } from "./payMethods";
 import type { PaymentRecord } from "./store";
 
 /** Split CSV / TSV / semicolon-separated text into rows of cells (handles quotes). */
-export function parseCsv(text: string): string[][] {
+export function parseCsv(text: string, separator?: string): string[][] {
   const clean = text.replace(/^﻿/, "");
   const first = clean.split(/\r?\n/).slice(0, 5).join("\n");
   const counts = { ",": 0, ";": 0, "\t": 0 } as Record<string, number>;
   for (const ch of first) if (ch in counts) counts[ch]++;
-  const sep = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][1] ? Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0] : ",";
+  const sep = separator ?? (Object.entries(counts).sort((a, b) => b[1] - a[1])[0][1] ? Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0] : ",");
   const rows: string[][] = [];
   let row: string[] = [];
   let cell = "";

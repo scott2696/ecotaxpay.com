@@ -31,7 +31,7 @@ const FEATURES = [
   { h: "A link in the guest's language", p: "Send it by chat, WhatsApp or email. Guests see how the amount was calculated and can pay before they arrive." },
   { h: "A receipt for every guest", p: "When the payment is confirmed, the guest gets a numbered PDF receipt and you see the stay marked as paid." },
   { h: "Exports for each return", p: "Download stays by period, with the property and its licence number on every row. For Malta there is a quarterly export for the eco-contribution return." },
-  { h: "Quick to repeat", p: "Copy a property with its settings and arrival guide, then change only what's different, such as the flat number." },
+  { h: "Add your whole list at once", p: "Import your properties from Excel, Google Sheets or a CSV file, with their licence numbers and calendar links. You check everything before it is added." },
 ];
 
 const FAQ = [
