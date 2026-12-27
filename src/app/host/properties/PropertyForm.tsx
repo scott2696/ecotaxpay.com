@@ -66,7 +66,7 @@ export default function PropertyForm({ countries, property, template, connectAft
   const [documentsRequest, setDocumentsRequest] = useState<DocumentsRequest>(base?.documentsRequest ?? DEFAULT_DOCUMENTS_REQUEST);
   const [guide, setGuide] = useState<Guide>({ ...(base?.guide ?? {}) });
   // Calendar links are specific to one listing, so they are never copied from another apartment.
-  // Calendar links are managed on the "Connect calendars" page (any number of platforms).
+  // Calendar links are managed on the "Calendar sync" page (any number of platforms).
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // "Other destination": the host sets their own rate.
@@ -110,9 +110,9 @@ export default function PropertyForm({ countries, property, template, connectAft
       if (!res.ok) throw new Error(data.error);
       router.push(
         connectAfter
-          ? `/host?apt=${encodeURIComponent(data.id)}&platform=${encodeURIComponent(connectAfter)}#calendars`
+          ? `/host/calendars?apt=${encodeURIComponent(data.id)}&platform=${encodeURIComponent(connectAfter)}`
           : returnToCalendars
-            ? "/host#calendars"
+            ? "/host/calendars"
             : "/host/properties?saved=1",
       );
       router.refresh();

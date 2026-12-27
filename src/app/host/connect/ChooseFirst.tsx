@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useT } from "@/i18n/client";
 import type { CalendarError } from "@/lib/calendar";
@@ -15,13 +14,12 @@ import { apiFetch, errorText } from "@/lib/api";
 type Check = { ok: true; upcoming: number } | { ok: false; error: CalendarError };
 
 /**
- * Dashboard, no apartment yet: click a platform logo, paste its iCal link, name the apartment, Save.
+ * Calendar sync, no apartment yet: click a platform logo, paste its iCal link, name the apartment, Save.
  * The apartment is created with the default destination (changeable later), the link is saved and
  * tested straight away, all on the same page.
  */
 export default function ChooseFirst() {
   const t = useT();
-  const router = useRouter();
   const [p, setP] = useState<Platform | null>(null);
   const [url, setUrl] = useState("");
   const [name, setName] = useState("");
@@ -117,9 +115,7 @@ export default function ChooseFirst() {
             </p>
           )}
           <div className="flex flex-wrap gap-3 pt-1">
-            <button type="button" onClick={() => router.refresh()} className="btn btn-primary">
-              {t("connect.seeUpcoming")} →
-            </button>
+            <Link href="/host" className="btn btn-primary">{t("connect.seeUpcoming")} →</Link>
             <Link href={`/host/properties/${done.id}`} className="btn btn-secondary">{t("connect.editApartment")}</Link>
           </div>
         </div>

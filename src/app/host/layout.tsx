@@ -39,9 +39,13 @@ export default async function HostLayout({ children }: { children: React.ReactNo
   const nav: NavItem[] = [
     { href: "/host", label: t("nav.dashboard"), icon: "dashboard", badge: toConfirm, badgeLabel: t.plural("nav.toConfirm", toConfirm) },
     { href: "/host/properties", label: t("nav.apartments"), icon: "building" },
+    { href: "/host/payment-methods", label: t("nav.methods"), icon: "wallet" },
+    { href: "/host/calendars", label: t("nav.calendars"), icon: "calendar" },
     { href: "/host/rates", label: t("nav.rates"), icon: "globe" },
     { href: "/host/account", label: t("nav.account"), icon: "user" },
   ];
+  // The phone's bottom bar has room for four; the menu button above lists every page.
+  const tabs = nav.filter((n) => n.href !== "/host/payment-methods" && n.href !== "/host/calendars");
   const create: NavItem = { href: "/host/new", label: t("dash.newLink"), icon: "plus" };
   const initials = (host?.name || host?.email || "?").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 
@@ -101,7 +105,7 @@ export default async function HostLayout({ children }: { children: React.ReactNo
         {host && isSubscribed(host) && !hasPaymentMethods(host) && (
           <div className="border-b border-amber-400/20 bg-amber-400/[0.07] px-4 py-2.5 text-center text-sm text-amber-100">
             {t("banner.methods")}{" "}
-            <Link href="/host/account#methods" className="font-semibold underline underline-offset-2">{t("methods.add")}</Link>
+            <Link href="/host/payment-methods" className="font-semibold underline underline-offset-2">{t("methods.add")}</Link>
           </div>
         )}
         {host && host.subscription.status === "trialing" && host.subscription.currentPeriodEnd && (() => {
@@ -123,7 +127,7 @@ export default async function HostLayout({ children }: { children: React.ReactNo
         <div className="pb-28 lg:pb-12">{children}</div>
       </div>
 
-      {host && <TabBar items={nav} create={create} />}
+      {host && <TabBar items={tabs} create={create} />}
     </div>
   );
 }

@@ -165,6 +165,8 @@ export const en = {
 
   "nav.dashboard": "Dashboard",
   "nav.apartments": "Apartments & rooms",
+  "nav.methods": "Payment methods",
+  "nav.calendars": "Calendar sync",
   "nav.rates": "Rates",
   "nav.account": "Account",
   "plan.choose": "Choose your plan",
@@ -577,8 +579,6 @@ export const en = {
   "methods.noneSaved": "Saved. No payment methods are switched on yet: guests won't see any way to pay.",
   "methods.guestsSee": "These are shown on every guest's payment page, with your details and a payment reference.",
   "methods.savedChip": "Saved ✓",
-  "dash.methodsOn": "Guests can pay you with these methods.",
-  "dash.editMethods": "Edit payment methods",
   "pf.calendarsSaveHint": "The links are saved together with the apartment when you press Save. Upcoming bookings then appear on your dashboard.",
   "common.cancel": "Cancel",
   "connect.whichChannel": "Which channel do you want to sync?",

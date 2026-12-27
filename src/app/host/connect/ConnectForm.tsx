@@ -112,7 +112,7 @@ export default function ConnectForm({ apartments, focus }: { apartments: Apt[]; 
         })}
         </div>
         {many && <p className="text-xs text-[var(--muted)]">{t("connect.without", { count: apartments.filter((a) => !links[a.id].some(([, v]) => v.trim())).length })}</p>}
-        {Object.keys(results).length > 0 && <p className="text-xs text-emerald-300">✓ {t("connect.savedSynced")}</p>}
+        {Object.keys(results).length > 0 && <p className="text-xs text-emerald-300">✓ {t("connect.savedSynced")} <a href="/host" className="link">{t("connect.seeUpcoming")} →</a></p>}
         <button type="button" onClick={() => setCollapsed(false)} className="btn btn-secondary btn-sm">
           {t("connect.editCalendars")}
         </button>

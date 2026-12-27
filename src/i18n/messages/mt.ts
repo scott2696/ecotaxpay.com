@@ -190,6 +190,8 @@ export const mt: LocaleMessages = {
 
   "nav.dashboard": "Dashboard",
   "nav.apartments": "Appartamenti u kmamar",
+  "nav.methods": "Metodi tal-ħlas",
+  "nav.calendars": "Sinkronizza l-kalendarji",
   "nav.rates": "Rati",
   "nav.account": "Kont",
   "plan.choose": "Agħżel il-pjan tiegħek",
@@ -605,8 +607,6 @@ export const mt: LocaleMessages = {
   "methods.noneSaved": "Issejvjat. L-ebda metodu tal-ħlas mhu attiv: il-mistednin mhux se jaraw mod kif iħallsu.",
   "methods.guestsSee": "Dawn jidhru fil-paġna tal-ħlas ta' kull mistieden, bid-dettalji tiegħek u referenza tal-ħlas.",
   "methods.savedChip": "Issejvjat ✓",
-  "dash.methodsOn": "Il-mistednin jistgħu jħallsuk b'dawn il-metodi.",
-  "dash.editMethods": "Editja l-metodi tal-ħlas",
   "pf.calendarsSaveHint": "Il-links jiġu ssejvjati flimkien mal-appartament meta tagħfas Issejvja. Imbagħad il-bookings li ġejjin jidhru fid-dashboard tiegħek.",
   "common.cancel": "Ikkanċella",
   "connect.whichChannel": "Liema channel trid tissinkronizza?",

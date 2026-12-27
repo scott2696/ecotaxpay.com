@@ -11,8 +11,7 @@ import { rememberStays, removedStays } from "@/lib/bookings";
 import { listPayments, listProperties, type PaymentStatus } from "@/lib/store";
 import { markPaidOffline, refundPaid, removePayment } from "./actions";
 import StatementMatch from "./StatementMatch";
-import { activeMethods, methodTitle, paymentReference, paysOnArrival, PHONE_APP_NAMES, type PhoneApp } from "@/lib/payMethods";
-import { MethodLogo } from "@/components/PayBadges";
+import { paymentReference, paysOnArrival, PHONE_APP_NAMES, type PhoneApp } from "@/lib/payMethods";
 import CopyLink from "./CopyLink";
 import RemindButton from "./RemindButton";
 import ResendGuide from "./ResendGuide";
@@ -27,10 +26,6 @@ import { groupOf, matchesSearch, pageOf, PAYMENT_GROUPS, type PaymentGroup } fro
 import PaymentSearch from "./PaymentSearch";
 import { inOrder, ownProperties, withRooms } from "@/lib/rooms";
 import UpcomingGuests from "./UpcomingGuests";
-import ChooseFirst from "./connect/ChooseFirst";
-import { PlatformIcon } from "./BrandIcons";
-import { PLATFORMS } from "@/lib/platforms";
-import ConnectForm from "./connect/ConnectForm";
 import Icon, { type IconName } from "@/components/Icon";
 import PageHeader, { PageBody } from "@/components/PageHeader";
 import { cookies } from "next/headers";
@@ -96,7 +91,6 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
       return "Europe/Malta";
     }
   })();
-  const methods = activeMethods(host.paymentMethods);
   // Messages to guests are written in each guest's own language (the language they opened their link in).
   const guestLangs = [...new Set(payments.map((p) => p.locale ?? locale))];
   const guestT = new Map(await Promise.all(guestLangs.map(async (l) => { const m = await loadMessages(l); return [l, makeT(m.locale, m.messages)] as const; })));
@@ -311,34 +305,6 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
   const greeting = t(hour < 12 ? "dash.hello.morning" : hour < 18 ? "dash.hello.afternoon" : "dash.hello.evening", { name: host.name.split(/\s+/)[0] || host.name });
   const today = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone: tz }).format(new Date());
 
-  const methodsCard = (
-    <section className={`panel panel-pad ${methods.length ? "" : "border-amber-400/30"}`}>
-      <div className="panel-head">
-        <div className="flex min-w-0 items-start gap-3">
-          <span className="icon-chip"><Icon name="wallet" size={17} /></span>
-          <div className="min-w-0">
-            <h2 className="panel-title">{t("methods.title")}</h2>
-            <p className="panel-sub">{methods.length ? t("dash.methodsOn") : t("banner.methods")}</p>
-          </div>
-        </div>
-      </div>
-      {methods.length > 0 && (
-        <ul className="mt-4 space-y-1.5">
-          {methods.map((id) => (
-            <li key={id} className="flex items-center gap-2.5 rounded-[var(--r-md)] border border-[var(--line)] bg-white/[0.02] px-3 py-2 text-sm">
-              <MethodLogo id={id} />
-              <span className="min-w-0 flex-1 truncate">{methodTitle(id, t)}</span>
-              <Icon name="check" size={15} className="text-emerald-300" />
-            </li>
-          ))}
-        </ul>
-      )}
-      <Link href="/host/account#methods" className={`btn btn-sm mt-4 w-full ${methods.length ? "btn-secondary" : "btn-primary"}`}>
-        {methods.length ? t("dash.editMethods") : t("methods.add")} <Icon name="arrowRight" size={14} />
-      </Link>
-    </section>
-  );
-
   const regionCard = byRegion.size > 0 && (
     <section className="panel panel-pad">
       <div className="flex items-center gap-3">
@@ -354,42 +320,6 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
         ))}
       </ul>
     </section>
-  );
-
-  // Connect calendars: choose a channel from the list, paste its iCal link, Save. Only here on the dashboard.
-  const calendarsCard = (
-      <section id="calendars" className="panel panel-pad scroll-mt-24">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="icon-chip"><Icon name="calendar" size={17} /></span>
-          <h2 className="panel-title">{t("upcoming.connect")}</h2>
-          {/* A few logos so it's clear at a glance which calendars this is about (while setting up). */}
-          {!connected && <span className="flex flex-wrap items-center gap-1.5" aria-hidden>
-            {["airbnb", "booking", "vrbo", "misterbandb", "expedia", "agoda"].map((id) => (
-              <PlatformIcon key={id} id={id} size={20} />
-            ))}
-            <span className="text-xs text-[var(--muted)]">{t("connect.nMore", { count: PLATFORMS.length - 7 })}</span>
-          </span>}
-        </div>
-        <p className="panel-sub mb-4 mt-2">{t("pf.calendarsSub")}</p>
-        {properties.length ? (
-          <ConnectForm
-            key={selected?.id ?? "all"} // its fields belong to the properties shown
-            apartments={properties.map((p) => ({
-              id: p.id,
-              name: p.name,
-              calendars: Object.fromEntries(Object.entries(p.calendars ?? {}).filter((e): e is [string, string] => !!e[1])),
-            }))}
-            focus={sp.apt && sp.platform ? { apt: sp.apt, platform: sp.platform } : undefined}
-          />
-        ) : null}
-        {properties.length ? (
-          <Link href="/host/properties/new?then=calendars" className="btn btn-quiet btn-sm mt-3 border border-dashed border-[var(--line-strong)] h-auto min-h-8 max-w-full whitespace-normal py-1.5 text-start">
-            <Icon name="plus" size={14} /> {t("connect.addApartment")}
-          </Link>
-        ) : (
-          <ChooseFirst />
-        )}
-      </section>
   );
 
   return (
@@ -418,7 +348,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
         const card = host.paymentMethods?.card;
         const usesStripe = !!card && (/stripe/i.test(card.provider ?? "") || /(^|\.)stripe\.com\//i.test(card.url.replace(/^https?:\/\//, "")));
         return usesStripe && !host.stripeHook?.secret && !host.stripeConnect ? (
-          <a href="/host/account#auto-confirm" className="note note-info mb-6 flex items-center gap-2 hover:brightness-110">
+          <a href="/host/payment-methods#auto-confirm" className="note note-info mb-6 flex items-center gap-2 hover:brightness-110">
             <Icon name="zap" size={16} className="shrink-0" /> <span className="flex-1">{t("hook.prompt")}</span> <Icon name="arrowRight" size={15} />
           </a>
         ) : null;
@@ -442,25 +372,21 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
         <Stat icon="clock" label={t("dash.stat.toConfirm")} value={String(count("confirm"))} href={listHref({ status: "confirm", q: "", from: "", to: "" })} />
       </div>
 
-      {/* The calendar, then guests & payments right below it. A setup step that is still missing stays at the top. */}
-      <div className="mb-10 space-y-6">
-        {!methods.length && methodsCard}
-        {connected && (
-          <UpcomingGuests
-            calendar={calendar}
-            removed={removedStays(host, properties)}
-            payments={payments}
-            connected={connected}
-            names={host.bookingNames ?? {}}
-            month={month}
-            view={sp.view}
-            at={sp.at}
-            keep={{ ...(apartment ? { apartment } : {}), ...(from ? { from } : {}), ...(to ? { to } : {}), ...(q ? { q } : {}), ...(status ? { status } : {}) }}
-            apartments={properties.filter((p) => Object.values(p.calendars ?? {}).some(Boolean)).map((p) => ({ id: p.id, name: p.name }))}
-            only={sp.stays}
-          />
-        )}
-        {!connected && calendarsCard}
+      {/* The calendar (or the invitation to connect one), then guests & payments right below it. */}
+      <div className="mb-10">
+        <UpcomingGuests
+          calendar={calendar}
+          removed={removedStays(host, properties)}
+          payments={payments}
+          connected={connected}
+          names={host.bookingNames ?? {}}
+          month={month}
+          view={sp.view}
+          at={sp.at}
+          keep={{ ...(apartment ? { apartment } : {}), ...(from ? { from } : {}), ...(to ? { to } : {}), ...(q ? { q } : {}), ...(status ? { status } : {}) }}
+          apartments={properties.filter((p) => Object.values(p.calendars ?? {}).some(Boolean)).map((p) => ({ id: p.id, name: p.name }))}
+          only={sp.stays}
+        />
       </div>
 
       <div id="payments" className="mb-4 flex flex-wrap items-end justify-between gap-3 scroll-mt-24">
@@ -624,29 +550,23 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
           </div>
         );
       })()}
-      {/* Settings and help: below the guests and payments. */}
+      {/* Help and tax totals: below the guests and payments. */}
       <div className="mt-10 grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
-        <div className="min-w-0 space-y-6">
-          {methods.length > 0 && methodsCard}
-          <details className="panel panel-pad group" open={!paid.length && count("confirm") > 0}>
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
-              <span className="flex items-center gap-2 font-semibold"><Icon name="bank" size={16} /> {t("howPaid.title")}</span>
-              <Icon name="chevronDown" size={16} className="text-[var(--muted)] transition-transform group-open:rotate-180" />
-            </summary>
-            <ol className="mt-4 list-decimal space-y-2 ps-5 text-sm">
-              <li>{t("howPaid.step1")}</li>
-              <li>{t("howPaid.step2")}</li>
-              <li>{t("howPaid.step3")}</li>
-              <li>{t("howPaid.step4")}</li>
-            </ol>
-            <p className="note note-warning mt-4 text-sm"><Icon name="alert" size={15} className="mt-0.5 shrink-0" /> {t("howPaid.warning")}</p>
-            <p className="mt-3 text-xs text-[var(--muted)]">{t("howPaid.tip")}</p>
-          </details>
-        </div>
-        <div className="min-w-0 space-y-6">
-          {connected && calendarsCard}
-          {regionCard}
-        </div>
+        <details className="panel panel-pad group" open={!paid.length && count("confirm") > 0}>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+            <span className="flex items-center gap-2 font-semibold"><Icon name="bank" size={16} /> {t("howPaid.title")}</span>
+            <Icon name="chevronDown" size={16} className="text-[var(--muted)] transition-transform group-open:rotate-180" />
+          </summary>
+          <ol className="mt-4 list-decimal space-y-2 ps-5 text-sm">
+            <li>{t("howPaid.step1")}</li>
+            <li>{t("howPaid.step2")}</li>
+            <li>{t("howPaid.step3")}</li>
+            <li>{t("howPaid.step4")}</li>
+          </ol>
+          <p className="note note-warning mt-4 text-sm"><Icon name="alert" size={15} className="mt-0.5 shrink-0" /> {t("howPaid.warning")}</p>
+          <p className="mt-3 text-xs text-[var(--muted)]">{t("howPaid.tip")}</p>
+        </details>
+        {regionCard}
       </div>
     </PageBody>
   );

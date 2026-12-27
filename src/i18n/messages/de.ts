@@ -175,6 +175,8 @@ export const de: LocaleMessages = {
 
   "nav.dashboard": "Übersicht",
   "nav.apartments": "Wohnungen & Zimmer",
+  "nav.methods": "Zahlungsarten",
+  "nav.calendars": "Kalender synchronisieren",
   "nav.rates": "Steuersätze",
   "nav.account": "Konto",
   "plan.choose": "Wählen Sie Ihren Tarif",
@@ -587,8 +589,6 @@ export const de: LocaleMessages = {
   "methods.noneSaved": "Gespeichert. Keine Zahlungsart ist aktiviert: Gäste sehen keine Möglichkeit zu zahlen.",
   "methods.guestsSee": "Diese erscheinen auf der Zahlungsseite jedes Gastes, mit Ihren Daten und einer Zahlungsreferenz.",
   "methods.savedChip": "Gespeichert ✓",
-  "dash.methodsOn": "Gäste können Sie mit diesen Zahlungsarten bezahlen.",
-  "dash.editMethods": "Zahlungsarten bearbeiten",
   "pf.calendarsSaveHint": "Die Links werden beim Speichern zusammen mit der Unterkunft gespeichert. Kommende Buchungen erscheinen dann in Ihrem Dashboard.",
   "common.cancel": "Abbrechen",
   "connect.whichChannel": "Welchen Kanal möchten Sie synchronisieren?",

@@ -4,7 +4,7 @@ import { site, stripe } from "@/lib/config";
 import { getHostBy, updateHost } from "@/lib/store";
 import { connectAvailable, readState } from "@/lib/stripeConnect";
 
-const back = (q: string) => NextResponse.redirect(`${site.baseUrl}/host/account?${q}#auto-confirm`);
+const back = (q: string) => NextResponse.redirect(`${site.baseUrl}/host/payment-methods?${q}#auto-confirm`);
 
 // Stripe sends the host back here after they approve (or cancel).
 export async function GET(req: Request) {

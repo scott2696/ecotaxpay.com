@@ -5,7 +5,7 @@ import { connectClientId } from "@/lib/stripeConnect";
 
 import { sealSecret } from "@/lib/stripeHook";
 import { revalidatePath } from "next/cache";
-import type { SaveResult } from "./MethodsForm";
+import type { SaveResult } from "../payment-methods/MethodsForm";
 import { redirect } from "next/navigation";
 import { endSession, requireHost, setPassword, startSession, verifyPassword } from "@/lib/auth";
 import { getI18n } from "@/i18n/server";
@@ -156,7 +156,7 @@ export async function savePaymentMethods(form: FormData): Promise<SaveResult> {
       note: text("note", 500) || undefined,
     },
   });
-  revalidatePath("/host/account");
+  revalidatePath("/host/payment-methods");
   revalidatePath("/host");
   // Tell the form exactly what is now stored, read back from the saved account.
   const saved = activeMethods((await getHost(host.id))?.paymentMethods);
@@ -200,17 +200,17 @@ export async function logout() {
 export async function saveStripeHook(form: FormData) {
   const host = await requireHost();
   const secret = String(form.get("whsec") ?? "").replace(/\s+/g, "");
-  if (!host.stripeHook || !/^whsec_[A-Za-z0-9+/=_-]{10,}$/.test(secret)) redirect("/host/account?hookError=1#auto-confirm");
+  if (!host.stripeHook || !/^whsec_[A-Za-z0-9+/=_-]{10,}$/.test(secret)) redirect("/host/payment-methods?hookError=1#auto-confirm");
   await updateHost(host.id, { stripeHook: { ...host.stripeHook!, secret: sealSecret(secret), connectedAt: new Date().toISOString(), lastEventAt: undefined, lastResult: undefined } });
-  revalidatePath("/host/account");
-  redirect("/host/account?hookSaved=1#auto-confirm");
+  revalidatePath("/host/payment-methods");
+  redirect("/host/payment-methods?hookSaved=1#auto-confirm");
 }
 
 export async function disconnectStripeHook() {
   const host = await requireHost();
   if (host.stripeHook) await updateHost(host.id, { stripeHook: { id: host.stripeHook.id } });
-  revalidatePath("/host/account");
-  redirect("/host/account#auto-confirm");
+  revalidatePath("/host/payment-methods");
+  redirect("/host/payment-methods#auto-confirm");
 }
 
 /** "Connect with Stripe": unlink the host's Stripe account (Stripe stops sending us their events). */
@@ -219,6 +219,6 @@ export async function disconnectStripeConnect() {
   const acct = host.stripeConnect?.accountId;
   if (acct && stripe() && connectClientId()) await stripe()!.oauth.deauthorize({ client_id: connectClientId(), stripe_user_id: acct }).catch(() => undefined);
   await updateHost(host.id, { stripeConnect: undefined });
-  revalidatePath("/host/account");
-  redirect("/host/account#auto-confirm");
+  revalidatePath("/host/payment-methods");
+  redirect("/host/payment-methods#auto-confirm");
 }

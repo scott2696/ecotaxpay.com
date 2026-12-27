@@ -175,6 +175,8 @@ export const fr: LocaleMessages = {
 
   "nav.dashboard": "Tableau de bord",
   "nav.apartments": "Logements et chambres",
+  "nav.methods": "Moyens de paiement",
+  "nav.calendars": "Synchroniser les calendriers",
   "nav.rates": "Tarifs",
   "nav.account": "Compte",
   "plan.choose": "Choisissez votre formule",
@@ -587,8 +589,6 @@ export const fr: LocaleMessages = {
   "methods.noneSaved": "Enregistré. Aucun moyen de paiement activé : les voyageurs ne verront aucun moyen de payer.",
   "methods.guestsSee": "Ils apparaissent sur la page de paiement de chaque voyageur, avec vos coordonnées et une référence de paiement.",
   "methods.savedChip": "Enregistré ✓",
-  "dash.methodsOn": "Les voyageurs peuvent vous payer avec ces moyens.",
-  "dash.editMethods": "Modifier les moyens de paiement",
   "pf.calendarsSaveHint": "Les liens sont enregistrés avec le logement quand vous cliquez sur Enregistrer. Les prochaines réservations apparaissent ensuite dans votre tableau de bord.",
   "common.cancel": "Annuler",
   "connect.whichChannel": "Quel canal voulez-vous synchroniser ?",

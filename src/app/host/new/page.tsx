@@ -102,7 +102,7 @@ export default async function NewRequest({ searchParams }: { searchParams: Promi
           <span className="icon-chip mb-4"><Icon name="wallet" size={17} /></span>
           <p className="font-medium">{t("err.methodsFirst")}</p>
           <p className="mt-1 text-sm text-[var(--muted)]">{t("methods.intro")}</p>
-          <Link href="/host/account#methods" className="btn btn-primary mt-4">{t("methods.add")}</Link>
+          <Link href="/host/payment-methods" className="btn btn-primary mt-4">{t("methods.add")}</Link>
         </div>
       ) : (
         <>

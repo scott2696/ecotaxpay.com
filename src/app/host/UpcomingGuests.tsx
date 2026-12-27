@@ -59,7 +59,7 @@ export default async function UpcomingGuests({
             </div>
           </div>
           <Link
-            href="#calendars"
+            href="/host/calendars"
             className="btn btn-primary btn-lg"
           >
             <span className="flex -space-x-1">
@@ -120,7 +120,7 @@ export default async function UpcomingGuests({
           </div>
         </div>
         <div className="flex items-center gap-1.5">
-          <Link href="#calendars" className="btn btn-quiet btn-sm"><Icon name="settings" size={14} /> {t("upcoming.manage")}</Link>
+          <Link href="/host/calendars" className="btn btn-quiet btn-sm"><Icon name="settings" size={14} /> {t("upcoming.manage")}</Link>
           <form action={syncCalendars}>
             <button className="btn btn-secondary btn-sm"><Icon name="refresh" size={14} /> {t("upcoming.syncNow")}</button>
           </form>
