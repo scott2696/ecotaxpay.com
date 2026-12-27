@@ -442,45 +442,25 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
         <Stat icon="clock" label={t("dash.stat.toConfirm")} value={String(count("confirm"))} href={listHref({ status: "confirm", q: "", from: "", to: "" })} />
       </div>
 
-      <div className="mb-10 grid grid-cols-1 gap-6 xl:grid-cols-3">
-        <div className="min-w-0 space-y-6 xl:col-span-2">
-          {connected && (
-            <UpcomingGuests
-              calendar={calendar}
-              removed={removedStays(host, properties)}
-              payments={payments}
-              connected={connected}
-              names={host.bookingNames ?? {}}
-              month={month}
-              view={sp.view}
-              at={sp.at}
-              keep={{ ...(apartment ? { apartment } : {}), ...(from ? { from } : {}), ...(to ? { to } : {}), ...(q ? { q } : {}), ...(status ? { status } : {}) }}
-              apartments={properties.filter((p) => Object.values(p.calendars ?? {}).some(Boolean)).map((p) => ({ id: p.id, name: p.name }))}
-              only={sp.stays}
-            />
-          )}
-
-          {!connected && calendarsCard}
-        </div>
-        <aside className="min-w-0 space-y-6">
-          {methodsCard}
-          <details className="panel panel-pad group" open={!paid.length && count("confirm") > 0}>
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
-              <span className="flex items-center gap-2 font-semibold"><Icon name="bank" size={16} /> {t("howPaid.title")}</span>
-              <Icon name="chevronDown" size={16} className="text-[var(--muted)] transition-transform group-open:rotate-180" />
-            </summary>
-            <ol className="mt-4 list-decimal space-y-2 ps-5 text-sm">
-              <li>{t("howPaid.step1")}</li>
-              <li>{t("howPaid.step2")}</li>
-              <li>{t("howPaid.step3")}</li>
-              <li>{t("howPaid.step4")}</li>
-            </ol>
-            <p className="note note-warning mt-4 text-sm"><Icon name="alert" size={15} className="mt-0.5 shrink-0" /> {t("howPaid.warning")}</p>
-            <p className="mt-3 text-xs text-[var(--muted)]">{t("howPaid.tip")}</p>
-          </details>
-          {connected && calendarsCard}
-          {regionCard}
-        </aside>
+      {/* The calendar, then guests & payments right below it. A setup step that is still missing stays at the top. */}
+      <div className="mb-10 space-y-6">
+        {!methods.length && methodsCard}
+        {connected && (
+          <UpcomingGuests
+            calendar={calendar}
+            removed={removedStays(host, properties)}
+            payments={payments}
+            connected={connected}
+            names={host.bookingNames ?? {}}
+            month={month}
+            view={sp.view}
+            at={sp.at}
+            keep={{ ...(apartment ? { apartment } : {}), ...(from ? { from } : {}), ...(to ? { to } : {}), ...(q ? { q } : {}), ...(status ? { status } : {}) }}
+            apartments={properties.filter((p) => Object.values(p.calendars ?? {}).some(Boolean)).map((p) => ({ id: p.id, name: p.name }))}
+            only={sp.stays}
+          />
+        )}
+        {!connected && calendarsCard}
       </div>
 
       <div id="payments" className="mb-4 flex flex-wrap items-end justify-between gap-3 scroll-mt-24">
@@ -644,6 +624,30 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
           </div>
         );
       })()}
+      {/* Settings and help: below the guests and payments. */}
+      <div className="mt-10 grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
+        <div className="min-w-0 space-y-6">
+          {methods.length > 0 && methodsCard}
+          <details className="panel panel-pad group" open={!paid.length && count("confirm") > 0}>
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+              <span className="flex items-center gap-2 font-semibold"><Icon name="bank" size={16} /> {t("howPaid.title")}</span>
+              <Icon name="chevronDown" size={16} className="text-[var(--muted)] transition-transform group-open:rotate-180" />
+            </summary>
+            <ol className="mt-4 list-decimal space-y-2 ps-5 text-sm">
+              <li>{t("howPaid.step1")}</li>
+              <li>{t("howPaid.step2")}</li>
+              <li>{t("howPaid.step3")}</li>
+              <li>{t("howPaid.step4")}</li>
+            </ol>
+            <p className="note note-warning mt-4 text-sm"><Icon name="alert" size={15} className="mt-0.5 shrink-0" /> {t("howPaid.warning")}</p>
+            <p className="mt-3 text-xs text-[var(--muted)]">{t("howPaid.tip")}</p>
+          </details>
+        </div>
+        <div className="min-w-0 space-y-6">
+          {connected && calendarsCard}
+          {regionCard}
+        </div>
+      </div>
     </PageBody>
   );
 }
