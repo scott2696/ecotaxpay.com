@@ -6,6 +6,7 @@ import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/home/Hero";
 import { CtaBand, registerHref } from "@/components/cta/Cta";
 import { AfterPayment, FAQ_IDS, Faq, Features, FinalCta, Global, Pricing } from "@/components/home/Sections";
+import PromoVideo from "@/components/home/PromoVideo";
 import Showcase from "@/components/home/Showcase";
 import { Accuracy, Audience, Comparison, DestinationCards, Problem } from "@/components/home/MoreSections";
 import StickyCta from "@/components/home/StickyCta";
@@ -108,6 +109,7 @@ export default async function Home() {
         <main>
           <Hero card={card} copy={{ ...malta.hero, secondary: { label: malta.hero.secondary, href: "#after-title" } }} />
           <Showcase demo={card} title={[malta.how.title1, malta.how.title2]} />
+          <PromoVideo href={host ? primary.href : registerHref("home-video")} />
           <DestinationCards t={t} title={malta.beyond.title} body={malta.beyond.body} />
           <MaltaFacts c={malta} />
           <MaltaProblem c={malta} />
@@ -128,6 +130,7 @@ export default async function Home() {
         <main>
           <Hero card={card} />
           <Showcase demo={card} />
+          <PromoVideo href={host ? primary.href : registerHref("home-video")} />
           <Problem t={t} />
           <AfterPayment t={t} demo={card} />
           <Accuracy t={t} />

@@ -785,6 +785,8 @@ export const mt: LocaleMessages = {
   "email.reportedCashBody": "{name} se jħallas {amount} bil-kontanti mal-wasla. Meta jkollok il-flus, agħfas «Ikkonferma li rċevejt» fid-dashboard biex tibgħatlu l-irċevuta.",
   "nav.logout": "Oħroġ",
 
+  "film.title": "Arah fi 30 sekonda.",
+  "film.play": "Ara l-filmat",
   "home.metaTitle": "Softwer għall-eco tax u t-taxxa turistika | {brand}",
   "home.metaDescription": "Iġbor l-eco tax u t-taxxa turistika qabel il-wasla: rati eżatti, links tal-ħlas bil-lingwa tal-mistieden, riċevuti u rapporti. 30 jum b'xejn, imbagħad {price}/xahar.",
   "home.nav.pricing": "Prezzijiet",

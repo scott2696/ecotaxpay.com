@@ -755,6 +755,8 @@ export const fr: LocaleMessages = {
   "email.reportedCashBody": "{name} paiera {amount} en espèces à l'arrivée. Une fois l'argent reçu, touchez « Confirmer la réception » dans votre tableau de bord pour envoyer son reçu.",
   "nav.logout": "Se déconnecter",
 
+  "film.title": "Découvrez-le en 30 secondes.",
+  "film.play": "Lire la vidéo",
   "home.metaTitle": "Taxe de séjour : logiciel d'encaissement pour hôtes | {brand}",
   "home.metaDescription": "Encaissez la taxe de séjour avant l'arrivée de chaque voyageur : taux exacts, liens de paiement dans sa langue, reçus et rapports. 30 jours gratuits, puis {price}/mois.",
   "home.nav.pricing": "Tarifs",

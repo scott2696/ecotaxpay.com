@@ -755,6 +755,8 @@ export const es: LocaleMessages = {
   "email.reportedCashBody": "{name} pagará {amount} en efectivo a la llegada. Cuando lo tengas, pulsa «Confirmar recibido» en tu panel para enviarle el recibo.",
   "nav.logout": "Cerrar sesión",
 
+  "film.title": "Descúbrelo en 30 segundos.",
+  "film.play": "Reproducir el vídeo",
   "home.metaTitle": "Cobrar la tasa turística: software para anfitriones | {brand}",
   "home.metaDescription": "Cobra la tasa turística a cada huésped antes de que llegue: tarifas exactas, enlaces de pago en su idioma, recibos e informes. 30 días gratis, luego {price}/mes.",
   "home.nav.pricing": "Precios",

@@ -745,6 +745,8 @@ export const en = {
   "email.reportedCashBody": "{name} will pay {amount} in cash on arrival. Once you have it, tap “Confirm received” in your dashboard to send their receipt.",
   "nav.logout": "Log out",
 
+  "film.title": "See it in 30 seconds.",
+  "film.play": "Play the video",
   "home.metaTitle": "Tourist tax collection software for hosts | {brand}",
   "home.metaDescription": "Collect tourist and eco tax from every guest before arrival: exact rates, payment links in their language, receipts and reports. 30 days free, then {price}/month.",
   "home.nav.pricing": "Pricing",

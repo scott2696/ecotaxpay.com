@@ -755,6 +755,8 @@ export const it: LocaleMessages = {
   "email.reportedCashBody": "{name} pagherà {amount} in contanti all'arrivo. Quando li ricevi, tocca «Conferma ricevuto» nella dashboard per inviare la ricevuta.",
   "nav.logout": "Esci",
 
+  "film.title": "Guardalo in 30 secondi.",
+  "film.play": "Riproduci il video",
   "home.metaTitle": "Tassa di soggiorno: software per affitti brevi | {brand}",
   "home.metaDescription": "Incassa la tassa di soggiorno da ogni ospite prima dell'arrivo: tariffe esatte, link di pagamento nella sua lingua, ricevute e report. 30 giorni gratis, poi {price}/mese.",
   "home.nav.pricing": "Prezzi",

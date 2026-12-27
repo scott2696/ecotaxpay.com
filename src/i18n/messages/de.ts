@@ -755,6 +755,8 @@ export const de: LocaleMessages = {
   "email.reportedCashBody": "{name} zahlt {amount} bei Ankunft bar. Sobald Sie das Geld haben, tippen Sie im Dashboard auf „Eingang bestätigen“, um die Quittung zu senden.",
   "nav.logout": "Abmelden",
 
+  "film.title": "In 30 Sekunden erklärt.",
+  "film.play": "Video abspielen",
   "home.metaTitle": "Kurtaxe einziehen: Software für Ferienwohnungen | {brand}",
   "home.metaDescription": "Kassieren Sie die Kurtaxe vor der Anreise: genaue Sätze, Zahlungslinks in der Sprache des Gastes, Belege und Berichte. 30 Tage gratis, dann {price}/Monat.",
   "home.nav.pricing": "Preise",
