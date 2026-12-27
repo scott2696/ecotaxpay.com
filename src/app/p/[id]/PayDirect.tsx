@@ -7,6 +7,7 @@ import PayBadges, { MethodLogo, type CardBrand } from "@/components/PayBadges";
 import { paysOnArrival } from "@/lib/payMethods";
 import type { PayMethodId } from "@/lib/store";
 import DocumentUpload, { type DocItem, type DocumentAsk } from "./DocumentUpload";
+import ProofUpload from "./ProofUpload";
 import { apiFetch, errorText } from "@/lib/api";
 
 export type MethodView = {
@@ -34,6 +35,7 @@ export default function PayDirect({
   askName,
   documents,
   hostName,
+  proofs: initialProofs,
 }: {
   id: string;
   amount: string;
@@ -46,6 +48,8 @@ export default function PayDirect({
   initialPhone: string;
   documents: { setting: "optional" | "required"; ask: DocumentAsk; uploaded: DocItem[]; retentionDays: number } | null;
   hostName: string;
+  /** Payment receipts the guest already added. */
+  proofs: DocItem[];
 }) {
   const t = useT();
   const [method, setMethod] = useState(methods.length === 1 ? methods[0].id : "");
@@ -61,6 +65,8 @@ export default function PayDirect({
   const [name, setName] = useState("");
   const [phone, setPhone] = useState(initialPhone);
   const [docCount, setDocCount] = useState(documents?.uploaded.length ?? 0);
+  const [proofs, setProofs] = useState(initialProofs); // kept here so they stay when the guest switches method
+  const [uploading, setUploading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const docsMissing = documents?.setting === "required" && docCount === 0;
@@ -70,19 +76,22 @@ export default function PayDirect({
   // Guests pay in another tab or app (Stripe, PayPal, their bank…) and often never come back to say so.
   // When they return after opening a payment button, or after being away a while, ask once.
   const away = useRef<{ since: number; clicked: boolean } | null>(null);
+  // On phones the photo picker or camera also hides the page: choosing a receipt isn't "back from paying".
+  const pickedAt = useRef(0);
   useEffect(() => {
     const onVisibility = () => {
       if (document.visibilityState === "hidden") {
+        if (!away.current?.clicked && Date.now() - pickedAt.current < 60_000) return;
         if (method && !paysOnArrival(method as PayMethodId)) away.current = { since: Date.now(), clicked: away.current?.clicked ?? false };
       } else if (away.current) {
         const { since, clicked } = away.current;
         away.current = null;
-        if ((clicked || Date.now() - since > 20_000) && !busy) back.current?.showModal();
+        if ((clicked || Date.now() - since > 20_000) && !busy && !uploading) back.current?.showModal();
       }
     };
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
-  }, [method, busy]);
+  }, [method, busy, uploading]);
   const confirmBack = () => {
     back.current?.close();
     if (form.current?.checkValidity()) form.current.requestSubmit();
@@ -173,7 +182,7 @@ export default function PayDirect({
                 <Icon name="chevronDown" size={16} className={`text-[var(--muted)] transition-transform ${method === m.id && !folded ? "rotate-180" : ""}`} />
               </label>
               {method === m.id && !folded && (
-                <span className="mt-3 block space-y-2">
+                <div className="mt-3 space-y-2">
                   {m.note && <span className="block text-sm text-[var(--muted)]">{m.note}</span>}
                   {m.rows.map((r) => (
                     <CopyRow key={r.label} {...r} />
@@ -184,7 +193,20 @@ export default function PayDirect({
                       {t("pay.openApp", { method: m.title, amount })} ↗
                     </a>
                   )}
-                </span>
+                  {!paysOnArrival(m.id) && (
+                    <ProofUpload
+                      paymentId={id}
+                      amount={amount}
+                      files={proofs}
+                      onChange={setProofs}
+                      onBusy={setUploading}
+                      onPick={() => {
+                        pickedAt.current = Date.now();
+                        away.current = null;
+                      }}
+                    />
+                  )}
+                </div>
               )}
             </div>
           ))}
@@ -227,10 +249,10 @@ export default function PayDirect({
         {error && <p className="note note-danger mt-4">{error}</p>}
         <button
           type="submit"
-          disabled={busy || docsMissing}
+          disabled={busy || uploading || docsMissing}
           className="btn btn-primary btn-lg mt-5 w-full disabled:cursor-not-allowed"
         >
-          {busy ? t("pay.sending") : docsMissing ? t("pay.uploadFirst") : chosen?.id === "cash" ? t("pay.willPayCash") : chosen?.id === "cardOnArrival" ? t("pay.willPayCardOnArrival") : t("pay.iHavePaid", { amount })}
+          {busy ? t("pay.sending") : uploading ? t("docs.uploading") : docsMissing ? t("pay.uploadFirst") : chosen?.id === "cash" ? t("pay.willPayCash") : chosen?.id === "cardOnArrival" ? t("pay.willPayCardOnArrival") : t("pay.iHavePaid", { amount })}
         </button>
         <p className="mt-3 text-center text-xs text-[var(--muted)]">{t("pay.directFooter")}</p>
       </div>

@@ -9,16 +9,32 @@ import type { DocItem } from "./DocumentUpload";
 const kb = (n: number) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
 /**
- * Optional: the guest adds their payment confirmation (bank-transfer receipt, app screenshot or PDF)
- * so the host can match the money and confirm faster. Only the host can open the files.
+ * Inside the chosen payment method, before "I've paid": the guest adds their payment confirmation (bank
+ * receipt, app screenshot or PDF), so it reaches the host together with "I've paid". Optional: some
+ * receipts arrive later. Only the host can open the files.
  */
-/** `ask`: shown right after the guest taps "I've paid", asking for the receipt (not marked optional). */
-export default function ProofUpload({ paymentId, initial, compact = false, ask = false }: { paymentId: string; initial: DocItem[]; compact?: boolean; ask?: boolean }) {
+export default function ProofUpload({
+  paymentId,
+  amount,
+  files,
+  onChange,
+  onBusy,
+  onPick,
+}: {
+  paymentId: string;
+  amount: string;
+  files: DocItem[];
+  onChange: (files: DocItem[]) => void;
+  onBusy: (busy: boolean) => void;
+  onPick: () => void;
+}) {
   const t = useT();
-  const [files, setFiles] = useState(initial);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusyState] = useState(false);
+  const setBusy = (b: boolean) => {
+    setBusyState(b);
+    onBusy(b);
+  };
   const [error, setError] = useState<string | null>(null);
-  const [added, setAdded] = useState(false);
   const input = useRef<HTMLInputElement>(null);
 
   async function upload(list: FileList | null) {
@@ -32,8 +48,7 @@ export default function ProofUpload({ paymentId, initial, compact = false, ask =
         const res = await apiFetch(`/api/p/${paymentId}/proof`, { method: "POST", body });
         const data = await res.json();
         if (!res.ok) throw new Error(`${file.name}: ${data.error}`);
-        setFiles(data.proofs);
-        setAdded(true);
+        onChange(data.proofs);
       }
     } catch (e) {
       setError(e instanceof Error && e.message ? errorText(e, t) : t("docs.uploadFailed"));
@@ -46,16 +61,16 @@ export default function ProofUpload({ paymentId, initial, compact = false, ask =
   async function remove(id: string) {
     const res = await apiFetch(`/api/p/${paymentId}/proof?doc=${id}`, { method: "DELETE" });
     const data = await res.json();
-    if (res.ok) setFiles(data.proofs);
+    if (res.ok) onChange(data.proofs);
     else setError(errorText(new Error(data.error), t));
   }
 
   return (
-    <div className={compact ? "" : "rounded-xl border border-[var(--line)] p-4"}>
+    <div className="border-t border-[var(--line)] pt-3">
       <div className="flex items-center gap-2 text-sm font-medium">
-        <Icon name="paperclip" size={14} /> {t(ask ? "proof.askTitle" : "proof.title")} {!ask && <span className="font-normal text-[var(--muted)]">{t("common.optional")}</span>}
+        <Icon name="paperclip" size={14} /> {t("proof.title")} <span className="font-normal text-[var(--muted)]">{t("common.optional")}</span>
       </div>
-      <p className="mt-1 text-xs text-[var(--muted)]">{t(ask ? "proof.askHint" : "proof.hint")}</p>
+      <p className="mt-1 text-xs text-[var(--muted)]">{t("proof.hint")}</p>
 
       {files.length > 0 && (
         <ul className="mt-3 space-y-2">
@@ -69,7 +84,7 @@ export default function ProofUpload({ paymentId, initial, compact = false, ask =
           ))}
         </ul>
       )}
-      {added && <p className="mt-2 text-xs text-emerald-300">{t("proof.sent")}</p>}
+      {files.length > 0 && <p className="mt-2 text-xs text-emerald-300">{t("proof.added", { amount })}</p>}
 
       {files.length < 3 && (
         <label className={`mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed border-[var(--line)] px-4 py-3 text-sm font-medium hover:border-[var(--accent)] ${busy ? "opacity-60" : ""}`}>
@@ -80,6 +95,7 @@ export default function ProofUpload({ paymentId, initial, compact = false, ask =
             accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf"
             multiple
             disabled={busy}
+            onClick={onPick}
             onChange={(e) => upload(e.target.files)}
           />
           {busy ? t("docs.uploading") : files.length ? t("proof.addAnother") : t("proof.choose")}

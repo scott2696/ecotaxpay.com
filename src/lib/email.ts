@@ -252,7 +252,7 @@ export async function sendWelcomeEmail(to: { email: string; name: string; locale
   }
 }
 
-/** The guest added proof of payment after telling the host they paid: send it to the host. */
+/** Proof of payment added after the guest told the host they paid (e.g. a page left open): send it to the host. */
 export async function sendProofEmail(paymentId: string) {
   const from = process.env.EMAIL_FROM;
   const p = await getPayment(paymentId);

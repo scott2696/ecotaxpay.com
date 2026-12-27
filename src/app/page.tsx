@@ -65,7 +65,7 @@ export default async function Home() {
         "Payment links in any of 156 currencies, with each currency's own decimals",
         "Personal payment links for guests in their own language",
         "Guests pay the host directly: Visa, Mastercard, Amex, Apple Pay, Google Pay (via the host's card link, e.g. Stripe or SumUp), bank transfer, Revolut, PayPal, Wise, Bizum, MB WAY, Satispay, TWINT, Wero",
-        "The guest says they have paid and can attach their payment receipt; the host is notified, sees where the money was sent, and confirms",
+        "The guest can add their payment receipt under the payment method, then says they have paid; the host is notified, sees where the money was sent, and confirms",
         "Receipt and arrival guide go to the guest only after the host confirms, and the host can send them again by email, WhatsApp or link",
         `Calendar sync with ${PLATFORMS.length - 1}+ platforms: Airbnb, Booking.com, Vrbo, Misterb&b, Expedia, Agoda, channel managers and any iCal link`,
         "Several properties: switch between them, or see upcoming guests and payments for all of them together",
