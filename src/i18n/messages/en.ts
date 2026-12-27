@@ -1391,6 +1391,8 @@ export const en = {
   "dash.toConfirm.other": "{count} guests say they've paid. Check the money has arrived, then confirm.",
   "email.checkConfirm": "Check and confirm",
   "guest.reportedGuide": "Your arrival guide will come with it.",
+  "resend.short": "Send",
+  "resend.shortAgain": "Send again",
   "resend.guide": "Send guide",
   "resend.guideAgain": "Send guide again",
   "resend.receipt": "Send receipt",

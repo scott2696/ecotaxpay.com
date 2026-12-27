@@ -186,7 +186,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                   <div className="mt-0.5 text-xs text-[var(--muted)]">{p.quote.manual ? <span className="inline-flex items-center gap-1"><Icon name="zap" size={11} /> {capFirst(quoteTitle(p.quote, t))}</span> : p.quote.regionName.split(" (")[0]}</div>
       </>
     ),
-    guests: <>{p.quote.manual ? "—" : p.guestsToConfirm ? <span className="text-sky-200">{t("dash.guestsToConfirm")}</span> : t("dash.guestsTaxable", { total: p.quote.adults + p.quote.childAges.length, taxable: p.quote.taxableGuests })}</>,
+    guests: <>{p.quote.manual ? "—" : p.guestsToConfirm ? <span className="text-sky-200">{t("dash.guestsToConfirm")}</span> : t("dash.guestsTaxable", { total: p.quote.adults + p.quote.childAges.length, taxable: p.quote.taxableGuests }).replace(/\((\d+) /, "($1\u00a0")}</>,
     total: fm(p.quote.totalCents, p.quote.currency),
     status: (
       <>
@@ -209,7 +209,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
       </>
     ),
     actions: (
-                  <div className="flex flex-wrap items-center justify-end gap-1.5 max-xl:justify-start">
+                  <div className="flex flex-wrap items-center justify-end gap-1.5 max-xl:justify-start xl:flex-nowrap xl:has-[details[open]]:flex-wrap">
                   {p.receiptNumber ? (
                     <>
                       <a href={`/api/receipt/${p.id}`} target="_blank" className="btn btn-secondary btn-sm">
@@ -231,9 +231,9 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                         />
                       )}
                       {!p.creditNoteNumber && (
-                        <details className="group open:w-full">
+                        <details className="group open:order-last open:w-full">
                           <summary className="btn btn-quiet btn-sm btn-icon ms-auto list-none group-open:bg-white/[0.06] [&::-webkit-details-marker]:hidden" aria-label={t("dash.refund")} title={t("dash.refund")}>
-                            <Icon name="refresh" size={14} />
+                            <Icon name="undo" size={15} />
                           </summary>
                           <form action={refundPaid.bind(null, p.id)} className="note ms-auto mt-2 w-72 max-w-full flex-col whitespace-normal text-start">
                             <p className="font-medium">{t("dash.refund")}</p>
@@ -268,7 +268,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                           </button>
                         </form>
                       ) : (
-                        <details className="group open:w-full">
+                        <details className="group open:order-last open:w-full">
                           <summary className={`btn btn-sm list-none [&::-webkit-details-marker]:hidden ${p.reportedPaidAt ? "btn-primary" : "btn-secondary"}`}>
                             <Icon name="check" size={14} /> {t(p.reportedPaidAt ? "dash.confirmReceived" : "dash.markCash")}
                           </summary>
@@ -286,7 +286,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                     </>
                   )}
                   {/* Opens inside the row (never clipped by the table, even on the last row). */}
-                  <details className="group open:w-full">
+                  <details className="group open:order-last open:w-full">
                     <summary className="btn btn-quiet btn-sm btn-icon ms-auto list-none hover:text-red-300 group-open:bg-red-500/10 group-open:text-red-300 [&::-webkit-details-marker]:hidden" aria-label={t("dash.remove")} title={t("dash.remove")}>
                       <Icon name="trash" size={15} />
                     </summary>
@@ -484,7 +484,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
         })}
       </section>
       <section className="panel hidden overflow-x-auto xl:block">
-        <table className="table-pro min-w-[760px] [&_td]:px-2.5 [&_th]:px-2.5">
+        <table className="table-pro min-w-[760px] [&_.pill]:whitespace-normal [&_td]:px-2 [&_th]:px-2 2xl:[&_td]:px-2.5 2xl:[&_th]:px-2.5">
           <thead>
             <tr>
               {[t("dash.col.guest"), t("dash.col.stay"), t("receipt.guests"), t("dash.col.total"), t("dash.col.status"), ""].map((h, i) => (
@@ -502,7 +502,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                 <tr key={p.id}>
                   <td>{c.guest}</td>
                   <td>{c.stay}</td>
-                  <td className="whitespace-nowrap">{c.guests}</td>
+                  <td>{c.guests}</td>
                   <td className="font-semibold tabular-nums">{c.total}</td>
                   <td>{c.status}</td>
                   <td className="min-w-36 text-end">{c.actions}</td>

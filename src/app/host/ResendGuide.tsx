@@ -12,9 +12,9 @@ export default function ResendGuide({ id, email, phone, text, guide, sent }: { i
   const [result, action, busy] = useActionState(resendGuide.bind(null, id), null);
   const label = t(guide ? (sent ? "resend.guideAgain" : "resend.guide") : sent ? "resend.receiptAgain" : "resend.receipt");
   return (
-    <details className="group open:w-full">
-      <summary className="btn btn-secondary btn-sm list-none [&::-webkit-details-marker]:hidden">
-        <Icon name="mail" size={14} /> {label}
+    <details className="group open:order-last open:w-full">
+      <summary className="btn btn-secondary btn-sm list-none whitespace-nowrap [&::-webkit-details-marker]:hidden" title={label} aria-label={label}>
+        <Icon name="mail" size={14} /> {t(sent ? "resend.shortAgain" : "resend.short")}
       </summary>
       <div className="dialog ms-auto mt-2 w-80 max-w-full whitespace-normal p-4 text-start text-sm">
         <p className="font-medium">{t(guide ? "resend.title" : "resend.titleReceipt")}</p>

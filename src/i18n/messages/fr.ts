@@ -1401,6 +1401,8 @@ export const fr: LocaleMessages = {
   "dash.toConfirm.other": "{count} voyageurs indiquent avoir payé. Vérifiez que l'argent est arrivé, puis confirmez.",
   "email.checkConfirm": "Vérifier et confirmer",
   "guest.reportedGuide": "Votre guide d'arrivée l'accompagnera.",
+  "resend.short": "Envoyer",
+  "resend.shortAgain": "Renvoyer",
   "resend.guide": "Envoyer le guide",
   "resend.guideAgain": "Renvoyer le guide",
   "resend.receipt": "Envoyer le reçu",

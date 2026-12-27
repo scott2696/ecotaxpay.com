@@ -1434,6 +1434,8 @@ export const mt: LocaleMessages = {
   "dash.toConfirm.other": "{count} mistednin jgħidu li ħallsu. Iċċekkja li l-flus waslu, imbagħad ikkonferma.",
   "email.checkConfirm": "Iċċekkja u kkonferma",
   "guest.reportedGuide": "Il-gwida tal-wasla tiegħek tasal magħha.",
+  "resend.short": "Ibgħat",
+  "resend.shortAgain": "Erġa' ibgħat",
   "resend.guide": "Ibgħat il-gwida",
   "resend.guideAgain": "Erġa' ibgħat il-gwida",
   "resend.receipt": "Ibgħat l-irċevuta",
