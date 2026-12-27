@@ -295,7 +295,7 @@ function ScreenSend() {
   const t = useT();
   const d = useDemo();
   const url = "ecotaxpay.com/p/7naxetcg";
-  const msg = t("send.message", { name: d.guestFirst, property: d.propertyShort, from: d.fromShort, to: d.toShort, tax: d.taxName, amount: d.amount, url });
+  const msg = t("send.message", { name: d.guestFirst, property: d.propertyShort, from: d.fromShort, to: d.toShort, tax: d.taxName, amount: d.amount, url, host: d.propertyShort });
   const [before, after] = msg.split(url);
   return (
     <div className="-mx-5 -mb-6 -mt-14 flex h-[calc(100%+5rem)] flex-col bg-[#0b141a] text-[#e9edef]">

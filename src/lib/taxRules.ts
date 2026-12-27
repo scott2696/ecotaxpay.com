@@ -501,7 +501,7 @@ export const COUNTRIES: Country[] = [
         accommodationTypes: sameRate({ basis: "person_night", seasons: [{ from: "01-01", to: "12-31", rateCents: 5000 }] }, "any accommodation", EVERY_TYPE),
         notes: "CZK 50 per person per night. Under-18 exemption from the Czech local fees law. Prague 1 is pushing for an increase; none adopted as of Nov 2026.",
         verifiedOn: "2026-11-28",
-        sources: ["https://sdileneubytovani.praha.eu/jnp/en/for_accommodation_providers/local_tourist_fee.html"],
+        sources: ["https://www.praha7.cz/potrebuji-zaridit/mistni-poplatky/mistni-poplatek-z-pobytu/"],
       },
     ],
   },
@@ -602,7 +602,7 @@ export const COUNTRIES: Country[] = [
         verifiedOn: "2026-11-28",
         sources: [
           "https://files.hawaii.gov/tax/news/announce/ann25-03.pdf",
-          "https://www.honolulu.gov/bfs/wp-content/uploads/sites/62/2025/05/OTAT_Announcement_2022-01.pdf",
+          "https://www.honolulu.gov/bfs/otat/",
         ],
       },
     ],
