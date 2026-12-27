@@ -556,35 +556,6 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
           <a href={exportHref} className="btn btn-primary btn-sm"><Icon name="download" size={14} /> {t("range.export")}</a>
         </div>
       )}
-      {/* Malta hosts: one CSV per return for the Eco Contribution Portal (stays by check-in date). */}
-      {(() => {
-        const malta = properties.filter((p) => p.regionId === MALTA_REGION_ID);
-        if (selected || !malta.length) return null; // the file covers every property
-        const missing = malta.filter((p) => !p.licenceNumber);
-        return (
-          <div className="panel mb-4 px-4 py-3 text-sm">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="min-w-0">
-                <div className="font-medium">🇲🇹 {t("dash.maltaExport")}</div>
-                <p className="mt-0.5 text-xs text-[var(--muted)]">{t("dash.maltaExportHint")}</p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {recentPeriods(new Date().toISOString().slice(0, 10)).map((q) => (
-                  <a key={q} href={`/api/host/export/malta?period=${q}`} className="btn btn-secondary btn-sm"><Icon name="download" size={13} /> {q.includes("Q") ? q.replace("-", " ") : date(`${q}-01`, locale, { month: "long", year: "numeric" })}</a>
-                ))}
-              </div>
-            </div>
-            {missing.length > 0 && (
-              <p className="mt-2 text-xs text-amber-200">
-                {t("dash.maltaNoLicence", { names: "" })}
-                {missing.map((p, i) => (
-                  <span key={p.id}>{i ? ", " : ""}<Link href={`/host/properties/${p.id}`} className="underline">{p.name}</Link></span>
-                ))}
-              </p>
-            )}
-          </div>
-        );
-      })()}
       {/* Phones: one card per transaction (every field visible). Wider screens: the table. */}
       <section className="space-y-3 xl:hidden">
         {list.rows.length === 0 && <p className="panel px-4 py-10 text-center text-sm text-[var(--muted)]">{q || status ? t("find.none") : from || to ? t("range.none") : selected ? t("dash.noGuestsFor", { name: selected.name }) : t("dash.noLinks")}</p>}
@@ -644,6 +615,35 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
           </span>
         </nav>
       )}
+      {/* Malta hosts: one CSV per return for the Eco Contribution Portal (stays by check-in date). */}
+      {(() => {
+        const malta = properties.filter((p) => p.regionId === MALTA_REGION_ID);
+        if (selected || !malta.length) return null; // the file covers every property
+        const missing = malta.filter((p) => !p.licenceNumber);
+        return (
+          <div className="panel mt-4 px-4 py-3 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="font-medium">🇲🇹 {t("dash.maltaExport")}</div>
+                <p className="mt-0.5 text-xs text-[var(--muted)]">{t("dash.maltaExportHint")}</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {recentPeriods(new Date().toISOString().slice(0, 10)).map((q) => (
+                  <a key={q} href={`/api/host/export/malta?period=${q}`} className="btn btn-secondary btn-sm"><Icon name="download" size={13} /> {q.includes("Q") ? q.replace("-", " ") : date(`${q}-01`, locale, { month: "long", year: "numeric" })}</a>
+                ))}
+              </div>
+            </div>
+            {missing.length > 0 && (
+              <p className="mt-2 text-xs text-amber-200">
+                {t("dash.maltaNoLicence", { names: "" })}
+                {missing.map((p, i) => (
+                  <span key={p.id}>{i ? ", " : ""}<Link href={`/host/properties/${p.id}`} className="underline">{p.name}</Link></span>
+                ))}
+              </p>
+            )}
+          </div>
+        );
+      })()}
     </PageBody>
   );
 }
