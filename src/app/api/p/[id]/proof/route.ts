@@ -64,6 +64,8 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
   const { id } = await params;
   const p = await open(id);
   if (!p) return NextResponse.json({ error: t("err.docsLocked") }, { status: 400 });
+  // Once the host has been told, the receipt stays (the guest can go back and pay again to change it).
+  if (p.reportedPaidAt) return NextResponse.json({ error: t("err.docsLocked") }, { status: 400 });
   const proofs = await removeDocument(id, new URL(req.url).searchParams.get("doc") ?? "", "proofs");
   return NextResponse.json({ proofs: list(proofs ?? p.proofs) });
 }

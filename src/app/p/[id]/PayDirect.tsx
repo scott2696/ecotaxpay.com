@@ -66,6 +66,8 @@ export default function PayDirect({
   const [phone, setPhone] = useState(initialPhone);
   const [docCount, setDocCount] = useState(documents?.uploaded.length ?? 0);
   const [proofs, setProofs] = useState(initialProofs);
+  const [proofMissing, setProofMissing] = useState(false); // tapped "I've paid" without the required receipt
+  const proofSection = useRef<HTMLDivElement>(null);
   const [uploading, setUploading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -106,6 +108,11 @@ export default function PayDirect({
   async function report(e: React.FormEvent) {
     e.preventDefault();
     if (!method) return setError(t("pay.chooseMethod"));
+    if (!proofs.length) {
+      setProofMissing(true);
+      proofSection.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
@@ -213,9 +220,11 @@ export default function PayDirect({
       </div>
 
       <ProofUpload
+        ref={proofSection}
         paymentId={id}
         amount={amount}
         files={proofs}
+        missing={proofMissing && !proofs.length}
         onChange={setProofs}
         onBusy={setUploading}
         onPick={() => {

@@ -10,20 +10,25 @@ const kb = (n: number) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB
 
 /**
  * Its own section below the payment options, before "I've paid": the guest adds their payment confirmation (bank
- * receipt, app screenshot or PDF), so it reaches the host together with "I've paid". Optional: some
- * receipts arrive later. Only the host can open the files.
+ * receipt, app screenshot or PDF), so it reaches the host together with "I've paid". Required:
+ * the host checks it before confirming. Only the host can open the files.
  */
 export default function ProofUpload({
+  ref,
   paymentId,
   amount,
   files,
+  missing,
   onChange,
   onBusy,
   onPick,
 }: {
+  ref: React.Ref<HTMLDivElement>;
   paymentId: string;
   amount: string;
   files: DocItem[];
+  /** The guest tapped "I've paid" without a receipt. */
+  missing: boolean;
   onChange: (files: DocItem[]) => void;
   onBusy: (busy: boolean) => void;
   onPick: () => void;
@@ -66,9 +71,9 @@ export default function ProofUpload({
   }
 
   return (
-    <div className="panel panel-pad">
+    <div ref={ref} className="panel panel-pad">
       <div className="flex items-center gap-2 text-sm font-medium">
-        <Icon name="paperclip" size={14} /> {t("proof.title")} <span className="font-normal text-[var(--muted)]">{t("common.optional")}</span>
+        <Icon name="paperclip" size={14} /> {t("proof.title")} <span className="font-normal text-red-300">{t("common.required")}</span>
       </div>
       <p className="mt-1 text-xs text-[var(--muted)]">{t("proof.hint")}</p>
 
@@ -87,7 +92,7 @@ export default function ProofUpload({
       {files.length > 0 && <p className="mt-2 text-xs text-emerald-300">{t("proof.added", { amount })}</p>}
 
       {files.length < 3 && (
-        <label className={`mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed border-[var(--line)] px-4 py-3 text-sm font-medium hover:border-[var(--accent)] ${busy ? "opacity-60" : ""}`}>
+        <label className={`mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed ${missing ? "border-red-300" : "border-[var(--line)]"} px-4 py-3 text-sm font-medium hover:border-[var(--accent)] ${busy ? "opacity-60" : ""}`}>
           <input
             ref={input}
             type="file"
@@ -101,6 +106,7 @@ export default function ProofUpload({
           {busy ? t("docs.uploading") : files.length ? t("proof.addAnother") : t("proof.choose")}
         </label>
       )}
+      {missing && !error && <p role="alert" className="mt-2 text-sm text-red-300">{t("proof.needed")}</p>}
       {error && <p className="mt-2 text-sm text-red-300">{error}</p>}
     </div>
   );

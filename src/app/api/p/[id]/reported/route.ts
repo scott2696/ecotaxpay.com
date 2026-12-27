@@ -33,6 +33,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const phone = normalizePhone(rawPhone);
   if (rawPhone && !phone) return NextResponse.json({ error: t("err.whatsapp") }, { status: 400 });
 
+  // The host confirms against the guest's payment receipt, so it is required.
+  if (!found.proofs?.length) return NextResponse.json({ error: t("proof.needed") }, { status: 400 });
+
   // Links made from a calendar booking may have no name: the guest gives it here (it then shows on
   // the host's booking list, the payments table, the CSV export and the receipt).
   const name = String(body.name ?? "").trim().replace(/\s+/g, " ").slice(0, 120);

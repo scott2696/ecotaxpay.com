@@ -37,7 +37,7 @@ export default function Privacy() {
           <tr><td>Hosts</td><td>Apartments, arrival guides, calendar links, payment links you create</td><td>Providing the Service</td></tr>
           <tr><td>Guests</td><td>Name, email, optional WhatsApp number, stay dates, number and ages of guests, booking reference, language</td><td>Calculating and collecting the tax, sending the receipt and arrival guide</td></tr>
           <tr><td>Guests (only if the Host asks)</td><td>Identity documents such as passport or ID card images</td><td>The Host&apos;s registration or verification obligations</td></tr>
-          <tr><td>Guests (optional)</td><td>Proof of payment the guest chooses to upload, such as a bank-transfer confirmation or app screenshot (may show the guest&apos;s name, bank and account details)</td><td>Helping the Host match and confirm the guest&apos;s payment</td></tr>
+          <tr><td>Guests</td><td>Proof of payment the guest uploads before telling the Host they have paid, such as a bank-transfer confirmation or app screenshot (may show the guest&apos;s name, bank and account details)</td><td>Helping the Host match and confirm the guest&apos;s payment</td></tr>
           <tr><td>Anyone</td><td>Contact-form messages</td><td>Answering you</td></tr>
           <tr><td>Anyone</td><td>Technical data (IP address, browser) in server logs</td><td>Security and preventing abuse</td></tr>
         </tbody>
