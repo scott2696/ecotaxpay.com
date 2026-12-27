@@ -1371,7 +1371,7 @@ export const en = {
   "guestSteps.title": "How to pay",
   "guestSteps.step1": "Send exactly {amount} using the details above.",
   "guestSteps.step2": "Write the reference {ref} in the payment description, so {host} can find your payment.",
-  "guestSteps.step3": "Come back here and add your payment receipt under the payment option you chose. Then tap “I've paid {amount}”.",
+  "guestSteps.step3": "Come back here and add your payment receipt in the section below. Then tap “I've paid {amount}”.",
   "guestSteps.step4": "{host} confirms once the money arrives, and you'll get your receipt and arrival guide by email.",
   "guestSteps.step4bank": "{host} confirms once the money arrives. Bank transfers can take 1–2 working days; then you'll get your receipt and arrival guide by email.",
   "guest.reportedBank": "Bank transfers can take 1–2 working days to arrive.",

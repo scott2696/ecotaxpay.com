@@ -1381,7 +1381,7 @@ export const fr: LocaleMessages = {
   "guestSteps.title": "Comment payer",
   "guestSteps.step1": "Envoyez exactement {amount} avec les coordonnées ci-dessus.",
   "guestSteps.step2": "Indiquez la référence {ref} dans le libellé, pour que {host} retrouve votre paiement.",
-  "guestSteps.step3": "Revenez ici et ajoutez votre preuve de paiement sous le moyen de paiement choisi. Appuyez ensuite sur « J'ai payé {amount} ».",
+  "guestSteps.step3": "Revenez ici et ajoutez votre preuve de paiement dans la section ci-dessous. Appuyez ensuite sur « J'ai payé {amount} ».",
   "guestSteps.step4": "{host} confirme à l'arrivée de l'argent, et vous recevrez votre reçu et votre guide d'arrivée par e-mail.",
   "guestSteps.step4bank": "{host} confirme à l'arrivée de l'argent. Un virement peut prendre 1 à 2 jours ouvrés ; vous recevrez ensuite votre reçu et votre guide d'arrivée par e-mail.",
   "guest.reportedBank": "Un virement peut prendre 1 à 2 jours ouvrés pour arriver.",

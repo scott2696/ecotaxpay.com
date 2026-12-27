@@ -9,7 +9,7 @@ import type { DocItem } from "./DocumentUpload";
 const kb = (n: number) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
 /**
- * Inside the chosen payment method, before "I've paid": the guest adds their payment confirmation (bank
+ * Its own section below the payment options, before "I've paid": the guest adds their payment confirmation (bank
  * receipt, app screenshot or PDF), so it reaches the host together with "I've paid". Optional: some
  * receipts arrive later. Only the host can open the files.
  */
@@ -66,7 +66,7 @@ export default function ProofUpload({
   }
 
   return (
-    <div className="border-t border-[var(--line)] pt-3">
+    <div className="panel panel-pad">
       <div className="flex items-center gap-2 text-sm font-medium">
         <Icon name="paperclip" size={14} /> {t("proof.title")} <span className="font-normal text-[var(--muted)]">{t("common.optional")}</span>
       </div>

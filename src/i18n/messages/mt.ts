@@ -1414,7 +1414,7 @@ export const mt: LocaleMessages = {
   "guestSteps.title": "Kif tħallas",
   "guestSteps.step1": "Ibgħat eżattament {amount} bid-dettalji ta' hawn fuq.",
   "guestSteps.step2": "Ikteb ir-referenza {ref} fid-deskrizzjoni tal-ħlas, biex {host} isib il-ħlas tiegħek.",
-  "guestSteps.step3": "Erġa' ejja hawn u żid il-prova tal-ħlas taħt il-metodu li għażilt. Imbagħad agħfas “Ħallast {amount}”.",
+  "guestSteps.step3": "Erġa' ejja hawn u żid il-prova tal-ħlas fit-taqsima ta' hawn taħt. Imbagħad agħfas “Ħallast {amount}”.",
   "guestSteps.step4": "{host} jikkonferma meta jaslu l-flus, u tirċievi l-irċevuta u l-gwida tal-wasla bl-email.",
   "guestSteps.step4bank": "{host} jikkonferma meta jaslu l-flus. It-trasferimenti bankarji jistgħu jieħdu 1–2 jiem tax-xogħol; imbagħad tirċievi l-irċevuta u l-gwida tal-wasla bl-email.",
   "guest.reportedBank": "It-trasferimenti bankarji jistgħu jieħdu 1–2 jiem tax-xogħol biex jaslu.",

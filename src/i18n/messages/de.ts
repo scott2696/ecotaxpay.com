@@ -1381,7 +1381,7 @@ export const de: LocaleMessages = {
   "guestSteps.title": "So bezahlen Sie",
   "guestSteps.step1": "Senden Sie genau {amount} mit den Angaben oben.",
   "guestSteps.step2": "Geben Sie die Referenz {ref} im Verwendungszweck an, damit {host} Ihre Zahlung findet.",
-  "guestSteps.step3": "Kommen Sie hierher zurück und fügen Sie Ihren Zahlungsbeleg bei der gewählten Zahlungsart hinzu. Tippen Sie dann auf „Ich habe {amount} bezahlt“.",
+  "guestSteps.step3": "Kommen Sie hierher zurück und fügen Sie Ihren Zahlungsbeleg im Abschnitt unten hinzu. Tippen Sie dann auf „Ich habe {amount} bezahlt“.",
   "guestSteps.step4": "{host} bestätigt, sobald das Geld eingeht, und Sie erhalten Beleg und Anreiseinfos per E-Mail.",
   "guestSteps.step4bank": "{host} bestätigt, sobald das Geld eingeht. Überweisungen können 1–2 Werktage dauern; danach erhalten Sie Beleg und Anreiseinfos per E-Mail.",
   "guest.reportedBank": "Überweisungen können 1–2 Werktage dauern.",

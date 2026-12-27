@@ -65,7 +65,7 @@ export default function PayDirect({
   const [name, setName] = useState("");
   const [phone, setPhone] = useState(initialPhone);
   const [docCount, setDocCount] = useState(documents?.uploaded.length ?? 0);
-  const [proofs, setProofs] = useState(initialProofs); // kept here so they stay when the guest switches method
+  const [proofs, setProofs] = useState(initialProofs);
   const [uploading, setUploading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -193,19 +193,6 @@ export default function PayDirect({
                       {t("pay.openApp", { method: m.title, amount })} ↗
                     </a>
                   )}
-                  {!paysOnArrival(m.id) && (
-                    <ProofUpload
-                      paymentId={id}
-                      amount={amount}
-                      files={proofs}
-                      onChange={setProofs}
-                      onBusy={setUploading}
-                      onPick={() => {
-                        pickedAt.current = Date.now();
-                        away.current = null;
-                      }}
-                    />
-                  )}
                 </div>
               )}
             </div>
@@ -224,6 +211,18 @@ export default function PayDirect({
           </div>
         )}
       </div>
+
+      <ProofUpload
+        paymentId={id}
+        amount={amount}
+        files={proofs}
+        onChange={setProofs}
+        onBusy={setUploading}
+        onPick={() => {
+          pickedAt.current = Date.now();
+          away.current = null;
+        }}
+      />
 
       <div className="panel panel-pad">
         <div className="mb-3 text-sm font-medium">{t("pay.receiptWhere")}</div>

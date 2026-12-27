@@ -1381,7 +1381,7 @@ export const it: LocaleMessages = {
   "guestSteps.title": "Come pagare",
   "guestSteps.step1": "Invia esattamente {amount} con i dati qui sopra.",
   "guestSteps.step2": "Scrivi il riferimento {ref} nella causale, così {host} trova il tuo pagamento.",
-  "guestSteps.step3": "Torna qui e aggiungi la ricevuta del pagamento sotto il metodo che hai scelto. Poi tocca «Ho pagato {amount}».",
+  "guestSteps.step3": "Torna qui e aggiungi la ricevuta del pagamento nella sezione qui sotto. Poi tocca «Ho pagato {amount}».",
   "guestSteps.step4": "{host} conferma all'arrivo del denaro e riceverai via email la ricevuta e la guida di arrivo.",
   "guestSteps.step4bank": "{host} conferma all'arrivo del denaro. I bonifici possono richiedere 1–2 giorni lavorativi; poi riceverai via email la ricevuta e la guida di arrivo.",
   "guest.reportedBank": "I bonifici possono richiedere 1–2 giorni lavorativi per arrivare.",
