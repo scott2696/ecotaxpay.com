@@ -8,7 +8,7 @@ import ContactForm from "./ContactForm";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
-  return pageMeta("/contact", t("contact.metaTitle", { brand: site.name }), t("contact.metaDescription"));
+  return pageMeta("/contact", t("contact.metaTitle", { brand: site.name }), t("contact.metaDescription", { brand: site.name }));
 }
 
 export default async function Contact() {
@@ -17,7 +17,7 @@ export default async function Contact() {
     <PageShell
       title={t("contact.title")}
       lead={t("contact.lead")}
-      schema={graph(siteSchema(), pageSchema("ContactPage", "/contact", t("contact.title"), t("contact.metaDescription"), locale))}
+      schema={graph(siteSchema(), pageSchema("ContactPage", "/contact", t("contact.title"), t("contact.metaDescription", { brand: site.name }), locale))}
     >
       <div className="grid gap-10 md:grid-cols-[1fr_260px]">
         <ContactForm />

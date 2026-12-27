@@ -9,7 +9,7 @@ import { graph, pageMeta, pageSchema, siteSchema } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
-  return pageMeta("/about", t("about.metaTitle", { brand: site.name }), t("about.metaDescription"));
+  return pageMeta("/about", t("about.metaTitle", { brand: site.name }), t("about.metaDescription", { brand: site.name }));
 }
 
 const VALUES = ["accurate", "simple", "private", "fair"] as const;
@@ -20,7 +20,7 @@ export default async function About() {
     <PageShell
       title={t("about.title")}
       lead={t("about.lead")}
-      schema={graph(siteSchema(), pageSchema("AboutPage", "/about", t("about.title"), t("about.metaDescription"), locale))}
+      schema={graph(siteSchema(), pageSchema("AboutPage", "/about", t("about.title"), t("about.metaDescription", { brand: site.name }), locale))}
     >
       <TopCta text={t("cta.about.title")} label={t("home.start")} href={registerHref("about-top")} />
       <div className="space-y-12">

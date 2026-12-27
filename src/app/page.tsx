@@ -7,6 +7,7 @@ import Hero from "@/components/home/Hero";
 import { CtaBand, registerHref } from "@/components/cta/Cta";
 import { AfterPayment, FAQ_IDS, Faq, Features, FinalCta, Global, Pricing } from "@/components/home/Sections";
 import PromoVideo from "@/components/home/PromoVideo";
+import { promoVideoSchema } from "@/lib/promoVideo";
 import Showcase from "@/components/home/Showcase";
 import { Accuracy, Audience, Comparison, DestinationCards, Problem } from "@/components/home/MoreSections";
 import StickyCta from "@/components/home/StickyCta";
@@ -64,7 +65,8 @@ export default async function Home() {
         "Payment links in any of 156 currencies, with each currency's own decimals",
         "Personal payment links for guests in their own language",
         "Guests pay the host directly: Visa, Mastercard, Amex, Apple Pay, Google Pay (via the host's card link, e.g. Stripe or SumUp), bank transfer, Revolut, PayPal, Wise, Bizum, MB WAY, Satispay, TWINT, Wero",
-        "Guests are prompted to confirm once they have paid; the host confirms and the receipt is issued",
+        "The guest says they have paid and can attach their payment receipt; the host is notified, sees where the money was sent, and confirms",
+        "Receipt and arrival guide go to the guest only after the host confirms, and the host can send them again by email, WhatsApp or link",
         `Calendar sync with ${PLATFORMS.length - 1}+ platforms: Airbnb, Booking.com, Vrbo, Misterb&b, Expedia, Agoda, channel managers and any iCal link`,
         "Several properties: switch between them, or see upcoming guests and payments for all of them together",
         "Hotels, hostels and B&Bs: unlimited rooms inside each property",
@@ -81,6 +83,7 @@ export default async function Home() {
       offers: [hostOffer(), managerOffer()],
       publisher: { "@id": `${site.baseUrl}/#organization` },
     },
+    promoVideoSchema(),
     {
       "@type": "FAQPage",
       mainEntity: malta

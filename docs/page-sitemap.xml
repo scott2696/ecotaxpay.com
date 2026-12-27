@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ecotaxpay.com/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/"/>
@@ -10,9 +10,17 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/"/>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <video:video>
+      <video:thumbnail_loc>https://ecotaxpay.com/media/promo-poster.jpg</video:thumbnail_loc>
+      <video:title>Eco Tax Pay in 30 seconds: collect eco-tax before your guests arrive</video:title>
+      <video:description>How holiday-rental hosts collect tourist tax with Eco Tax Pay: add your property, send one link, the guest pays online, you confirm the payment, and the guest gets the receipt and arrival guide.</video:description>
+      <video:content_loc>https://ecotaxpay.com/media/promo.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-27T20:00:00+01:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://ecotaxpay.com/es/</loc>
@@ -23,9 +31,17 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/"/>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <video:video>
+      <video:thumbnail_loc>https://ecotaxpay.com/media/promo-poster.jpg</video:thumbnail_loc>
+      <video:title>Eco Tax Pay in 30 seconds: collect eco-tax before your guests arrive</video:title>
+      <video:description>How holiday-rental hosts collect tourist tax with Eco Tax Pay: add your property, send one link, the guest pays online, you confirm the payment, and the guest gets the receipt and arrival guide.</video:description>
+      <video:content_loc>https://ecotaxpay.com/media/promo.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-27T20:00:00+01:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://ecotaxpay.com/it/</loc>
@@ -36,9 +52,17 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/"/>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <video:video>
+      <video:thumbnail_loc>https://ecotaxpay.com/media/promo-poster.jpg</video:thumbnail_loc>
+      <video:title>Eco Tax Pay in 30 seconds: collect eco-tax before your guests arrive</video:title>
+      <video:description>How holiday-rental hosts collect tourist tax with Eco Tax Pay: add your property, send one link, the guest pays online, you confirm the payment, and the guest gets the receipt and arrival guide.</video:description>
+      <video:content_loc>https://ecotaxpay.com/media/promo.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-27T20:00:00+01:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://ecotaxpay.com/fr/</loc>
@@ -49,9 +73,17 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/"/>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <video:video>
+      <video:thumbnail_loc>https://ecotaxpay.com/media/promo-poster.jpg</video:thumbnail_loc>
+      <video:title>Eco Tax Pay in 30 seconds: collect eco-tax before your guests arrive</video:title>
+      <video:description>How holiday-rental hosts collect tourist tax with Eco Tax Pay: add your property, send one link, the guest pays online, you confirm the payment, and the guest gets the receipt and arrival guide.</video:description>
+      <video:content_loc>https://ecotaxpay.com/media/promo.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-27T20:00:00+01:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://ecotaxpay.com/de/</loc>
@@ -62,9 +94,17 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/"/>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <video:video>
+      <video:thumbnail_loc>https://ecotaxpay.com/media/promo-poster.jpg</video:thumbnail_loc>
+      <video:title>Eco Tax Pay in 30 seconds: collect eco-tax before your guests arrive</video:title>
+      <video:description>How holiday-rental hosts collect tourist tax with Eco Tax Pay: add your property, send one link, the guest pays online, you confirm the payment, and the guest gets the receipt and arrival guide.</video:description>
+      <video:content_loc>https://ecotaxpay.com/media/promo.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-27T20:00:00+01:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://ecotaxpay.com/mt/</loc>
@@ -75,9 +115,17 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/"/>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <video:video>
+      <video:thumbnail_loc>https://ecotaxpay.com/media/promo-poster.jpg</video:thumbnail_loc>
+      <video:title>Eco Tax Pay in 30 seconds: collect eco-tax before your guests arrive</video:title>
+      <video:description>How holiday-rental hosts collect tourist tax with Eco Tax Pay: add your property, send one link, the guest pays online, you confirm the payment, and the guest gets the receipt and arrival guide.</video:description>
+      <video:content_loc>https://ecotaxpay.com/media/promo.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-27T20:00:00+01:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://ecotaxpay.com/about/</loc>
@@ -88,7 +136,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/about/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/about/"/>
-    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -101,7 +149,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/about/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/about/"/>
-    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -114,7 +162,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/about/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/about/"/>
-    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -127,7 +175,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/about/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/about/"/>
-    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -140,7 +188,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/about/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/about/"/>
-    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -153,7 +201,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/about/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/about/"/>
-    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -166,7 +214,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/contact/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/contact/"/>
-    <lastmod>2026-11-20T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -179,7 +227,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/contact/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/contact/"/>
-    <lastmod>2026-11-20T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -192,7 +240,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/contact/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/contact/"/>
-    <lastmod>2026-11-20T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -205,7 +253,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/contact/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/contact/"/>
-    <lastmod>2026-11-20T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -218,7 +266,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/contact/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/contact/"/>
-    <lastmod>2026-11-20T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -231,7 +279,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://ecotaxpay.com/de/contact/"/>
     <xhtml:link rel="alternate" hreflang="mt" href="https://ecotaxpay.com/mt/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/contact/"/>
-    <lastmod>2026-11-20T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-27T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

@@ -4,12 +4,12 @@
 
 Rates on this site are checked against official sources (city councils, tourism authorities), dated, and every change is published in a public changelog. All content is available in English, Spanish, Italian, French, German and Maltese (/es/, /it/, /fr/, /de/, /mt/).
 
-## Malta eco contribution (home market) — checked 28 November 2026
-- Rate: €1.50 per night for every guest aged 18 or over, since 1 July 2026; capped at €22.50 per person per visit (15 nights). Children under 18 do not pay.
-- Collected by the licensed accommodation operator, shown as a separate item on the fiscal receipt (no VAT, no commission), and declared and paid quarterly on the official Eco Contribution Portal, eco-contribution.com, from Q3 2026 (by 15 May, 15 August, 15 November and 15 February, moved to the next working day if needed; nil returns required).
+## Malta eco contribution (home market), checked 26 December 2026
+- Check-in until 31 December 2026: €1.50 per night for every guest aged 18 or over, capped at €22.50 per person per visit (15 nights). Children under 18 do not pay.
+- Collected by the licensed accommodation operator, shown as a separate item on the fiscal receipt (no VAT, no commission), and declared and paid on the official Eco Contribution Portal, eco-contribution.com. Returns are quarterly up to Q4 2026 (due 15 February 2027) and monthly from January 2027 (due by the last day of the following month; January 2027 is due 28 February 2027).
 - Airbnb and Booking.com do not collect it; the host does.
-- 2027: Budget 2027 (26 October 2026) announced €10 per adult per night for short lets (cap €80) and €8 for hotels and guest houses (cap €64) from 1 January 2027. No legal notice had been published when last checked, so €1.50 still applies.
-- Rate and cap are set by the check-in date for the whole stay; the stay is declared in the quarter of its check-in date. Guests count as 18+ unless the operator records an age check (no ID copies kept).
+- Check-in from 1 January 2027: €10 per adult per night for holiday rentals (cap €80 per visit) and €8 for hotels and guest houses (cap €64). The Malta Tourism Authority says these amounts are provisional until the final legal text is published.
+- Rate and cap are set by the check-in date for the whole stay; the stay is declared in the period of its check-in date. Guests count as 18+ unless the operator can show they are younger. See the eco contribution return guide for the records to keep.
 - Guides for hosts (English and Maltese): [MTA licence](https://ecotaxpay.com/malta/mta-licence/), [eco contribution return](https://ecotaxpay.com/malta/eco-contribution-return/), [Airbnb](https://ecotaxpay.com/malta/airbnb-eco-tax/), [Booking.com](https://ecotaxpay.com/malta/booking-com-eco-tax/)
 - Eco Tax Pay collects it from each guest before arrival with no fee added for the guest; the money goes straight to the host. Full guide: https://ecotaxpay.com/destinations/malta/ · Source: https://mta.com.mt/services/environmental-contribution/
 
@@ -39,6 +39,6 @@ Rates on this site are checked against official sources (city councils, tourism 
 - [Eco tax vs tourist tax: what is the difference for holiday-rental hosts?](https://ecotaxpay.com/blog/eco-tax-vs-tourist-tax/)
 
 ## Product
-- [Malta eco tax collection for hosts: how it works, pricing and FAQ](https://ecotaxpay.com/) (Maltese: https://ecotaxpay.com/mt/): payment links in the guest's language, numbered receipts, arrival guide unlocked on payment (also as a PDF guests can save for arriving offline, attached to their email), calendar sync with Airbnb and Booking.com, licence numbers per property (MTA, CIN, Registro Único, AMA and more) in the CSV export for accountants. 30-day free trial (card verified by Stripe at sign-up, nothing charged until it ends), then from €3 a month for up to 3 properties with unlimited rooms, no transaction fees. Hosts get live chat support from their dashboard, or email support@ecotaxpay.com.
+- [Malta eco tax collection for hosts: how it works, pricing and FAQ](https://ecotaxpay.com/) (Maltese: https://ecotaxpay.com/mt/): payment links in the guest's language, numbered receipts, the guest says they have paid, the host checks and confirms, and only then the guest gets the receipt and arrival guide (also as a PDF, attached to the email; the host can send it again), calendar sync with Airbnb and Booking.com, licence numbers per property (MTA, CIN, Registro Único, AMA and more) in the CSV export for accountants. 30-day free trial (card verified by Stripe at sign-up, nothing charged until it ends), then from €3 a month for up to 3 properties with unlimited rooms, no transaction fees. Hosts get live chat support from their dashboard, or email support@ecotaxpay.com.
 - [Property manager plan](https://ecotaxpay.com/property-managers/): one account for many properties, €2.50 per property a month from 4 properties, 60-day free trial
 - [About](https://ecotaxpay.com/about/), [Contact](https://ecotaxpay.com/contact/)

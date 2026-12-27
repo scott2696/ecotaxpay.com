@@ -2,6 +2,7 @@
 // Host area, guest payment links and APIs are private (see robots.ts).
 import { LEGAL_UPDATED } from "@/components/LegalPage";
 import { absolute } from "./seo";
+import { promoVideo } from "./promoVideo";
 import { isPublicPath, STATIC_LANGS, STATIC_SITE } from "./urls";
 import { DESTINATIONS, destinationPath } from "./destinations";
 import { LAST_FULL_CHECK } from "./rateChanges";
@@ -18,15 +19,15 @@ const DESTINATION_PAGES_CHANGED = "2026-11-30";
 
 type Freq = "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
 /** `langs`: only these languages have the page (Malta guides: English and Maltese). */
-export type SitemapPage = { path: string; priority: number; changefreq: Freq; updated: string; langs?: readonly string[] };
+export type SitemapPage = { path: string; priority: number; changefreq: Freq; updated: string; langs?: readonly string[]; video?: ReturnType<typeof promoVideo> };
 
 /** `updated`: when the page's content last changed (YYYY-MM-DD; legal pages follow LEGAL_UPDATED). */
 export const SITEMAPS: Record<string, SitemapPage[]> = {
   page: [
-    { path: "/", priority: 1, changefreq: "weekly", updated: "2026-12-26" }, // Property manager plan; host plans cover up to 3 properties
+    { path: "/", priority: 1, changefreq: "weekly", updated: "2026-12-27", video: promoVideo() }, // Film; the host confirms before the guest gets anything
     { path: "/register", priority: 0.8, changefreq: "monthly", updated: "2026-12-26" },
-    { path: "/about", priority: 0.7, changefreq: "monthly", updated: "2026-11-22" },
-    { path: "/contact", priority: 0.6, changefreq: "monthly", updated: "2026-11-20" },
+    { path: "/about", priority: 0.7, changefreq: "monthly", updated: "2026-12-27" },
+    { path: "/contact", priority: 0.6, changefreq: "monthly", updated: "2026-12-27" },
     { path: "/tourist-tax", priority: 0.9, changefreq: "monthly", updated: EXPLAINER_CHECKED },
     { path: "/tourist-tax-calculator", priority: 0.8, changefreq: "monthly", updated: "2026-11-28" },
     { path: "/tourist-tax-index", priority: 0.8, changefreq: "monthly", updated: INDEX_UPDATED },
@@ -66,6 +67,9 @@ function xml(body: string) {
   });
 }
 
+const videoXml = (v: NonNullable<SitemapPage["video"]>) =>
+  `    <video:video>\n      <video:thumbnail_loc>${esc(v.thumbnail)}</video:thumbnail_loc>\n      <video:title>${esc(v.title)}</video:title>\n      <video:description>${esc(v.description)}</video:description>\n      <video:content_loc>${esc(v.file)}</video:content_loc>\n      <video:duration>${v.seconds}</video:duration>\n      <video:publication_date>${v.uploaded}</video:publication_date>\n    </video:video>\n`;
+
 /** /sitemap.xml: the index of all sub-sitemaps. */
 export function sitemapIndex() {
   const items = Object.entries(SITEMAPS)
@@ -93,9 +97,9 @@ export function sitemapFor(name: keyof typeof SITEMAPS) {
         const alternates = STATIC_SITE
           ? [...STATIC_LANGS.filter((l) => !p.langs || p.langs.includes(l)).map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${esc(localized(l, p.path))}"/>`), ...(!p.langs || p.langs.includes("en") ? [`    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(localized("en", p.path))}"/>`] : [])].join("\n") + "\n"
           : "";
-        return `  <url>\n    <loc>${esc(localized(lang, p.path))}</loc>\n${alternates}    <lastmod>${iso(p.updated)}</lastmod>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority.toFixed(1)}</priority>\n  </url>`;
+        return `  <url>\n    <loc>${esc(localized(lang, p.path))}</loc>\n${alternates}    <lastmod>${iso(p.updated)}</lastmod>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority.toFixed(1)}</priority>\n${p.video ? videoXml(p.video) : ""}  </url>`;
       }),
     )
     .join("\n");
-  return xml(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${STATIC_SITE ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : ""}>\n${items}\n</urlset>\n`);
+  return xml(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${SITEMAPS[name].some((p) => p.video) ? ' xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"' : ""}${STATIC_SITE ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : ""}>\n${items}\n</urlset>\n`);
 }
