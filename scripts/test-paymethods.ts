@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { normalizeBic, normalizeSortCode, normalizeRouting, normalizeAccountNumber, bankComplete, normalizeIntlPhone, normalizeWero, activeMethods, methodUrl, normalizeIban, normalizePaypal, normalizeRevtag, isWiseUrl, normalizeUrl, paymentReference } from "../src/lib/payMethods";
+import { accountLabel, normalizeBic, normalizeSortCode, normalizeRouting, normalizeAccountNumber, bankComplete, normalizeIntlPhone, normalizeWero, activeMethods, methodUrl, normalizeIban, normalizePaypal, normalizeRevtag, isWiseUrl, normalizeUrl, paymentReference } from "../src/lib/payMethods";
 
 assert.equal(normalizeIban("mt84 malt 0110 0001 2345 mtlc ast0 01s"), "MT84 MALT 0110 0001 2345 MTLC AST0 01S");
 assert.equal(normalizeIban("DE89370400440532013000"), "DE89 3704 0044 0532 0130 00");
@@ -30,4 +30,10 @@ assert.equal(normalizeAccountNumber("12345678", "uk"), "12345678");
 assert.equal(normalizeAccountNumber("1234567", "uk"), null);
 assert.equal(bankComplete({ holder: "A", iban: "MT84…" }), true);
 assert.equal(bankComplete({ holder: "A", accountType: "uk", sortCode: "12-34-56" }), false);
+// Where the guest sent the money, as shown to the host before confirming (never the full account number).
+{
+  const m = { revolut: "jane", bizum: "+34612345678", card: { url: "https://buy.stripe.com/x", brands: [] }, bank: { holder: "Jane", iban: "MT84 MALT 0110 0001 2345 MTLC AST0 01S", bankName: "Test Bank" }, cash: true };
+  assert.deepEqual(["revolut", "bizum", "card", "bank", "cash", "paypal"].map((id) => accountLabel(id as never, m as never)), ["Revolut @jane", "Bizum +34612345678", "buy.stripe.com", "Test Bank ••••001S", undefined, undefined]);
+}
+
 console.log("✓ payment method tests passed");

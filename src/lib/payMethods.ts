@@ -40,6 +40,25 @@ export const hasPaymentMethods = (h: Host) => activeMethods(h.paymentMethods).le
 /** Short reference the guest puts on the transfer, so the host can match it (e.g. ETP-7KQ2M9). */
 export const paymentReference = (p: Pick<PaymentRecord, "id">) => `ETP-${p.id.slice(0, 6).toUpperCase()}`;
 
+/** Which of the host's accounts a method pays into, short enough for an email ("Revolut @jane", "Bank of Valletta ••••3000"). */
+export function accountLabel(id: PayMethodId | undefined, m?: PaymentMethods): string | undefined {
+  if (!id || !m) return undefined;
+  const site = (url?: string) => { try { return url ? new URL(url).hostname.replace(/^www\./, "") : undefined; } catch { return undefined; } };
+  if ((PHONE_APPS as readonly string[]).includes(id)) return m[id as PhoneApp] ? `${PHONE_APP_NAMES[id as PhoneApp]} ${m[id as PhoneApp]}` : undefined;
+  switch (id) {
+    case "bank": {
+      const number = (m.bank?.iban ?? m.bank?.accountNumber ?? "").replace(/\s/g, "");
+      return number ? `${m.bank!.bankName || m.bank!.holder} ••••${number.slice(-4)}` : undefined;
+    }
+    case "revolut": return m.revolut ? `Revolut @${m.revolut}` : undefined;
+    case "paypal": return m.paypal ? `paypal.me/${m.paypal}` : undefined;
+    case "wise": return m.wise ? m.wise.replace(/^https?:\/\/(www\.)?/, "").slice(0, 60) : undefined;
+    case "card": return m.card?.provider || site(m.card?.url);
+    case "link": return m.link?.label || site(m.link?.url);
+    default: return undefined; // cash or card on arrival: nothing was sent
+  }
+}
+
 const amountString = (cents: number) => (cents / 100).toFixed(2);
 
 /** Stripe Payment Links: add the payment reference, so the host sees it on the payment in Stripe. */

@@ -27,7 +27,7 @@ export default function Terms() {
       <p>
         {site.name} lets accommodation providers (&quot;Hosts&quot;) calculate local tourist, eco or visitor taxes, send their guests (&quot;Guests&quot;) a payment link
         showing the amount and the Host&apos;s own payment details, issue receipts once the Host confirms payment, optionally collect identity documents, import
-        bookings from the Host&apos;s calendars, and share an arrival guide after payment.
+        bookings from the Host&apos;s calendars, and share an arrival guide once the Host confirms payment.
       </p>
       <p>
         We provide software only. We are not a tax authority, tax adviser or law firm, and we are not the collector of any tax. Each Host remains solely

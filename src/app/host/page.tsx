@@ -15,6 +15,8 @@ import { activeMethods, methodTitle, paymentReference, paysOnArrival, PHONE_APP_
 import { MethodLogo } from "@/components/PayBadges";
 import CopyLink from "./CopyLink";
 import RemindButton from "./RemindButton";
+import ResendGuide from "./ResendGuide";
+import { guideCount } from "@/lib/guide";
 import { loadMessages } from "@/i18n/server";
 import { makeT } from "@/i18n/translate";
 import ApartmentFilter from "./ApartmentFilter";
@@ -95,10 +97,11 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
     }
   })();
   const methods = activeMethods(host.paymentMethods);
-  // Reminder text in each guest's own language (the language they opened their link in).
-  const guestLangs = [...new Set(payments.filter((p) => p.status === "pending").map((p) => p.locale ?? locale))];
+  // Messages to guests are written in each guest's own language (the language they opened their link in).
+  const guestLangs = [...new Set(payments.map((p) => p.locale ?? locale))];
   const guestT = new Map(await Promise.all(guestLangs.map(async (l) => { const m = await loadMessages(l); return [l, makeT(m.locale, m.messages)] as const; })));
   const tg = (l?: string) => guestT.get(l ?? locale) ?? t;
+  const withGuide = new Set(everyProperty.filter((p) => guideCount(p.guide) > 0).map((p) => p.id));
   const fm = (n: number, cur = "EUR") => formatMoney(n, cur, locale);
 
   // Month choices for the range: every month from the first stay's year to next year.
@@ -199,6 +202,12 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                     <span className={`pill ${badge[p.status]}`}>{t(`status.${p.status}` as MessageKey)}</span>
                   )}
                   {p.paidVia && <div className="mt-1 text-xs text-[var(--muted)]">{p.paidVia in PHONE_APP_NAMES ? PHONE_APP_NAMES[p.paidVia as PhoneApp] : t(`method.${p.paidVia}` as MessageKey)} · {paymentReference(p)}</div>}
+                  {p.paidTo && p.status === "pending" && <div className="mt-1 text-xs text-[var(--muted)]">{t("dash.paidTo", { to: p.paidTo })}</div>}
+                  {groupOf(p) === "paid" && (
+                    p.emailFailedAt ? <div className="mt-1 text-xs text-amber-200">{t("resend.notSent")}</div>
+                    : p.emailSentAt ? <div className="mt-1 text-xs text-[var(--muted)]">{t(p.propertyId && withGuide.has(p.propertyId) ? "resend.guideSentTo" : "resend.receiptSentTo", { email: p.emailSentTo ?? p.guestEmail, date: date(p.emailSentAt, locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: tz }) })}</div>
+                    : !p.guestEmail && <div className="mt-1 text-xs text-amber-200">{t("resend.noEmail")}</div>
+                  )}
                   {p.receiptNumber && <div className="mt-1 text-xs text-[var(--muted)]">#{p.receiptNumber}{p.creditNoteNumber ? ` · ${p.creditNoteNumber}` : ""}</div>}
                   {p.amountMismatch && p.status === "pending" && (
                     <div className="mt-1 text-xs text-amber-200">{t("hook.mismatch", { amount: fm(minorToCents(p.amountMismatch.paidMinor, p.amountMismatch.currency), p.amountMismatch.currency) })}</div>
@@ -216,6 +225,16 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                         <a href={`/api/credit-note/${p.id}`} target="_blank" className="btn btn-secondary btn-sm">
                           <Icon name="file" size={14} /> {t("dash.creditNote")}
                         </a>
+                      )}
+                      {groupOf(p) === "paid" && (
+                        <ResendGuide
+                          id={p.id}
+                          email={p.guestEmail}
+                          phone={p.guestPhone}
+                          guide={!!p.propertyId && withGuide.has(p.propertyId)}
+                          sent={!!p.emailSentAt && !p.emailFailedAt}
+                          text={tg(p.locale)(p.propertyId && withGuide.has(p.propertyId) ? "resend.text" : "resend.textReceipt", { name: p.guestName ? ` ${p.guestName}` : "" })}
+                        />
                       )}
                       {!p.creditNoteNumber && (
                         <details className="group open:w-full">
@@ -262,6 +281,8 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                           <div className="dialog ms-auto mt-2 w-80 max-w-full whitespace-normal p-4 text-start text-sm">
                             <p className="font-medium">{t("dash.checkBankTitle", { amount: fm(p.quote.totalCents, p.quote.currency), name: p.guestName || p.guestEmail || "—" })}</p>
                             <p className="mt-1.5 text-[var(--muted)]">{t("dash.checkBankText", { ref: paymentReference(p) })}</p>
+                            {p.paidTo && <p className="mt-1.5 font-medium">{t("dash.paidTo", { to: p.paidTo })}</p>}
+                            <p className="mt-1.5 text-[var(--muted)]">{t("dash.confirmSends")}</p>
                             <form action={markPaidOffline.bind(null, p.id)} className="mt-3">
                               <button className="btn btn-primary btn-sm w-full"><Icon name="check" size={14} /> {t("dash.checkBankYes")}</button>
                             </form>
@@ -402,6 +423,12 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
           </a>
         ) : null;
       })()}
+      {/* Nothing goes to the guest until the host confirms, so waiting payments come first. */}
+      {count("confirm") > 0 && (
+        <Link href={listHref({ status: "confirm", q: "", from: "", to: "" })} className="note note-warning mb-6 flex items-center gap-2 hover:brightness-110">
+          <Icon name="clock" size={16} className="shrink-0" /> <span className="flex-1">{t.plural("dash.toConfirm", count("confirm"))}</span> <Icon name="arrowRight" size={15} />
+        </Link>
+      )}
       {isDemoMode() && (
         <p className="note note-info mb-6"><Icon name="info" size={16} className="mt-0.5" /> {t("dash.demo")}</p>
       )}

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { requireActiveHost as requireHost } from "@/lib/auth";
 import { CALENDAR_CACHE_TAG } from "@/lib/calendar";
 import { syncNow } from "@/lib/bookings";
+import { sendGuestEmail } from "@/lib/email";
 import { notifyPaid } from "@/lib/notify";
 import { roomsIn } from "@/lib/rooms";
 import { deleteProperty, refundPayment, getPayment, listPayments, listProperties, markPaid, updateHost, updatePayment } from "@/lib/store";
@@ -18,6 +19,26 @@ export async function markPaidOffline(id: string) {
   // Email / WhatsApp the receipt to the guest (and the arrival guide), now that the money is in.
   if (res?.justPaid && (res.record.guestEmail || res.record.guestPhone)) await notifyPaid(res.record);
   revalidatePath("/host");
+}
+
+export type ResendResult = { ok?: string; error?: "email" | "wait" | "limit" | "failed" } | null;
+const MAX_RESENDS = 10;
+
+/** Send the receipt and arrival guide to the guest again, e.g. after correcting their email address. */
+export async function resendGuide(id: string, _prev: ResendResult, form: FormData): Promise<ResendResult> {
+  const host = await requireHost();
+  const p = await getPayment(id);
+  if (!p || p.hostId !== host.id || (p.status !== "paid" && p.status !== "paid_offline")) throw new Error("Not found");
+  const email = String(form.get("email") ?? "").trim().slice(0, 200);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "email" };
+  if ((p.resends ?? 0) >= MAX_RESENDS) return { error: "limit" };
+  // A second tap on the button shouldn't send a second email; a corrected address goes straight away.
+  if (p.emailSentAt && p.emailSentTo === email && Date.now() - Date.parse(p.emailSentAt) < 60_000) return { error: "wait" };
+  const rec = await updatePayment(id, { guestEmail: email });
+  const sent = await sendGuestEmail(rec!);
+  if (sent) await updatePayment(id, { resends: (p.resends ?? 0) + 1 });
+  revalidatePath("/host");
+  return sent ? { ok: email } : { error: "failed" };
 }
 
 /** Save the guest's name for an Airbnb / Booking.com booking (calendar feeds don't share names). */

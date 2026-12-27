@@ -209,7 +209,15 @@ export type PaymentRecord = {
   refundedAt?: string; // the host refunded / cancelled a paid payment
   refundReason?: string;
   creditNoteNumber?: string; // CN-YYYY-NNNNNN, cancels the receipt
+  /** Where the guest said the money went (e.g. "Revolut @jane"), as it was when they reported it. */
+  paidTo?: string;
+  /** Last time the receipt (and arrival guide) was emailed to the guest, and to which address. */
   emailSentAt?: string;
+  emailSentTo?: string;
+  /** The last email to the guest didn't go out (cleared when one does). */
+  emailFailedAt?: string;
+  /** Times the host sent the receipt and guide again. */
+  resends?: number;
   whatsappSentAt?: string;
 };
 

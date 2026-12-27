@@ -78,7 +78,7 @@ export default function Privacy() {
       <p>
         All traffic is encrypted in transit (HTTPS/TLS). Data is stored in the EU (Frankfurt). Passwords are hashed, sessions are signed, each Host can only
         access their own data, uploaded documents are never public and can only be opened by the Host, and arrival-guide details (like key-box codes) are shown
-        to guests only after payment. If a personal-data breach affects Hosts or their guests, we will notify the affected Hosts without undue delay and, where
+        to guests only once the Host confirms payment. If a personal-data breach affects Hosts or their guests, we will notify the affected Hosts without undue delay and, where
         required, the supervisory authority within 72 hours.
       </p>
 

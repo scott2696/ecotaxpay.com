@@ -20,19 +20,36 @@ async function send(body: Record<string, unknown>) {
   if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
 }
 
-/** Sends the guest receipt + host notification. No-op (logged) if Resend isn't configured. */
+/** Once the money is confirmed: receipt and arrival guide to the guest, and a record to the host. */
 export async function sendPaidEmails(p: PaymentRecord) {
+  await sendGuestEmail(p);
+  await sendHostPaidEmail(p);
+}
+
+/**
+ * The guest's receipt and arrival guide. Only for confirmed payments. The result is kept on the payment,
+ * so the host can see whether it went out and send it again. Returns whether it was sent.
+ */
+export async function sendGuestEmail(p: PaymentRecord): Promise<boolean> {
+  if ((p.status !== "paid" && p.status !== "paid_offline") || !p.guestEmail) return false;
   const from = process.env.EMAIL_FROM;
-  if (!process.env.RESEND_API_KEY || !from) {
-    console.log(`[email] skipped for ${p.id}: RESEND_API_KEY / EMAIL_FROM not set`);
-    return;
+  try {
+    if (!process.env.RESEND_API_KEY || !from) throw new Error("RESEND_API_KEY / EMAIL_FROM not set");
+    await send(await guestEmail(p, from));
+    await updatePayment(p.id, { emailSentAt: new Date().toISOString(), emailSentTo: p.guestEmail, emailFailedAt: undefined });
+    return true;
+  } catch (err) {
+    console.error(`[email] guest receipt and guide failed for ${p.id}`, err);
+    await updatePayment(p.id, { emailFailedAt: new Date().toISOString() });
+    return false;
   }
+}
+
+async function guestEmail(p: PaymentRecord, from: string) {
   const q = p.quote;
   const first = p.guestName.split(/\s+/)[0];
   const issuer = await issuerFor(p);
-  // The guest's email in the guest's language; the host's notification in the host's language.
-  const { t, locale } = await getI18n(p.locale ?? "en");
-  const { t: th, locale: hostLocale } = await getI18n(issuer.locale ?? "en");
+  const { t, locale } = await getI18n(p.locale ?? "en"); // the guest's language
   const total = money(q.totalCents, q.currency, locale);
   const pdf = Buffer.from(await renderReceipt(p)).toString("base64");
   const property = p.propertyId ? await getProperty(p.propertyId) : null;
@@ -50,8 +67,7 @@ export async function sendPaidEmails(p: PaymentRecord) {
        ${items.map((i) => panel(`${i.icon} ${escape(i.title)}`, nl2br(i.body), i.highlight)).join("")}
        ${guide!.mapsUrl ? para(textLink(t("guest.openMaps"), guide!.mapsUrl)) : ""}`
     : "";
-  try {
-    if (p.guestEmail) await send({
+  return {
       from,
       to: p.guestEmail,
       subject: items.length
@@ -74,8 +90,21 @@ export async function sendPaidEmails(p: PaymentRecord) {
         { filename: `receipt-${p.receiptNumber}.pdf`, content: pdf },
         ...(guidePdf ? [{ filename: guidePdfName(property!), content: guidePdf }] : []),
       ],
-    });
-    if (issuer.email) {
+  };
+}
+
+/** Tells the host a payment is confirmed, in the host's language. */
+async function sendHostPaidEmail(p: PaymentRecord) {
+  const from = process.env.EMAIL_FROM;
+  const issuer = await issuerFor(p);
+  if (!process.env.RESEND_API_KEY || !from || !issuer.email) {
+    console.log(`[email] host notice skipped for ${p.id}`);
+    return;
+  }
+  const q = p.quote;
+  const { t: th, locale: hostLocale } = await getI18n(issuer.locale ?? "en");
+  const d = (iso: string, l: string) => date(iso, l, { day: "numeric", month: "long", year: "numeric" });
+  try {
       const hostTotal = money(q.totalCents, q.currency, hostLocale);
       await send({
         from,
@@ -95,10 +124,8 @@ export async function sendPaidEmails(p: PaymentRecord) {
             ${button(th("email.openDashboard"), `${site.baseUrl}/host`)}`,
         }),
       });
-    }
-    await updatePayment(p.id, { emailSentAt: new Date().toISOString() });
   } catch (err) {
-    console.error(`[email] failed for ${p.id}`, err);
+    console.error(`[email] host notice failed for ${p.id}`, err);
   }
 }
 
@@ -135,6 +162,9 @@ export async function sendPasswordResetEmail(to: { email: string; name: string; 
     return false;
   }
 }
+
+/** Opens the dashboard on exactly this payment, ready to confirm. */
+const confirmUrl = (p: PaymentRecord) => `${site.baseUrl}/host?q=${paymentReference(p)}#payments`;
 
 /** The guest's proof-of-payment files, as email attachments (max ~20 MB total). */
 async function proofAttachments(p: PaymentRecord) {
@@ -174,8 +204,10 @@ export async function sendReportedEmail(p: PaymentRecord) {
         preheader: t(onArrival ? "email.reportedCashBody" : "email.reportedBody", { name, amount, method, ref: paymentReference(p) }),
         body: `${bigAmount(amount, method || undefined)}
           ${para(escape(t(onArrival ? "email.reportedCashBody" : "email.reportedBody", { name, amount, method, ref: paymentReference(p) })))}
+          ${p.paidTo ? para(`<strong style="color:#f1f2f4">${escape(t("dash.paidTo", { to: p.paidTo }))}</strong>`) : ""}
           ${p.proofs?.length ? para(`📎 ${escape(t("email.proofAttached", { name, count: String(p.proofs.length) }))}`) : ""}
-          ${button(t("email.openDashboard"), `${site.baseUrl}/host`)}`,
+          ${para(escape(t("dash.confirmSends")))}
+          ${button(t("email.checkConfirm"), confirmUrl(p))}`,
       }),
       attachments: await proofAttachments(p),
     });
@@ -244,8 +276,10 @@ export async function sendProofEmail(paymentId: string) {
         title: t("email.proofSubject", { name, amount }),
         preheader: t("email.proofAttached", { name, count: String(p.proofs.length) }),
         body: `${bigAmount(amount, t("pay.reference") + " " + paymentReference(p))}
+          ${p.paidTo ? para(`<strong style="color:#f1f2f4">${escape(t("dash.paidTo", { to: p.paidTo }))}</strong>`) : ""}
           ${para(`📎 ${escape(t("email.proofAttached", { name, count: String(p.proofs.length) }))}`)}
-          ${button(t("email.openDashboard"), `${site.baseUrl}/host`)}`,
+          ${para(escape(t("dash.confirmSends")))}
+          ${button(t("email.checkConfirm"), confirmUrl(p))}`,
       }),
       attachments: await proofAttachments(p),
     });

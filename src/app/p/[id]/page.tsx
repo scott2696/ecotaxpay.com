@@ -10,7 +10,7 @@ import { site } from "@/lib/config";
 import { DEFAULT_DOCUMENTS_REQUEST, documentLabels, documentsInstruction } from "@/lib/documents";
 import { explainRules } from "@/lib/explain";
 import { describeLine, guestNotes } from "@/lib/format";
-import { guideItems, translateGuide } from "@/lib/guide";
+import { guideCount, guideItems, translateGuide } from "@/lib/guide";
 import { resolveProperty } from "@/lib/resolve";
 import { activeMethods, METHOD_ICONS, methodUrl, PHONE_APP_NAMES, PHONE_APPS, paymentReference, paysOnArrival, type PhoneApp } from "@/lib/payMethods";
 import type { MessageKey } from "@/i18n/messages/en";
@@ -128,6 +128,7 @@ export default async function GuestPage({
       {!paid && p.reportedPaidAt && (
         <p className="note note-success">
           {paysOnArrival(p.paidVia) ? t("guest.cashNoted", { name: issuer.name }) : t("guest.reported", { name: issuer.name })}
+          {property && guideCount(property.guide) > 0 && <> {t("guest.reportedGuide")}</>}
           {p.paidVia === "bank" && <> {t("guest.reportedBank")}</>}
         </p>
       )}
@@ -199,7 +200,7 @@ export default async function GuestPage({
           t={t}
           guide={await translateGuide(property.guide, locale)}
           propertyName={property.name}
-          save={{ id: p.id, fileName: guidePdfName(property), email: p.emailSentAt ? p.guestEmail : undefined }}
+          save={{ id: p.id, fileName: guidePdfName(property), email: p.emailSentAt ? p.emailSentTo ?? p.guestEmail : undefined }}
         />
       )}
 

@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { isLocaleCode } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { sendReportedEmail } from "@/lib/email";
-import { activeMethods } from "@/lib/payMethods";
+import { accountLabel, activeMethods } from "@/lib/payMethods";
 import { getHost, getPayment, getProperty, updatePayment, type PayMethodId, linkCancelled } from "@/lib/store";
 import { normalizePhone } from "@/lib/whatsapp";
 
@@ -45,6 +45,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     guestPhone: phone ?? undefined,
     locale: typeof body.locale === "string" && isLocaleCode(body.locale) ? body.locale : locale,
     paidVia: method,
+    paidTo: accountLabel(method, host?.paymentMethods),
     reportedPaidAt: new Date().toISOString(),
   }))!;
   if (first) await sendReportedEmail(rec);
@@ -59,6 +60,6 @@ export async function DELETE(_req: Request, { params }: { params: Promise<{ id: 
   const found = await getPayment(id);
   if (!found || linkCancelled(found)) return NextResponse.json({ error: t("err.linkNotFound") }, { status: 404 });
   if (found.status !== "pending" || found.stripeSessionId) return NextResponse.json({ error: t("pay.redoLocked") }, { status: 409 });
-  if (found.reportedPaidAt) await updatePayment(found.id, { reportedPaidAt: undefined, paidVia: undefined });
+  if (found.reportedPaidAt) await updatePayment(found.id, { reportedPaidAt: undefined, paidVia: undefined, paidTo: undefined });
   return NextResponse.json({ ok: true });
 }

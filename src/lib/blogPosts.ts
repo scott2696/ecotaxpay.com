@@ -73,7 +73,7 @@ export const LAUNCH_POSTS: BlogPost[] = [
     ],
     cta: {
       title: "Collect the tax before arrival, and stop worrying about it.",
-      body: `Eco Tax Pay works out the exact amount for every stay from the official rules, sends your guest a payment link in their language, unlocks the arrival guide once they pay, and keeps a numbered receipt for every booking, ready for your return. ${peace}`,
+      body: `Eco Tax Pay works out the exact amount for every stay from the official rules, sends your guest a payment link in their language, sends the arrival guide once you confirm the payment, and keeps a numbered receipt for every booking, ready for your return. ${peace}`,
     },
   },
   {
