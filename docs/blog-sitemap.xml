@@ -5,7 +5,7 @@
     <loc>https://ecotaxpay.com/blog/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/blog/"/>
-    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-29T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -78,6 +78,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/blog/amsterdam-tourist-tax-holiday-rentals/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/blog/amsterdam-tourist-tax-holiday-rentals/"/>
     <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ecotaxpay.com/blog/italy-tourist-tax-cities/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecotaxpay.com/blog/italy-tourist-tax-cities/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecotaxpay.com/blog/italy-tourist-tax-cities/"/>
+    <lastmod>2026-12-29T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
