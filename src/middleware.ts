@@ -68,6 +68,8 @@ function route(req: NextRequest): NextResponse {
   // each record are verified on the server (lib/auth.ts) by every page and API.
   const hostArea = pathname.startsWith("/host") || pathname.startsWith("/api/host");
   if (!hostArea || req.cookies.has("etp_session")) return next();
+  // The phone app sends its session in a header; the APIs check it exactly like the cookie.
+  if (pathname.startsWith("/api/host") && req.headers.get("authorization")?.startsWith("Bearer ")) return next();
   if (pathname.startsWith("/api/")) return NextResponse.json({ error: "Please log in" }, { status: 401 });
   const login = new URL("/login", req.url);
   login.searchParams.set("next", pathname + req.nextUrl.search);

@@ -1,5 +1,6 @@
 "use client";
 
+import { guestMessage } from "@/lib/sendMessage";
 import QRCode from "qrcode";
 import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
@@ -32,14 +33,7 @@ export default function SendPanel(props: {
   // The link opens in the chosen language (?lang=…), and the guest can still switch on the page.
   const url = `${props.url}?lang=${lang}`;
   const first = guestName.trim().split(/\s+/)[0] || "";
-  const fmt = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang === "en" ? "en-GB" : lang, { day: "numeric", month: "long", timeZone: "UTC" });
-  const tax = taxName || tpl.defaultTax;
-  // No name yet (e.g. a calendar booking): "Hello {name}," becomes "Hello," in every language.
-  const fill = (s: string) =>
-    (first ? s : s.replace(/ \{name\}/g, "")).replace(/\{(\w+)\}/g, (m, k: string) =>
-      ({ name: first, property: propertyName, from: checkIn && fmt(checkIn), to: checkOut && fmt(checkOut), tax, amount, url, host: tpl.host ?? "" } as Record<string, string>)[k] ?? m).replace(/\n{3,}/g, "\n\n").trim();
-  const subject = fill(tpl.subject).replace(/^./, (c) => c.toLocaleUpperCase());
-  const message = fill(props.quick ? (first ? tpl.quickMessage : tpl.quickMessageAnon) : tpl.message);
+  const { subject, message } = guestMessage(tpl, lang, { url, guestName, amount, taxName, checkIn, checkOut, propertyName, quick: props.quick });
 
   const [qr, setQr] = useState("");
   const [copied, setCopied] = useState<"link" | "msg" | null>(null);

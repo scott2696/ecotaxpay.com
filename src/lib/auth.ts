@@ -2,7 +2,7 @@
 import { createHash, createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getHost, getHostBy, updateHost, type Host } from "./store";
 
@@ -46,12 +46,18 @@ const sign = (data: string) => createHmac("sha256", secret()).update(data).diges
  */
 const passwordStamp = (h: Pick<Host, "passwordHash">) => createHash("sha256").update(h.passwordHash).digest("base64url").slice(0, 12);
 
+/** A signed session for this host: the website keeps it in a cookie, the phone app in the phone's secure storage. */
+export function issueSession(host: Pick<Host, "id" | "passwordHash">): { value: string; expires: number } {
+  const expires = Date.now() + SESSION_DAYS * 86_400_000;
+  const payload = `${host.id}.${expires}.${passwordStamp(host)}`;
+  return { value: `${payload}.${sign(payload)}`, expires };
+}
+
 export async function startSession(hostId: string) {
   const host = await getHost(hostId);
   if (!host) return;
-  const expires = Date.now() + SESSION_DAYS * 86_400_000;
-  const payload = `${hostId}.${expires}.${passwordStamp(host)}`;
-  (await cookies()).set(SESSION_COOKIE, `${payload}.${sign(payload)}`, {
+  const { value, expires } = issueSession(host);
+  (await cookies()).set(SESSION_COOKIE, value, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
@@ -64,9 +70,17 @@ export async function endSession() {
   (await cookies()).delete(SESSION_COOKIE);
 }
 
+/** The session sent by the phone app ("Authorization: Bearer …"), or null for a browser. */
+export async function bearerSession(): Promise<string | null> {
+  return /^Bearer (\S+)$/.exec((await headers()).get("authorization") ?? "")?.[1] ?? null;
+}
+
 /** The logged-in host, or null. Verifies the signature and expiry on every call. */
 export async function currentHost(): Promise<Host | null> {
-  const raw = (await cookies()).get(SESSION_COOKIE)?.value;
+  return hostForSession((await bearerSession()) ?? (await cookies()).get(SESSION_COOKIE)?.value);
+}
+
+async function hostForSession(raw: string | undefined): Promise<Host | null> {
   if (!raw) return null;
   const [hostId, expires, stamp, sig] = raw.split(".");
   if (!hostId || !expires || !stamp || !sig) return null;
@@ -101,7 +115,8 @@ export async function hostForReset(token: string): Promise<Host | null> {
 
 /** Set a new password (reset link or "Change password"); old sessions and reset links stop working. */
 export async function setPassword(host: Host, password: string) {
-  await updateHost(host.id, { passwordHash: hashPassword(password), passwordReset: undefined });
+  // Phones are logged out too, so they stop getting notifications until someone logs in on them again.
+  await updateHost(host.id, { passwordHash: hashPassword(password), passwordReset: undefined, devices: undefined });
 }
 
 /** Brake on reset emails: 5 per email address per hour. */

@@ -6,6 +6,7 @@ import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, 
 import { appSecret } from "./auth";
 import { minorToCents } from "./currencies";
 import { notifyPaid } from "./notify";
+import { pushPaid, pushReported } from "./push";
 import { paymentReference } from "./payMethods";
 import { listPayments, markPaid, updateHost, updatePayment, type Host } from "./store";
 
@@ -62,11 +63,13 @@ export async function handleStripeEvent(host: Host, event: { type: string; data:
   const paidCents = minorToCents(paidMinor, currency);
   if (currency !== payment.quote.currency.toUpperCase() || paidCents < payment.quote.totalCents) {
     // Paid, but not the full amount (or another currency): flag it for the host to check.
-    await updatePayment(payment.id, { paidVia: "card", reportedPaidAt: new Date().toISOString(), stripeSessionId: s.id, amountMismatch: { paidMinor, currency } });
+    const flagged = await updatePayment(payment.id, { paidVia: "card", reportedPaidAt: new Date().toISOString(), stripeSessionId: s.id, amountMismatch: { paidMinor, currency } });
+    if (flagged) void pushReported(flagged);
     return `${ref} amount differs`;
   }
   const res = await markPaid(payment.id, { status: "paid", paidVia: "card", stripeSessionId: s.id });
   if (res?.justPaid && (res.record.guestEmail || res.record.guestPhone)) await notifyPaid(res.record).catch(() => undefined);
+  if (res?.justPaid) void pushPaid(res.record);
   return `${ref} confirmed`;
 }
 

@@ -3,6 +3,7 @@ import { stripe } from "@/lib/config";
 import { applySubscription, recordSubscriptionPayment } from "@/lib/billing";
 import { confirmStripeSession } from "@/lib/payments";
 import { alertOwner, planText } from "@/lib/ownerAlerts";
+import { pushAccount } from "@/lib/push";
 import { sendSubscriptionEndedEmail, sendTrialEndingEmail } from "@/lib/email";
 
 // Stripe → POST /api/webhook
@@ -54,6 +55,7 @@ export async function POST(req: Request) {
       else if (event.type === "customer.subscription.deleted") {
         await alertOwner({ subject: `Subscription ended: ${host.name}`, host, lines: [plan] });
         await sendSubscriptionEndedEmail(host); // account closed: invite them back
+        void pushAccount(host, "ended");
       }
       else if (before.cancel_at_period_end === false && sub.cancel_at_period_end)
         await alertOwner({ subject: `Cancelled: ${host.name}`, host, lines: ["Cancelled renewal. No further charges.", ends && `Access until: ${ends}`, plan] });
@@ -62,6 +64,7 @@ export async function POST(req: Request) {
       else if (before.status && before.status !== sub.status && (sub.status === "past_due" || sub.status === "unpaid")) {
         await alertOwner({ subject: `Payment failed: ${host.name}`, host, lines: ["Stripe could not charge the card and will retry. Their dashboard is locked until they pay; their guests' payment links keep working.", plan] });
         if (sub.status === "unpaid") await sendSubscriptionEndedEmail(host); // retries exhausted: account closed
+        void pushAccount(host, sub.status === "unpaid" ? "ended" : "failed");
       }
       else if (before.status === "past_due" && sub.status === "active")
         await alertOwner({ subject: `Payment recovered: ${host.name}`, host, lines: ["The failed payment is now paid. Their account is open again.", plan] });
@@ -70,7 +73,10 @@ export async function POST(req: Request) {
     // 3 days before a free trial ends: remind the host (and ask for a payment method if none yet).
     case "customer.subscription.trial_will_end": {
       const host = await applySubscription(event.data.object);
-      if (host) await sendTrialEndingEmail(host);
+      if (host) {
+        await sendTrialEndingEmail(host);
+        void pushAccount(host, "trial");
+      }
       break;
     }
     // A host's subscription was charged (first payment or renewal): report it to the FTD Tracker.

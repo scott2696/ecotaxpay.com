@@ -81,7 +81,16 @@ export type Host = {
   savedStays?: Record<string, SavedStay>;
   /** Bookings the host removed from the list (by the same key): never shown again. */
   hiddenStays?: string[];
+  /** Phones logged in to this account that asked for notifications (see push.ts). */
+  devices?: Device[];
+  /** Notification types the host switched off in the app. */
+  pushOff?: PushKind[];
+  /** Last day (YYYY-MM-DD) the "guests arriving soon haven't paid" notification went out. */
+  outstandingPushOn?: string;
 };
+
+export type PushKind = "reported" | "paid" | "outstanding" | "account";
+export type Device = { token: string; platform: "ios" | "android"; addedAt: string };
 
 /**
  * Everything a guest's bank needs for a transfer: SEPA (EUR in Europe) only needs holder + IBAN, but

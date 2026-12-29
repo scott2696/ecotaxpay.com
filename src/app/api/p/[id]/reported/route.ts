@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { isLocaleCode } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { sendReportedEmail } from "@/lib/email";
+import { pushReported } from "@/lib/push";
 import { accountLabel, activeMethods } from "@/lib/payMethods";
 import { getHost, getPayment, getProperty, updatePayment, type PayMethodId, linkCancelled } from "@/lib/store";
 import { normalizePhone } from "@/lib/whatsapp";
@@ -51,7 +52,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     paidTo: accountLabel(method, host?.paymentMethods),
     reportedPaidAt: new Date().toISOString(),
   }))!;
-  if (first) await sendReportedEmail(rec);
+  if (first) {
+    void pushReported(rec);
+    await sendReportedEmail(rec);
+  }
   return NextResponse.json({ ok: true });
 }
 

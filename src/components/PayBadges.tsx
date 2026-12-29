@@ -1,18 +1,11 @@
+import { BRAND_NAMES, CARD_BRANDS, type CardBrand } from "@/lib/cardBrands";
+
+export { BRAND_NAMES, CARD_BRANDS, type CardBrand };
+
 /**
  * Small payment-brand badges (Visa, Mastercard, …) shown wherever a payment option is offered.
  * Simple inline SVG / text marks: no external images, render the same on server and client.
  */
-export type CardBrand = "visa" | "mastercard" | "amex" | "maestro" | "applepay" | "googlepay";
-export const CARD_BRANDS: CardBrand[] = ["visa", "mastercard", "amex", "maestro", "applepay", "googlepay"];
-export const BRAND_NAMES: Record<CardBrand, string> = {
-  visa: "Visa",
-  mastercard: "Mastercard",
-  amex: "American Express",
-  maestro: "Maestro",
-  applepay: "Apple Pay",
-  googlepay: "Google Pay",
-};
-
 // White tile, like the acceptance marks on a shop door. Logos live in /public/brands (see README there).
 const tile = "inline-flex h-6 w-[40px] items-center justify-center overflow-hidden rounded-[5px] bg-white shadow-[inset_0_0_0_1px_rgba(0,0,0,0.12)]";
 

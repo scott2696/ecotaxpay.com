@@ -16,6 +16,7 @@ services:
     buildFilter:
       ignoredPaths:
         - docs/**
+        - mobile/** # the phone app: published through the app stores, not from here
     buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /api/health # never redirected (the onrender.com address redirects to app.ecotaxpay.com)

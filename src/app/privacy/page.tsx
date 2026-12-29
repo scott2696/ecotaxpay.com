@@ -35,6 +35,7 @@ export default function Privacy() {
         <tbody>
           <tr><td>Hosts</td><td>Name, email, password (stored only as a secure hash), business name, tax/VAT number, language, subscription status</td><td>Account, billing, receipts issued in your name</td></tr>
           <tr><td>Hosts</td><td>Apartments, arrival guides, calendar links, payment links you create</td><td>Providing the Service</td></tr>
+          <tr><td>Hosts who use the phone app</td><td>A notification address for the phone (push token) and whether it is an iPhone or Android phone, only if you turn notifications on</td><td>Telling you when a guest reports a payment, and other notifications you choose</td></tr>
           <tr><td>Guests</td><td>Name, email, optional WhatsApp number, stay dates, number and ages of guests, booking reference, language</td><td>Calculating and collecting the tax, sending the receipt and arrival guide</td></tr>
           <tr><td>Guests (only if the Host asks)</td><td>Identity documents such as passport or ID card images</td><td>The Host&apos;s registration or verification obligations</td></tr>
           <tr><td>Guests</td><td>Proof of payment the guest uploads before telling the Host they have paid, such as a bank-transfer confirmation or app screenshot (may show the guest&apos;s name, bank and account details)</td><td>Helping the Host match and confirm the guest&apos;s payment</td></tr>
@@ -57,6 +58,7 @@ export default function Privacy() {
         <li><strong>Resend</strong>: sending receipt and notification emails.</li>
         <li><strong>tawk.to</strong>: the live chat, only if you accept it in the cookie banner; it receives what you type in the chat and technical data such as your browser and IP address.</li>
         <li><strong>Meta (WhatsApp Business)</strong>: only if a WhatsApp number is given and WhatsApp receipts are switched on.</li>
+        <li><strong>Expo</strong> (650 Industries, Inc.), <strong>Apple</strong> and <strong>Google</strong>: delivering phone notifications, only if a Host turns them on in the phone app. A notification can show the amount and the property&apos;s name, never the guest&apos;s name.</li>
         <li><strong>Google Cloud Translation</strong>: only if automatic translation is switched on; interface text and arrival-guide text are sent for translation, never identity documents.</li>
         <li><strong>Render</strong> (Render Services, Inc.): hosts the app and stores all account, payment-link and guest data, including uploaded identity documents, on servers in <strong>Frankfurt, Germany (EU)</strong>.</li>
         <li><strong>GitHub Pages</strong> (GitHub, Inc.): serves the public website only (no account or guest data).</li>
@@ -71,6 +73,7 @@ export default function Privacy() {
         <li>Proof-of-payment uploads: only the Host can open them; deleted automatically together with identity documents (see below).</li>
         <li>Identity documents: deleted automatically {DOCUMENT_RETENTION_DAYS} days after the guest&apos;s check-out (for links without stay dates, after the link was created). Hosts can delete them sooner at any time. If a Host must keep a copy for longer by law, the Host downloads and keeps it under their own responsibility.</li>
         <li>Host accounts: while active, then up to 12 months after closure (except records we must keep by law).</li>
+        <li>Phone notification addresses: until you turn notifications off, log out of the app or change your password.</li>
         <li>Contact messages: up to 24 months.</li>
       </ul>
 
