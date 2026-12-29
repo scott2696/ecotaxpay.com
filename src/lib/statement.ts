@@ -54,6 +54,24 @@ export function amountsIn(cell: string): number[] {
   return out;
 }
 
+const DATES = [
+  /\b\d{4}[-/.]\d{1,2}[-/.]\d{1,2}(?=\D|$)/g, // 2026-12-20
+  /\b\d{1,2}[-/.]\d{1,2}[-/.](?:\d{4}|\d{2})\b/g, // 20/12/2026, 20.12.26
+  /\b\d{1,2}[\s-]\p{L}{3,10}\.?[\s-]\d{2,4}\b/gu, // 20 Dec 2026
+  /\b\p{L}{3,10}\.? \d{1,2},? \d{4}\b/gu, // Dec 20, 2026
+  /\d{1,2}:\d{2}(?::\d{2})?/g,
+];
+/**
+ * The amounts a statement line could be for. Digits in the date or in the payment reference are not amounts:
+ * "2026-12-20" must never look like a payment of 12. When the line has cells that hold just a number, only those count.
+ */
+export function lineAmounts(cells: string[], reference: string): number[] {
+  const ref = new RegExp(reference.replace(/[^A-Za-z0-9]/g, "").split("").join("[^A-Za-z0-9]*"), "gi");
+  const rest = cells.map((c) => DATES.reduce((x, d) => x.replace(d, " "), c.replace(ref, " ")));
+  const plain = rest.filter((c) => /\d/.test(c) && /^\W*(?:\p{L}{1,3}\W*)?[\d.,\s '\u2019-]+\W*(?:\p{L}{1,3}\W*)?$/u.test(c));
+  return (plain.length ? plain : rest).flatMap(amountsIn);
+}
+
 const refKey = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
 
 export type StatementMatch = {
@@ -80,7 +98,7 @@ export function matchStatement(rows: string[][], waiting: PaymentRecord[]): Stat
     if (!hit.length) continue;
     const decimals = currencyDecimals(p.quote.currency);
     const want = p.quote.totalCents / 100; // totalCents is always stored in hundredths
-    const exact = hit.find((l) => l.cells.some((c) => amountsIn(c).some((n) => Math.abs(n - want) < 0.5 / 10 ** decimals)));
+    const exact = hit.find((l) => lineAmounts(l.cells, ref).some((n) => Math.abs(n - want) < 0.5 / 10 ** decimals));
     const line = exact ?? hit[0];
     out.push({
       id: p.id,
@@ -90,7 +108,7 @@ export function matchStatement(rows: string[][], waiting: PaymentRecord[]): Stat
       currency: p.quote.currency,
       line: line.text.slice(0, 220),
       kind: exact ? "ok" : "amount",
-      ...(exact ? {} : { foundAmounts: [...new Set(line.cells.flatMap(amountsIn))].filter((n) => n > 0).slice(0, 6) }),
+      ...(exact ? {} : { foundAmounts: [...new Set(lineAmounts(line.cells, ref))].filter((n) => n > 0).slice(0, 6) }),
     });
   }
   return out;
