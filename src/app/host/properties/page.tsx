@@ -106,7 +106,6 @@ export default async function Properties({ searchParams }: { searchParams: Promi
                 <div className="mt-auto flex flex-wrap items-center gap-1.5 border-t border-[var(--line)] px-5 py-3 sm:px-6">
                   <Link href={`/host/properties/${p.id}`} className="btn btn-secondary btn-sm"><Icon name="edit" size={14} /> {t("props.edit")}</Link>
                   <Link href={`/host/properties/new?from=${p.id}`} className="btn btn-quiet btn-sm" title={t("props.copyHint")}><Icon name="copy" size={14} /> {t("props.copy")}</Link>
-                  <Link href={`/host/properties/${p.id}/card`} className="btn btn-quiet btn-sm"><Icon name="receipt" size={14} /> {t("acard.button")}</Link>
                   {all.length > 1 && <Link href={`/host?apartment=${p.id}`} className="btn btn-quiet btn-sm"><Icon name="dashboard" size={14} /> {t("nav.dashboard")}</Link>}
                   <Link href={`/host/properties/new?room=${p.id}`} className="btn btn-quiet btn-sm"><Icon name="plus" size={14} /> {t("props.addRoom")}</Link>
                   {/* Two-step delete (no browser dialogs): open, then confirm. */}

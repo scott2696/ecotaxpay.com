@@ -75,9 +75,7 @@ async function build(body: Record<string, unknown>): Promise<Built> {
   if (!property) return fail(t("err.chooseApartment"));
   // Guest name is optional (calendar bookings don't include it; the guest can add it when paying).
   // Party size unknown: the guest enters it on the payment page and the tax is recalculated then.
-  // Airbnb guests never get a link, so the host has to say who is staying.
-  const airbnb = body.platform === "airbnb";
-  const guestsByGuest = body.guestsByGuest === true && !airbnb;
+  const guestsByGuest = body.guestsByGuest === true;
   const stay = parseStay({ ...body, ...(guestsByGuest ? { adults: 1, childAges: [] } : {}) });
 
   let quote;
@@ -102,6 +100,5 @@ async function build(body: Record<string, unknown>): Promise<Built> {
     quote,
     guestsToConfirm: guestsByGuest || undefined,
     nightlyPriceCents: stay.nightlyPriceCents,
-    platform: airbnb ? "airbnb" : undefined,
   } };
 }

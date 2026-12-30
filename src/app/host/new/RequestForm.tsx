@@ -36,8 +36,6 @@ export type Prefill = {
   byGuest?: boolean;
   /** The party size came from the host's connected system, for a booking made on this platform. */
   via?: string;
-  /** Booked on Airbnb: no payment link, the host collects on arrival. */
-  airbnb?: boolean;
 };
 
 export default function RequestForm({ properties, prefill = {}, templates }: { properties: PropertyOption[]; prefill?: Prefill; templates: GuestTemplates }) {
@@ -64,9 +62,7 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
   }
   const [adults, setAdults] = useState(prefill.adults ?? 2);
   // Calendar links never include the party size: for those bookings the guest enters it, unless the host does.
-  const [guestCounts, setByGuest] = useState(!!prefill.byGuest);
-  const [airbnb, setAirbnb] = useState(!!prefill.airbnb);
-  const byGuest = guestCounts && !airbnb;
+  const [byGuest, setByGuest] = useState(!!prefill.byGuest);
   const [childAges, setChildAges] = useState<number[]>(prefill.childAges ?? []);
   const [nightlyPrice, setNightlyPrice] = useState(prefill.nightlyPrice ?? "");
   const [guestName, setGuestName] = useState(prefill.guestName ?? "");
@@ -135,7 +131,7 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
       const res = await apiFetch("/api/host/requests", {
         method: prefill.editId ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...stay, guestsByGuest: byGuest, platform: airbnb ? "airbnb" : undefined, propertyId, guestName, guestEmail, guestPhone, bookingRef, id: prefill.editId }),
+        body: JSON.stringify({ ...stay, guestsByGuest: byGuest, propertyId, guestName, guestEmail, guestPhone, bookingRef, id: prefill.editId }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
@@ -159,7 +155,6 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
     setBookingRef("");
     setChildAges([]);
     setNightlyPrice("");
-    setAirbnb(false);
   }
 
   if (created && quote) {
@@ -177,7 +172,6 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
           propertyName={property.name}
           templates={templates}
           updated={!!prefill.editId}
-          airbnb={airbnb}
         />
         <div className="mt-4 flex gap-3">
           <button type="button" onClick={() => (prefill.editId ? (window.location.href = "/host/new") : reset())} className="btn btn-primary">
@@ -246,14 +240,7 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
                 </div>
               </Field>
             )}
-            <label className={`flex cursor-pointer items-start gap-3 rounded-[var(--r-sm)] border p-3 text-sm sm:col-span-2 ${airbnb ? "border-[var(--line-strong)] bg-white/[0.06]" : "border-[var(--line)]"}`}>
-              <input type="checkbox" className="mt-0.5" checked={airbnb} onChange={(e) => setAirbnb(e.target.checked)} />
-              <span>
-                <span className="block font-medium">{t("air.option")}</span>
-                <span className="block text-xs text-[var(--muted)]">{t("air.optionSub")}</span>
-              </span>
-            </label>
-            {!airbnb && <fieldset className="sm:col-span-2">
+            <fieldset className="sm:col-span-2">
               <legend className="label">{t("form.whoCounts")}</legend>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {([true, false] as const).map((v) => (
@@ -266,7 +253,7 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
                   </label>
                 ))}
               </div>
-            </fieldset>}
+            </fieldset>
             {!byGuest && (
               <>
                 <p role="note" className={`note sm:col-span-2 ${prefill.via ? "note-info" : "note-warning"}`}>
@@ -386,7 +373,7 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
             disabled={!quote || quote.totalCents === 0 || submitting}
             className="btn btn-primary btn-lg mt-6 w-full disabled:cursor-not-allowed"
           >
-            {submitting ? t("form.creating") : quote && quote.totalCents === 0 ? t("form.noTax") : prefill.editId ? t("edit.save") : t(airbnb ? "air.create" : "form.createFor", { name: property.name })}
+            {submitting ? t("form.creating") : quote && quote.totalCents === 0 ? t("form.noTax") : prefill.editId ? t("edit.save") : t("form.createFor", { name: property.name })}
           </button>
         </div>
       </aside>

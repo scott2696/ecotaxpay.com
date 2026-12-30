@@ -212,7 +212,6 @@ export default async function UpcomingGuests({
               checkout: s.checkOut,
               ...(s.reservationCode ? { ref: s.reservationCode } : {}),
               ...(typed ? { name: typed } : {}),
-              ...((s.channel ?? s.source) === "airbnb" ? { on: "airbnb" } : {}),
               ...(party ? { adults: String(party.adults), children: String(party.children), infants: String(party.infants), via: s.channel ?? s.source } : {}),
             });
             return (
@@ -273,18 +272,18 @@ export default async function UpcomingGuests({
                   {link ? (
                     <>
                       <span className={`pill me-1 ${paid ? "pill-success" : "pill-warning"}`}>
-                        {paid ? t("status.paid") : t(link.platform === "airbnb" ? "air.pill" : "upcoming.linkSent")}
+                        {paid ? t("status.paid") : t("upcoming.linkSent")}
                       </span>
                       {!paid && !link.reportedPaidAt && link.status === "pending" && (
                         <Link href={`/host/new?edit=${link.id}`} className="btn btn-quiet btn-sm btn-icon" title={t("edit.button")} aria-label={t("edit.button")}>
                           <Icon name="edit" size={14} />
                         </Link>
                       )}
-                      {!paid && link.platform !== "airbnb" && <CopyLink path={`/p/${link.id}`} compact />}
+                      {!paid && <CopyLink path={`/p/${link.id}`} compact />}
                     </>
                   ) : (
                     <Link href={`/host/new?${params}`} className="btn btn-primary btn-sm">
-                      <Icon name={(s.channel ?? s.source) === "airbnb" ? "coins" : "link"} size={14} /> {t((s.channel ?? s.source) === "airbnb" ? "air.record" : "upcoming.createLink")}
+                      <Icon name="link" size={14} /> {t("upcoming.createLink")}
                     </Link>
                   )}
                   <form action={hideStay.bind(null, stayKey(s))}>

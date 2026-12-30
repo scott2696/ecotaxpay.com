@@ -8,7 +8,7 @@ import BookingLinkNote from "./BookingLinkNote";
 import { useT } from "@/i18n/client";
 
 /** The guest message in each hand-translated language (the host picks the guest's language). */
-export type GuestTemplates = Record<string, { label: string; message: string; messageNoAmount?: string; subject: string; quickMessage: string; quickMessageAnon: string; defaultTax: string; /** Sign-off: the host's business or own name. */ host?: string; airbnbMessage?: string }>;
+export type GuestTemplates = Record<string, { label: string; message: string; messageNoAmount?: string; subject: string; quickMessage: string; quickMessageAnon: string; defaultTax: string; /** Sign-off: the host's business or own name. */ host?: string }>;
 
 /** Link + ready-to-send message for the guest (copy, WhatsApp, email, QR), in the guest's language. */
 export default function SendPanel(props: {
@@ -24,8 +24,6 @@ export default function SendPanel(props: {
   templates: GuestTemplates;
   /** Quick link: no stay or property, so a shorter message. */
   quick?: boolean;
-  /** Booked on Airbnb: a reminder with no link, and how to record the payment. */
-  airbnb?: boolean;
   /** Shown after editing an existing link. */
   updated?: boolean;
 }) {
@@ -36,7 +34,7 @@ export default function SendPanel(props: {
   // The link opens in the chosen language (?lang=…), and the guest can still switch on the page.
   const url = `${props.url}?lang=${lang}`;
   const first = guestName.trim().split(/\s+/)[0] || "";
-  const { subject, message } = guestMessage(tpl, lang, { url, guestName, amount, taxName, checkIn, checkOut, propertyName, quick: props.quick, airbnb: props.airbnb });
+  const { subject, message } = guestMessage(tpl, lang, { url, guestName, amount, taxName, checkIn, checkOut, propertyName, quick: props.quick });
 
   const [qr, setQr] = useState("");
   const [copied, setCopied] = useState<"link" | "msg" | null>(null);
@@ -55,46 +53,6 @@ export default function SendPanel(props: {
   const mailto = `mailto:${guestEmail ?? ""}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
   const btn = "inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium hover:bg-[var(--soft)]";
 
-  const language = (
-    <label className="mb-4 flex flex-wrap items-center gap-2 text-sm">
-      <span className="font-medium">{t("send.guestLanguage")}</span>
-      <select className="input h-10 w-auto text-sm" value={lang} onChange={(e) => setLang(e.target.value)}>
-        {Object.entries(templates).map(([code, v]) => (
-          <option key={code} value={code}>{v.label}</option>
-        ))}
-      </select>
-    </label>
-  );
-
-  // Airbnb doesn't allow payment links, in its chat or elsewhere: no link, QR code, WhatsApp or email here.
-  if (props.airbnb)
-    return (
-      <section className="panel panel-pad">
-        <div className="mb-4 flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--soft)] text-[var(--accent)]">✓</span>
-          <div>
-            <h2 className="font-semibold">{t("air.ready", { amount })}</h2>
-            <p className="text-sm text-[var(--muted)]">{t("air.readySub")}</p>
-          </div>
-        </div>
-        {language}
-        <div className="mb-1.5 text-sm font-medium">{t("air.messageTitle")}</div>
-        <p className="mb-2 text-xs text-[var(--muted)]">{t("air.messageHint")}</p>
-        <textarea readOnly className="input h-auto min-h-48 py-3 text-sm leading-relaxed" value={message} onFocus={(e) => e.target.select()} dir="auto" aria-label={t("air.messageTitle")} />
-        <button type="button" className="btn btn-primary btn-lg mt-3 w-full" onClick={() => copy(message, "msg")}>
-          <Icon name={copied === "msg" ? "check" : "copy"} size={16} /> {copied === "msg" ? t("common.copied") : t("send.copyMessage")}
-        </button>
-        <ol className="mt-5 list-decimal space-y-2 ps-5 text-sm text-[var(--muted)]">
-          <li>{t("air.step1")}</li>
-          <li>{t("air.step2")}</li>
-          <li>{t("air.step3")}</li>
-        </ol>
-        <p className="note note-warning mt-4">
-          <Icon name="alert" size={16} className="mt-0.5 shrink-0" /> <span>{t("air.why")}</span>
-        </p>
-      </section>
-    );
-
   return (
     <section className="panel panel-pad">
       <div className="mb-4 flex items-center gap-3">
@@ -105,7 +63,14 @@ export default function SendPanel(props: {
         </div>
       </div>
 
-      {language}
+      <label className="mb-4 flex flex-wrap items-center gap-2 text-sm">
+        <span className="font-medium">{t("send.guestLanguage")}</span>
+        <select className="input h-10 w-auto text-sm" value={lang} onChange={(e) => setLang(e.target.value)}>
+          {Object.entries(templates).map(([code, v]) => (
+            <option key={code} value={code}>{v.label}</option>
+          ))}
+        </select>
+      </label>
 
       {/* The ready-to-send message (with the link inside) comes first: copy, paste, done. */}
       <div>

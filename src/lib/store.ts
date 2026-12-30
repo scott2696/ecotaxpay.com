@@ -209,10 +209,6 @@ export type PaymentRecord = {
   guestEmail: string;
   guestPhone?: string; // digits, international format (for WhatsApp)
   bookingRef?: string;
-  /** Booked on Airbnb, which doesn't allow payment links: the host collects on arrival and marks it received. No link is shown to send. */
-  platform?: "airbnb";
-  /** The guest made this themselves by scanning the apartment's QR card (see lib/arrivalCard.ts). */
-  fromCard?: boolean;
   propertyId?: string;
   propertyName?: string;
   /** Set when the property is deleted, so past stays still export with its licence number and rate. */
@@ -289,7 +285,7 @@ async function save(db: DB) {
 }
 
 export async function createPayment(
-  data: Pick<PaymentRecord, "hostId" | "guestName" | "guestEmail" | "guestPhone" | "bookingRef" | "propertyId" | "propertyName" | "quote" | "guestsToConfirm" | "bookedParty" | "nightlyPriceCents" | "platform" | "fromCard">,
+  data: Pick<PaymentRecord, "hostId" | "guestName" | "guestEmail" | "guestPhone" | "bookingRef" | "propertyId" | "propertyName" | "quote" | "guestsToConfirm" | "bookedParty" | "nightlyPriceCents">,
 ): Promise<PaymentRecord> {
   return withLock(async () => {
     const db = await load();
