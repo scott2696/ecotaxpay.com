@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   let confirmed = 0;
   for (const id of ids) {
     const p = await getPayment(id);
-    if (!p || p.hostId !== host.id || p.status !== "pending") continue;
+    if (!p || p.hostId !== host.id || p.status !== "pending" || p.guestsToConfirm) continue;
     const res = await markPaid(id, { status: "paid_offline", paidVia: p.paidVia ?? "bank" });
     if (res?.justPaid) {
       confirmed++;

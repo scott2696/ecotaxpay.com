@@ -32,6 +32,10 @@ export type Prefill = {
   propertyId?: string; checkIn?: string; checkOut?: string; bookingRef?: string; guestName?: string;
   /** Editing an unpaid link: its id and the rest of what was entered. */
   editId?: string; adults?: number; childAges?: number[]; nightlyPrice?: string; guestEmail?: string; guestPhone?: string;
+  /** The guest enters the party size on their page (calendar links never share it). */
+  byGuest?: boolean;
+  /** The party size came from Hostaway, for a booking made on this platform. */
+  via?: string;
 };
 
 export default function RequestForm({ properties, prefill = {}, templates }: { properties: PropertyOption[]; prefill?: Prefill; templates: GuestTemplates }) {
@@ -57,7 +61,8 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
     setCheckIn(v);
   }
   const [adults, setAdults] = useState(prefill.adults ?? 2);
-  // Calendar bookings never include the party size: by default the guest enters it on their page.
+  // Calendar links never include the party size: for those bookings the guest enters it, unless the host does.
+  const [byGuest, setByGuest] = useState(!!prefill.byGuest);
   const [childAges, setChildAges] = useState<number[]>(prefill.childAges ?? []);
   const [nightlyPrice, setNightlyPrice] = useState(prefill.nightlyPrice ?? "");
   const [guestName, setGuestName] = useState(prefill.guestName ?? "");
@@ -81,8 +86,8 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
   }, [properties, prefill.propertyId]);
 
   const stay = useMemo(
-    () => ({ propertyId, checkIn, nights, adults, childAges, nightlyPrice }),
-    [propertyId, checkIn, nights, adults, childAges, nightlyPrice],
+    () => ({ propertyId, checkIn, nights, adults: byGuest ? 1 : adults, childAges: byGuest ? [] : childAges, nightlyPrice }),
+    [propertyId, checkIn, nights, adults, childAges, nightlyPrice, byGuest],
   );
 
   useEffect(() => {
@@ -126,7 +131,7 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
       const res = await apiFetch("/api/host/requests", {
         method: prefill.editId ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...stay, propertyId, guestName, guestEmail, guestPhone, bookingRef, id: prefill.editId }),
+        body: JSON.stringify({ ...stay, guestsByGuest: byGuest, propertyId, guestName, guestEmail, guestPhone, bookingRef, id: prefill.editId }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
@@ -160,7 +165,7 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
           guestName={guestName}
           guestEmail={guestEmail}
           guestPhone={guestPhone}
-          amount={money(quote.totalCents, quote.currency)}
+          amount={byGuest ? "" : money(quote.totalCents, quote.currency)}
           taxName={quote.taxName}
           checkIn={quote.checkIn}
           checkOut={quote.checkOut}
@@ -235,20 +240,45 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
                 </div>
               </Field>
             )}
-            <p role="note" className="note note-warning sm:col-span-2">
-              <Icon name="alert" size={16} className="mt-0.5" />
-              <span>
-                <strong className="font-semibold">{t("form.checkGuestsTitle")}</strong> {t("form.checkGuestsText")}
-              </span>
-            </p>
-            <Field label={t("form.adults")}>
-              <Stepper value={adults} min={1} max={20} onChange={setAdults} />
-            </Field>
-            <Field label={t("form.children")}>
-              <Stepper value={childAges.length} min={0} max={10} onChange={setChildCount} />
-            </Field>
+            <fieldset className="sm:col-span-2">
+              <legend className="label">{t("form.whoCounts")}</legend>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {([true, false] as const).map((v) => (
+                  <label key={String(v)} className={`flex cursor-pointer items-start gap-3 rounded-[var(--r-sm)] border p-3 text-sm ${byGuest === v ? "border-[var(--line-strong)] bg-white/[0.06]" : "border-[var(--line)]"}`}>
+                    <input type="radio" name="whoCounts" className="mt-0.5" checked={byGuest === v} onChange={() => setByGuest(v)} />
+                    <span>
+                      <span className="block font-medium">{t(v ? "form.byGuest" : "form.byHost")}</span>
+                      <span className="block text-xs text-[var(--muted)]">{t(v ? "form.byGuestSub" : "form.byHostSub")}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            {!byGuest && (
+              <>
+                <p role="note" className={`note sm:col-span-2 ${prefill.via ? "note-info" : "note-warning"}`}>
+                  <Icon name={prefill.via ? "info" : "alert"} size={16} className="mt-0.5 shrink-0" />
+                  <span>
+                    {prefill.via ? (
+                      <>
+                        {t("form.fromHostaway")}
+                        {prefill.via === "airbnb" && (info.minTaxableAge ?? 0) > 13 && <> {t("form.airbnbAdults", { age: info.minTaxableAge! })}</>}
+                      </>
+                    ) : (
+                      <><strong className="font-semibold">{t("form.checkGuestsTitle")}</strong> {t("form.checkGuestsText")}</>
+                    )}
+                  </span>
+                </p>
+                <Field label={t("form.adults")}>
+                  <Stepper value={adults} min={1} max={20} onChange={setAdults} />
+                </Field>
+                <Field label={t("form.children")}>
+                  <Stepper value={childAges.length} min={0} max={10} onChange={setChildCount} />
+                </Field>
+              </>
+            )}
           </div>
-          {childAges.length > 0 && (
+          {!byGuest && childAges.length > 0 && (
             <div className="mt-4">
               <div className="mb-2 text-sm font-medium">{t("form.childAges")}</div>
               <div className="flex flex-wrap gap-2">
@@ -300,7 +330,9 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
       <aside className="lg:sticky lg:top-8">
         <div className="panel panel-pad bg-[image:var(--panel-raised)]">
           <h2 className="eyebrow">{t("form.guestWillPay")}</h2>
-          {quote ? (
+          {quote && byGuest && quote.totalCents > 0 ? (
+            <p className="mt-4 text-sm text-[var(--muted)]">{t("form.amountLater")}</p>
+          ) : quote ? (
             <>
               <ul className="mt-4 space-y-2 text-sm">
                 {quote.lines.map((l, i) => (

@@ -7,7 +7,7 @@ import Icon from "@/components/Icon";
 import { useT } from "@/i18n/client";
 
 /** The guest message in each hand-translated language (the host picks the guest's language). */
-export type GuestTemplates = Record<string, { label: string; message: string; subject: string; quickMessage: string; quickMessageAnon: string; defaultTax: string; /** Sign-off: the host's business or own name. */ host?: string }>;
+export type GuestTemplates = Record<string, { label: string; message: string; messageNoAmount?: string; subject: string; quickMessage: string; quickMessageAnon: string; defaultTax: string; /** Sign-off: the host's business or own name. */ host?: string }>;
 
 /** Link + ready-to-send message for the guest (copy, WhatsApp, email, QR), in the guest's language. */
 export default function SendPanel(props: {
@@ -57,7 +57,7 @@ export default function SendPanel(props: {
       <div className="mb-4 flex items-center gap-3">
         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--soft)] text-[var(--accent)]">✓</span>
         <div>
-          <h2 className="font-semibold">{t(props.updated ? "edit.done" : "send.ready", { amount })}</h2>
+          <h2 className="font-semibold">{props.updated ? t("edit.done") : amount ? t("send.ready", { amount }) : t("send.readyNoAmount")}</h2>
           <p className="text-sm text-[var(--muted)]">{props.updated ? t("edit.doneSub") : props.quick ? t("send.forQuick") : t("send.forProperty", { property: propertyName, name: first || t("send.yourGuest") })}</p>
         </div>
       </div>

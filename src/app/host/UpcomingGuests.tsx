@@ -198,13 +198,18 @@ export default async function UpcomingGuests({
             const link = linkFor(s.propertyId, s.checkIn);
             const paid = link && (link.status === "paid" || link.status === "paid_offline");
             const key = bookingKey(s);
-            const typed = names[key];
+            const typed = names[key] ?? s.guestName;
+            const party = s.party;
+            const heads = party && party.adults + party.children + party.infants;
+            // The guest's own answer differs from the booking: the host should look before confirming.
+            const differs = !!link?.guestsConfirmedAt && !!heads && link.quote.adults + link.quote.childAges.length !== heads;
             const params = new URLSearchParams({
               property: s.propertyId,
               checkin: s.checkIn,
               checkout: s.checkOut,
               ...(s.reservationCode ? { ref: s.reservationCode } : {}),
               ...(typed ? { name: typed } : {}),
+              ...(party ? { adults: String(party.adults), children: String(party.children), infants: String(party.infants), via: s.channel ?? "hostaway" } : {}),
             });
             return (
               <li key={`${s.source}${s.uid}`} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-4 transition-colors hover:bg-white/[0.015]">
@@ -226,6 +231,7 @@ export default async function UpcomingGuests({
                           <>
                             · {t.plural("guest.adults", link.quote.adults)}
                             {link.quote.childAges.length > 0 && `, ${t.plural("guest.children", link.quote.childAges.length)}`} · {money(link.quote.totalCents, link.quote.currency, locale)}
+                            {link.guestsConfirmedAt && <> · {t("dash.guestsEntered")}</>}
                           </>
                         )}
                       </span>
@@ -236,9 +242,15 @@ export default async function UpcomingGuests({
                   </div>
                   <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-[var(--muted)]">
                     <span className="inline-flex h-6 items-center gap-1.5 rounded-full border border-[var(--line)] bg-white/[0.04] px-2 font-medium text-[var(--ink)]">
-                      <PlatformIcon id={s.source} size={12} />
-                      {platformName(s.source)}
+                      <PlatformIcon id={s.channel ?? s.source} size={12} />
+                      {platformName(s.channel ?? s.source)}{s.channel && s.channel !== s.source ? ` · ${platformName(s.source)}` : ""}
                     </span>
+                    {party && !link && (
+                      <span className="font-medium text-[var(--ink)]">
+                        {[t.plural("guest.adults", party.adults), party.children + party.infants > 0 && t.plural("guest.children", party.children + party.infants)].filter(Boolean).join(", ")}
+                      </span>
+                    )}
+                    {differs && <span className="pill pill-warning">{t("upcoming.guestsDiffer", { count: heads! })}</span>}
                     <span>{s.propertyName}</span>
                     {s.reservationCode && <span>· {s.reservationCode}</span>}
                     {s.phoneLast4 && <span>· {t("upcoming.phone", { last4: s.phoneLast4 })}</span>}

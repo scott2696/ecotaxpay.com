@@ -4,7 +4,7 @@
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
 import { platformById, platformPriority } from "./platforms";
-import type { Property } from "./store";
+import type { Party, Property } from "./store";
 
 /** A platform id from platforms.ts ("airbnb", "booking", "vrbo", …). */
 export type Source = string;
@@ -18,6 +18,10 @@ export type Stay = {
   nights: number;
   reservationCode?: string;
   phoneLast4?: string;
+  /** Only from a Hostaway connection: where the guest booked, their name and who is staying. */
+  channel?: string;
+  guestName?: string;
+  party?: Party;
   uid: string;
 };
 

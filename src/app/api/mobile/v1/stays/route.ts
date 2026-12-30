@@ -1,5 +1,5 @@
 import { rememberStays, removedStays } from "@/lib/bookings";
-import { upcomingStays } from "@/lib/calendar";
+import { isSynced, syncedStays } from "@/lib/hostaway";
 import { calendarErrorText } from "@/lib/format";
 import { hideBooking, nameBooking, restoreBooking, syncBookings } from "@/lib/hostOps";
 import { failed, stayView, withHost } from "@/lib/mobile";
@@ -13,8 +13,8 @@ export async function GET(req: Request) {
     const selected = all.find((p) => p.id === new URL(req.url).searchParams.get("property"));
     const properties = selected ? withRooms(selected.id, all) : all;
     const ids = new Set(properties.map((p) => p.id));
-    const connected = properties.some((p) => Object.values(p.calendars ?? {}).some(Boolean));
-    const live = connected ? await upcomingStays(all) : { stays: [], errors: [] };
+    const connected = properties.some((p) => isSynced(host, p));
+    const live = connected ? await syncedStays(host, all) : { stays: [], errors: [] };
     const names = host.bookingNames ?? {};
     const stays = connected ? (await rememberStays(host, all, live)).filter((s) => ids.has(s.propertyId)) : [];
     return {

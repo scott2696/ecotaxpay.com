@@ -20,6 +20,7 @@ export async function confirmPayment(host: Host, id: string): Promise<PaymentRec
   const p = await ownPayment(host, id);
   if (!p) return null;
   if (p.status === "refunded") return p; // already cancelled with a credit note: never a second receipt
+  if (p.status === "pending" && p.guestsToConfirm) return p; // party size (and so the amount) not known yet: no receipt
   const res = await markPaid(id, { status: "paid_offline" });
   if (res?.justPaid && (res.record.guestEmail || res.record.guestPhone)) await notifyPaid(res.record);
   return res?.record ?? null;

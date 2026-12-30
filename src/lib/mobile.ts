@@ -116,7 +116,7 @@ export function propertyView(p: Property, all: Property[], t: T): PropertyView {
 export function stayView(s: ListedStay, names: Record<string, string>, link?: PaymentRecord): StayView {
   const bookingKey = `${s.source}:${s.uid}`;
   return {
-    key: s.key, bookingKey, name: names[bookingKey], propertyId: s.propertyId, propertyName: s.propertyName, source: s.source,
+    key: s.key, bookingKey, name: names[bookingKey] ?? s.guestName, propertyId: s.propertyId, propertyName: s.propertyName, source: s.source,
     checkIn: s.checkIn, checkOut: s.checkOut, nights: s.nights, reservationCode: s.reservationCode, phoneLast4: s.phoneLast4, missing: s.missing,
     link: link && paymentView(link),
   };

@@ -1,5 +1,5 @@
 import { rememberStays } from "@/lib/bookings";
-import { upcomingStays } from "@/lib/calendar";
+import { isSynced, syncedStays } from "@/lib/hostaway";
 import { MALTA_REGION_ID, recentPeriods } from "@/lib/maltaExport";
 import { paymentView, stayView, withHost } from "@/lib/mobile";
 import { groupOf } from "@/lib/paymentFilter";
@@ -31,8 +31,8 @@ export async function GET(req: Request) {
     const regions = new Map<string, PaymentRecord[]>();
     for (const p of paid) if (!p.quote.manual) regions.set(p.quote.regionName, [...(regions.get(p.quote.regionName) ?? []), p]);
 
-    const connected = properties.some((p) => Object.values(p.calendars ?? {}).some(Boolean));
-    const live = connected ? await upcomingStays(everyProperty) : { stays: [], errors: [] };
+    const connected = properties.some((p) => isSynced(host, p));
+    const live = connected ? await syncedStays(host, everyProperty) : { stays: [], errors: [] };
     const stays = connected ? (await rememberStays(host, everyProperty, live)).filter((s) => ids.has(s.propertyId)) : [];
     const linkFor = (propertyId: string, checkIn: string) => payments.find((p) => p.propertyId === propertyId && p.quote.checkIn === checkIn && p.status !== "refunded");
 
@@ -44,7 +44,7 @@ export async function GET(req: Request) {
       locale,
       counts: { paid: paid.length, waiting: waiting.length, confirm: confirm.length },
       tax: sums(paid, (p) => p.quote.taxCents),
-      outstanding: sums([...waiting, ...confirm], (p) => p.quote.totalCents),
+      outstanding: sums([...waiting, ...confirm].filter((p) => !p.guestsToConfirm), (p) => p.quote.totalCents),
       monthly,
       byRegion: [...regions].map(([name, rows]) => ({ name, cents: rows.reduce((n, p) => n + p.quote.taxCents, 0), currency: rows[0].quote.currency })),
       confirm: confirm.slice(0, 5).map(paymentView),

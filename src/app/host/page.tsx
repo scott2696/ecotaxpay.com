@@ -6,7 +6,7 @@ import { date } from "@/i18n/translate";
 import { formatMoney } from "@/lib/calc";
 import { capFirst, quoteTitle } from "@/lib/quick";
 import { isDemoMode } from "@/lib/config";
-import { upcomingStays } from "@/lib/calendar";
+import { isSynced, syncedStays } from "@/lib/hostaway";
 import { rememberStays, removedStays } from "@/lib/bookings";
 import { listPayments, listProperties, type PaymentStatus } from "@/lib/store";
 import { markPaidOffline, refundPaid, removePayment } from "./actions";
@@ -74,10 +74,10 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
     const next = new URLSearchParams(Object.entries({ apartment: selected ? apartment : "", from, to, q, status, ...patch }).filter(([, v]) => v));
     return `/host${next.size ? `?${next}` : ""}#payments`;
   };
-  const hasCalendar = (p: (typeof everyProperty)[number]) => Object.values(p.calendars ?? {}).some(Boolean);
+  const hasCalendar = (p: (typeof everyProperty)[number]) => isSynced(host, p);
   const connected = properties.some(hasCalendar);
   // Calendars are always read for every property: bookings are remembered for the whole account.
-  const live = connected ? await upcomingStays(everyProperty) : { stays: [], errors: [] };
+  const live = connected ? await syncedStays(host, everyProperty) : { stays: [], errors: [] };
   // Bookings stay until the host removes them, even if a feed hiccups or a booking leaves a calendar.
   const calendar = { stays: connected ? (await rememberStays(host, everyProperty, live)).filter((s) => ids.has(s.propertyId)) : [], errors: live.errors.filter((e) => properties.some((p) => p.name === e.propertyName)) };
   const { t, locale } = await getI18n();
@@ -186,8 +186,8 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                   <div className="mt-0.5 text-xs text-[var(--muted)]">{p.quote.manual ? <span className="inline-flex items-center gap-1"><Icon name="zap" size={11} /> {capFirst(quoteTitle(p.quote, t))}</span> : p.quote.regionName.split(" (")[0]}</div>
       </>
     ),
-    guests: <>{p.quote.manual ? "—" : p.guestsToConfirm ? <span className="text-sky-200">{t("dash.guestsToConfirm")}</span> : t("dash.guestsTaxable", { total: p.quote.adults + p.quote.childAges.length, taxable: p.quote.taxableGuests }).replace(/\((\d+) /, "($1\u00a0")}</>,
-    total: fm(p.quote.totalCents, p.quote.currency),
+    guests: <>{p.quote.manual ? "—" : p.guestsToConfirm ? <span className="text-sky-200">{t("dash.guestsToConfirm")}</span> : t("dash.guestsTaxable", { total: p.quote.adults + p.quote.childAges.length, taxable: p.quote.taxableGuests }).replace(/\((\d+) /, "($1\u00a0")}{p.guestsConfirmedAt && <span className="block text-xs text-[var(--muted)]">{t("dash.guestsEntered")}</span>}</>,
+    total: p.guestsToConfirm ? "—" : fm(p.quote.totalCents, p.quote.currency),
     status: (
       <>
                   {p.status === "pending" && p.reportedPaidAt ? (
@@ -246,12 +246,12 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                     </>
                   ) : (
                     <>
-                      <RemindButton
+                      {!p.guestsToConfirm && <RemindButton
                         path={`/p/${p.id}`}
                         phone={p.guestPhone}
                         email={p.guestEmail || undefined}
                         text={tg(p.locale)("remind.text", { name: p.guestName ? ` ${p.guestName}` : "", amount: fm(p.quote.totalCents, p.quote.currency) })}
-                      />
+                      />}
                       {/* Wrong amount, dates or guests? Correct it: the guest's link stays the same. */}
                       {!p.reportedPaidAt && (
                         <a href={`/host/new?edit=${p.id}`} className="btn btn-quiet btn-sm btn-icon" aria-label={t("edit.button")} title={t("edit.button")}>
@@ -260,8 +260,9 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                       )}
                       <span className="xl:hidden"><CopyLink path={`/p/${p.id}`} /></span>
                       <span className="max-xl:hidden"><CopyLink path={`/p/${p.id}`} compact /></span>
-                      {/* Cash / card at check-in: confirm straight away. Transfers and apps: ask to check the bank first. */}
-                      {paysOnArrival(p.paidVia) ? (
+                      {/* Cash / card at check-in: confirm straight away. Transfers and apps: ask to check the bank first.
+                          Not before the number of guests is known (the host can also enter it with Edit). */}
+                      {p.guestsToConfirm ? null : paysOnArrival(p.paidVia) ? (
                         <form action={markPaidOffline.bind(null, p.id)}>
                           <button className={`btn btn-sm ${p.reportedPaidAt ? "btn-primary" : "btn-secondary"}`}>
                             <Icon name="check" size={14} /> {t(p.reportedPaidAt ? "dash.confirmReceived" : "dash.markCash")}

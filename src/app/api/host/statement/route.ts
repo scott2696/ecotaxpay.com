@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   if (!/\.(csv|txt|tsv)$/i.test(file.name) && !/csv|text\/plain|tab-separated/.test(file.type))
     return NextResponse.json({ error: t("statement.csvOnly") }, { status: 400 });
   const rows = parseCsv(await file.text());
-  const waiting = (await listPayments(host.id)).filter((p) => p.status === "pending" && !p.removedAt && !linkCancelled(p));
+  const waiting = (await listPayments(host.id)).filter((p) => p.status === "pending" && !p.guestsToConfirm && !p.removedAt && !linkCancelled(p));
   const matches = matchStatement(rows, waiting);
   return NextResponse.json({ lines: rows.length, waiting: waiting.length, matches });
 }

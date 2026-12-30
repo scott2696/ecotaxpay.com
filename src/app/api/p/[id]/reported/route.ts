@@ -34,6 +34,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const phone = normalizePhone(rawPhone);
   if (rawPhone && !phone) return NextResponse.json({ error: t("err.whatsapp") }, { status: 400 });
 
+  // The amount isn't known until the guest has entered how many people are staying.
+  if (found.guestsToConfirm) return NextResponse.json({ error: t("guests.title") }, { status: 409 });
+
   // The host confirms against the guest's payment receipt, so it is required.
   if (!found.proofs?.length) return NextResponse.json({ error: t("proof.needed") }, { status: 400 });
 

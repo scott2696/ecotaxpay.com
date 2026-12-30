@@ -21,7 +21,7 @@ export default function GuestCount({
 }) {
   const t = useT();
   const [open, setOpen] = useState(!editing);
-  const [adults, setAdults] = useState(initial?.adults ?? 2);
+  const [adults, setAdults] = useState(initial?.adults ?? 0) /* no guess: the guest has to choose */;
   const [ages, setAges] = useState<number[]>(initial?.childAges ?? []);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -65,7 +65,7 @@ export default function GuestCount({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <div className="mb-1.5 text-sm font-medium">{t("form.adults")}</div>
-          {step(adults, setAdults, 1, 20, t("form.adults"))}
+          {step(adults, setAdults, initial ? 1 : 0, 20, t("form.adults"))}
         </div>
         <div>
           <div className="mb-1.5 text-sm font-medium">{t("form.children")}</div>
@@ -88,7 +88,7 @@ export default function GuestCount({
         </div>
       )}
       {error && <p className="note note-danger">{error}</p>}
-      <button disabled={busy} className="btn btn-primary btn-lg w-full">
+      <button disabled={busy || adults < 1} className="btn btn-primary btn-lg w-full">
         {busy ? t("common.wait") : t("guests.calculate")}
       </button>
     </form>
