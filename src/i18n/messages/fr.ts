@@ -1187,7 +1187,6 @@ export const fr: LocaleMessages = {
   "edit.doneSub": "Même lien, nouveau montant. Si vous l'avez déjà envoyé, le voyageur verra le montant corrigé ; vous pouvez lui envoyer le message ci-dessous pour le prévenir.",
   "edit.locked": "Ce lien ne peut plus être modifié : le voyageur a déjà payé ou a indiqué avoir payé. Vérifiez d'abord le paiement dans le tableau de bord.",
   "send.messageHint": "Prêt à envoyer : copiez-le et collez-le dans WhatsApp, un e-mail ou la messagerie Booking.com. Le lien de paiement est déjà inclus.",
-  "send.airbnbWarn": "Voyageurs Airbnb : les règles d'Airbnb n'autorisent pas les messages contenant des liens qui font sortir les voyageurs d'Airbnb, qui pourrait prendre des mesures contre votre compte. Demandez à Airbnb avant d'envoyer le lien dans sa messagerie.",
   "send.copyLinkOnly": "Copier le lien seul",
   "send.qr": "Le voyageur peut aussi scanner ce code QR.",
   "send.qrAlt": "Code QR du lien de paiement",

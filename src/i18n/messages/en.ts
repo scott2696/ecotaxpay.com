@@ -1177,7 +1177,6 @@ export const en = {
   "edit.doneSub": "Same link, new amount. If you already sent it, the guest will see the corrected amount; you can send the message below to let them know.",
   "edit.locked": "This link can't be edited: the guest has already paid or said they've paid. Check the payment on the dashboard first.",
   "send.messageHint": "Ready to send: copy it and paste it into WhatsApp, an email or the Booking.com chat. The payment link is already inside.",
-  "send.airbnbWarn": "Airbnb guests: Airbnb's rules don't allow messages with links that take guests off Airbnb, and it could take action against your account. Ask Airbnb before you send the link in its chat.",
   "send.copyLinkOnly": "Copy link only",
   "send.qr": "Alternatively, the guest can scan this QR code.",
   "send.qrAlt": "QR code for the payment link",
