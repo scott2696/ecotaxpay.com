@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import Icon from "@/components/Icon";
+import BookingLinkNote from "../BookingLinkNote";
 import { useT } from "@/i18n/client";
 import { apiFetch, errorText } from "@/lib/api";
 import { guestMessage, OWN_FIELDS, OWN_MAX, ownTextProblem, withOwnText, type MessageData, type MessageTemplate } from "@/lib/sendMessage";
@@ -95,6 +96,7 @@ export default function AutoMessages({ system, name, current, days, templates, s
                 <Icon name="alert" size={16} className="mt-0.5 shrink-0" /> <span>{t("auto.airbnbWarn")}</span>
               </p>
             </div>
+            <BookingLinkNote />
             <fieldset>
               <legend className="label">{t("auto.message")}</legend>
               <div className="space-y-2 text-sm">

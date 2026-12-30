@@ -4,6 +4,7 @@ import { guestMessage } from "@/lib/sendMessage";
 import QRCode from "qrcode";
 import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
+import BookingLinkNote from "./BookingLinkNote";
 import { useT } from "@/i18n/client";
 
 /** The guest message in each hand-translated language (the host picks the guest's language). */
@@ -88,6 +89,8 @@ export default function SendPanel(props: {
         </button>
       </div>
       <input className="input mt-3 font-mono text-xs text-[var(--muted)]" readOnly value={url} onFocus={(e) => e.target.select()} aria-label={t("common.copyLink")} />
+
+      <BookingLinkNote className="mt-4" />
 
       {qr && (
         <div className="mt-5 flex items-center gap-4 rounded-lg bg-[var(--bg)] p-4">
