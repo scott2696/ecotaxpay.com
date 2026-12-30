@@ -6,7 +6,7 @@ import { date } from "@/i18n/translate";
 import { formatMoney } from "@/lib/calc";
 import { capFirst, quoteTitle } from "@/lib/quick";
 import { isDemoMode } from "@/lib/config";
-import { isSynced, syncedStays } from "@/lib/hostaway";
+import { isSynced, syncedStays } from "@/lib/pms";
 import { rememberStays, removedStays } from "@/lib/bookings";
 import { listPayments, listProperties, type PaymentStatus } from "@/lib/store";
 import { markPaidOffline, refundPaid, removePayment } from "./actions";

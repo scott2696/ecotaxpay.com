@@ -7,7 +7,7 @@ import { inOrder } from "@/lib/rooms";
 import { listProperties } from "@/lib/store";
 import ChooseFirst from "../connect/ChooseFirst";
 import ConnectForm from "../connect/ConnectForm";
-import HostawayPanel from "../connect/HostawayPanel";
+import PmsPanel from "../connect/PmsPanel";
 
 export async function generateMetadata() {
   const { t } = await getI18n();
@@ -23,7 +23,7 @@ export default async function CalendarsPage({ searchParams }: { searchParams: Pr
   return (
     <PageBody>
       <PageHeader title={t("nav.calendars")} description={t("connect.intro")} />
-      {properties.length > 0 && <HostawayPanel accountId={host.hostaway?.accountId} properties={properties.map((p) => ({ id: p.id, name: p.name }))} />}
+      {properties.length > 0 && <PmsPanel current={host.pms?.id} properties={properties.map((p) => ({ id: p.id, name: p.name }))} />}
       <section className="panel panel-pad">
         {properties.length ? (
           <>

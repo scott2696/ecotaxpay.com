@@ -24,11 +24,11 @@ const isDate = (v?: string) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefin
 export default async function NewRequest({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
   let prefill: Prefill = { propertyId: sp.property, checkIn: isDate(sp.checkin), checkOut: isDate(sp.checkout), bookingRef: sp.ref?.slice(0, 60), guestName: sp.name?.slice(0, 120) };
-  // Booking from the list: Hostaway knows who is staying; a calendar link doesn't, so the guest will say.
+  // Booking from the list: a connected system knows who is staying; a calendar link doesn't, so the guest will say.
   const num = (v?: string) => Math.min(10, Math.max(0, Math.round(Number(v)) || 0));
   if (sp.property && prefill.checkIn) {
     if (Number(sp.adults) > 0)
-      prefill = { ...prefill, adults: Math.min(20, Math.round(Number(sp.adults))), childAges: [...Array(num(sp.children)).fill(8), ...Array(num(sp.infants)).fill(1)].slice(0, 10), via: sp.via?.slice(0, 20) || "hostaway" };
+      prefill = { ...prefill, adults: Math.min(20, Math.round(Number(sp.adults))), childAges: [...Array(num(sp.children)).fill(8), ...Array(num(sp.infants)).fill(1)].slice(0, 10), via: sp.via?.slice(0, 20) || "other" };
     else prefill.byGuest = true;
   }
   let quick = sp.quick === "1";

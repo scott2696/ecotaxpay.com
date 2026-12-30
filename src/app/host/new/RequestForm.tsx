@@ -34,7 +34,7 @@ export type Prefill = {
   editId?: string; adults?: number; childAges?: number[]; nightlyPrice?: string; guestEmail?: string; guestPhone?: string;
   /** The guest enters the party size on their page (calendar links never share it). */
   byGuest?: boolean;
-  /** The party size came from Hostaway, for a booking made on this platform. */
+  /** The party size came from the host's connected system, for a booking made on this platform. */
   via?: string;
 };
 
@@ -261,7 +261,7 @@ export default function RequestForm({ properties, prefill = {}, templates }: { p
                   <span>
                     {prefill.via ? (
                       <>
-                        {t("form.fromHostaway")}
+                        {t("form.fromPms")}
                         {prefill.via === "airbnb" && (info.minTaxableAge ?? 0) > 13 && <> {t("form.airbnbAdults", { age: info.minTaxableAge! })}</>}
                       </>
                     ) : (

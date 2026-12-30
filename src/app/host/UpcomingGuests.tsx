@@ -209,7 +209,7 @@ export default async function UpcomingGuests({
               checkout: s.checkOut,
               ...(s.reservationCode ? { ref: s.reservationCode } : {}),
               ...(typed ? { name: typed } : {}),
-              ...(party ? { adults: String(party.adults), children: String(party.children), infants: String(party.infants), via: s.channel ?? "hostaway" } : {}),
+              ...(party ? { adults: String(party.adults), children: String(party.children), infants: String(party.infants), via: s.channel ?? s.source } : {}),
             });
             return (
               <li key={`${s.source}${s.uid}`} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-4 transition-colors hover:bg-white/[0.015]">

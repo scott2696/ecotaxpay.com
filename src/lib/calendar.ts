@@ -18,7 +18,7 @@ export type Stay = {
   nights: number;
   reservationCode?: string;
   phoneLast4?: string;
-  /** Only from a Hostaway connection: where the guest booked, their name and who is staying. */
+  /** Only from a connected property management system (lib/pms): where the guest booked, their name and who is staying. */
   channel?: string;
   guestName?: string;
   party?: Party;

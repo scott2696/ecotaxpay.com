@@ -1,5 +1,5 @@
 import { rememberStays } from "@/lib/bookings";
-import { isSynced, syncedStays } from "@/lib/hostaway";
+import { isSynced, syncedStays } from "@/lib/pms";
 import { MALTA_REGION_ID, recentPeriods } from "@/lib/maltaExport";
 import { paymentView, stayView, withHost } from "@/lib/mobile";
 import { groupOf } from "@/lib/paymentFilter";

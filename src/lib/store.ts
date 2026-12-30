@@ -79,8 +79,8 @@ export type Host = {
    * stay even if a feed is briefly unreachable or a booking drops out of a platform's calendar.
    */
   savedStays?: Record<string, SavedStay>;
-  /** Hostaway account (see hostaway.ts). The API key and access token are stored encrypted. */
-  hostaway?: { accountId: string; secret: string; token: string; tokenExpires: string; connectedAt: string };
+  /** Connected property management system (see lib/pms). The key and access token are stored encrypted. */
+  pms?: { id: string; account: string; secret: string; token: string; tokenExpires: string; connectedAt: string };
   /** Bookings the host removed from the list (by the same key): never shown again. */
   hiddenStays?: string[];
   /** Phones logged in to this account that asked for notifications (see push.ts). */
@@ -171,8 +171,8 @@ export type Property = {
   /** iCal export links, used to list upcoming guests. */
   /** iCal export links by platform id (see platforms.ts): { airbnb: "https://…", vrbo: "https://…", … }. */
   calendars?: Record<string, string | undefined>;
-  /** The Hostaway listing whose bookings belong to this property. */
-  hostawayListingId?: string;
+  /** The listing in the host's property management system whose bookings belong to this property. */
+  pmsListingId?: string;
   /** Host-defined tax when regionId === "custom" (destination not in the built-in list). */
   customTax?: CustomTax;
   /** Licence / registration number (Malta: MTA licence number, needed for each stay on the eco contribution return). */

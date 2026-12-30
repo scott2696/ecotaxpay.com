@@ -1,5 +1,5 @@
 import { rememberStays, removedStays } from "@/lib/bookings";
-import { isSynced, syncedStays } from "@/lib/hostaway";
+import { isSynced, syncedStays } from "@/lib/pms";
 import { calendarErrorText } from "@/lib/format";
 import { hideBooking, nameBooking, restoreBooking, syncBookings } from "@/lib/hostOps";
 import { failed, stayView, withHost } from "@/lib/mobile";

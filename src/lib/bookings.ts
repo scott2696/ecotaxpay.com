@@ -2,7 +2,7 @@
 // removes them (or the stay is over, or that calendar is disconnected), even if a calendar feed
 // is briefly unreachable or a booking drops out of the platform's calendar.
 import type { CalendarResult, Stay } from "./calendar";
-import { syncedStays } from "./hostaway";
+import { isApiStay, syncedStays } from "./pms";
 import { platformPriority } from "./platforms";
 import { getHost, listProperties, updateHost, type Host, type Property, type SavedStay } from "./store";
 
@@ -20,13 +20,12 @@ export async function rememberStays(host: Host, properties: Property[], live: Ca
   const saved: Record<string, SavedStay> = { ...(host.savedStays ?? {}) };
   const hidden = new Set(host.hiddenStays ?? []);
   const byId = new Map(properties.map((p) => [p.id, p]));
-  const viaApi = (s: { source: string; uid: string }) => s.source === "hostaway" && s.uid.startsWith("api-");
   const connected = (s: SavedStay) => {
     const p = byId.get(s.propertyId);
-    return viaApi(s) ? !!(host.hostaway && p?.hostawayListingId) : !!p?.calendars?.[s.source];
+    return isApiStay(s) ? !!(host.pms?.id === s.source && p?.pmsListingId) : !!p?.calendars?.[s.source];
   };
-  // Hostaway knows the guest's name and party size, so its copy of a stay wins over a calendar's.
-  const rank = (s: ListedStay) => (viaApi(s) ? -1 : platformPriority(s.source));
+  // A connected system knows the party size, so its copy of a stay wins over a calendar's.
+  const rank = (s: ListedStay) => (isApiStay(s) ? -1 : platformPriority(s.source));
   const failed = new Set(live.errors.map((e) => `${properties.find((p) => p.name === e.propertyName)?.id}|${e.source}`));
 
   const before = JSON.stringify(saved);

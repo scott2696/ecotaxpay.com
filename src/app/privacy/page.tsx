@@ -34,10 +34,10 @@ export default function Privacy() {
         <thead><tr><th>Who</th><th>Data</th><th>Why</th></tr></thead>
         <tbody>
           <tr><td>Hosts</td><td>Name, email, password (stored only as a secure hash), business name, tax/VAT number, language, subscription status</td><td>Account, billing, receipts issued in your name</td></tr>
-          <tr><td>Hosts</td><td>Apartments, arrival guides, calendar links, payment links you create, and your Hostaway account ID and API key if you connect Hostaway (the key is stored encrypted)</td><td>Providing the Service</td></tr>
+          <tr><td>Hosts</td><td>Apartments, arrival guides, calendar links, payment links you create, and the account ID and access key of your property management system if you connect one, such as Hostaway, Guesty or Beds24 (the key is stored encrypted)</td><td>Providing the Service</td></tr>
           <tr><td>Hosts who use the phone app</td><td>A notification address for the phone (push token) and whether it is an iPhone or Android phone, only if you turn notifications on</td><td>Telling you when a guest reports a payment, and other notifications you choose</td></tr>
           <tr><td>Guests</td><td>Name, email, optional WhatsApp number, stay dates, number and ages of guests, booking reference, language</td><td>Calculating and collecting the tax, sending the receipt and arrival guide</td></tr>
-          <tr><td>Guests of Hosts who connect Hostaway</td><td>From the Host&apos;s Hostaway account: name, stay dates, booking platform and number of adults, children and infants</td><td>Listing upcoming stays and calculating the tax</td></tr>
+          <tr><td>Guests of Hosts who connect a property management system</td><td>From the Host&apos;s account there: name, stay dates, booking platform and number of adults, children and infants</td><td>Listing upcoming stays and calculating the tax</td></tr>
           <tr><td>Guests (only if the Host asks)</td><td>Identity documents such as passport or ID card images</td><td>The Host&apos;s registration or verification obligations</td></tr>
           <tr><td>Guests</td><td>Proof of payment the guest uploads before telling the Host they have paid, such as a bank-transfer confirmation or app screenshot (may show the guest&apos;s name, bank and account details)</td><td>Helping the Host match and confirm the guest&apos;s payment</td></tr>
           <tr><td>Anyone</td><td>Contact-form messages</td><td>Answering you</td></tr>
