@@ -87,15 +87,10 @@ export default function AutoMessages({ system, name, current, days, templates, s
                 </select>
               </label>
             </div>
-            <div>
-              <label className="flex items-center gap-3 text-sm font-medium">
-                <input type="checkbox" className="h-5 w-5 shrink-0" checked={airbnb} onChange={(e) => touch(setAirbnb)(e.target.checked)} />
-                {t("auto.airbnb")}
-              </label>
-              <p className="note note-warning mt-2">
-                <Icon name="alert" size={16} className="mt-0.5 shrink-0" /> <span>{t("auto.airbnbWarn")}</span>
-              </p>
-            </div>
+            <label className="flex items-center gap-3 text-sm font-medium">
+              <input type="checkbox" className="h-5 w-5 shrink-0" checked={airbnb} onChange={(e) => touch(setAirbnb)(e.target.checked)} />
+              {t("auto.airbnb")}
+            </label>
             <BookingLinkNote />
             <fieldset>
               <legend className="label">{t("auto.message")}</legend>
