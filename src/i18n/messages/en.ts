@@ -587,6 +587,7 @@ export const en = {
   "pms.intro": "Do you manage your properties in one of these? Connect it once and your bookings arrive with the number of adults and children. Calendar links only share dates.",
   "pms.other": "Using Smoobu, Lodgify, Hospitable, OwnerRez or another system? Add its calendar link below, and your guest enters the number of guests.",
   "pms.choose": "Which system do you use?",
+  "pms.instead": "This link only shares dates. Connect {name} above to get the adults and children too.",
   "pms.hostaway.1": "Log in to Hostaway and open Settings, then Hostaway API.",
   "pms.hostaway.2": "Create an API key and copy it. Hostaway shows it only once.",
   "pms.hostaway.3": "Paste it here with the account ID shown on the same page.",
@@ -1069,7 +1070,7 @@ export const en = {
   "cal.url.airbnb": "This should be an airbnb.com calendar link",
   "cal.url.booking": "This should be a booking.com calendar link",
 
-  "connect.intro": "Paste each apartment's calendar links once: Airbnb, Booking.com, Vrbo, Misterb&b, your channel manager or any other platform with an iCal link. Your upcoming reservations will then appear on the dashboard, ready for payment links.",
+  "connect.intro": "Paste each apartment's calendar links once: Airbnb, Booking.com, Vrbo, Misterb&b, your channel manager or any other platform with an iCal link. Or connect your property management system to get the number of guests too. Your upcoming reservations will then appear on the dashboard, ready for payment links.",
   "connect.airbnb.where": "Where to find your Airbnb link",
   "connect.airbnb.step1": "Airbnb → Calendar → choose the listing",
   "connect.airbnb.step2": "Availability → Connect calendars",

@@ -12,11 +12,13 @@ import { apiFetch, errorText } from "@/lib/api";
 
 type Apt = { id: string; name: string; calendars: Record<string, string> };
 const MANY = 4;
+/** Systems that can also be connected by key (PmsPanel), which brings the number of guests. */
+const BY_KEY = ["hostaway", "guesty", "beds24"];
 type Check = { ok: true; upcoming: number } | { ok: false; error: CalendarError };
 
 
 /** Paste each apartment's calendar links (any number of platforms), then save & test them live. */
-export default function ConnectForm({ apartments, focus }: { apartments: Apt[]; focus?: { apt: string; platform: string } }) {
+export default function ConnectForm({ apartments, focus, pms }: { apartments: Apt[]; pms?: string; focus?: { apt: string; platform: string } }) {
   const t = useT();
   // Per apartment: ordered list of [platformId, link].
   const [links, setLinks] = useState<Record<string, [string, string][]>>(
@@ -159,6 +161,11 @@ export default function ConnectForm({ apartments, focus }: { apartments: Apt[]; 
                     <span className="mt-1 block text-xs text-[var(--muted)]">
                       {p.where ? `${p.name}: ${p.where}` : t("connect.whereGeneric", { platform: p.name })}
                     </span>
+                    {!pms && BY_KEY.includes(id) && (
+                      <a href={`#system-${id}`} onClick={() => document.getElementById(`system-${id}`)?.click()} className="link mt-1.5 inline-block text-sm">
+                        {t("pms.instead", { name: p.name })}
+                      </a>
+                    )}
                     {r && (
                       <span className={`mt-1 block text-sm ${r.ok ? "text-emerald-300" : "text-red-300"}`}>
                         {r.ok ? `✓ ${t.plural("connect.found", r.upcoming)}` : `✗ ${calendarErrorText(r.error, t)}`}

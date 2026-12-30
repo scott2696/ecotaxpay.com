@@ -84,9 +84,10 @@ export default function PmsPanel({ current, properties }: { current?: string; pr
             {SYSTEMS.map((s) => (
               <button
                 key={s.id}
+                id={`system-${s.id}`}
                 type="button"
                 aria-pressed={s.id === systemId}
-                className={`btn btn-secondary ${s.id === systemId ? "ring-2 ring-[var(--accent)]" : ""}`}
+                className={`btn btn-secondary scroll-mt-24 ${s.id === systemId ? "ring-2 ring-[var(--accent)]" : ""}`}
                 onClick={() => {
                   setSystemId(s.id);
                   setAccount("");

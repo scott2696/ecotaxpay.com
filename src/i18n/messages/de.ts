@@ -597,6 +597,7 @@ export const de: LocaleMessages = {
   "pms.intro": "Verwalten Sie Ihre Unterkünfte mit einem dieser Systeme? Einmal verbinden, und Ihre Buchungen kommen mit der Zahl der Erwachsenen und Kinder an. Kalenderlinks enthalten nur die Daten.",
   "pms.other": "Sie nutzen Smoobu, Lodgify, Hospitable, OwnerRez oder ein anderes System? Fügen Sie unten den Kalenderlink hinzu, und Ihr Gast gibt die Personenzahl ein.",
   "pms.choose": "Welches System nutzen Sie?",
+  "pms.instead": "Dieser Link enthält nur die Daten. Verbinden Sie {name} oben, um auch Erwachsene und Kinder zu erhalten.",
   "pms.hostaway.1": "Melden Sie sich bei Hostaway an und öffnen Sie Settings, dann Hostaway API.",
   "pms.hostaway.2": "Erstellen Sie einen API-Schlüssel und kopieren Sie ihn. Hostaway zeigt ihn nur einmal an.",
   "pms.hostaway.3": "Fügen Sie ihn hier zusammen mit der Konto-ID von derselben Seite ein.",
@@ -1079,7 +1080,7 @@ export const de: LocaleMessages = {
   "cal.url.airbnb": "Bitte verwenden Sie einen Kalenderlink von airbnb.com",
   "cal.url.booking": "Bitte verwenden Sie einen Kalenderlink von booking.com",
 
-  "connect.intro": "Fügen Sie die Kalenderlinks jeder Unterkunft einmal ein: Airbnb, Booking.com, Vrbo, Misterb&b, Ihr Channel-Manager oder jede andere Plattform mit iCal-Link. Ihre kommenden Buchungen erscheinen dann im Dashboard, bereit für Zahlungslinks.",
+  "connect.intro": "Fügen Sie die Kalenderlinks jeder Unterkunft einmal ein: Airbnb, Booking.com, Vrbo, Misterb&b, Ihr Channel-Manager oder jede andere Plattform mit iCal-Link. Oder verbinden Sie Ihr Verwaltungssystem, um auch die Zahl der Gäste zu erhalten. Ihre kommenden Buchungen erscheinen dann im Dashboard, bereit für Zahlungslinks.",
   "connect.airbnb.where": "So finden Sie Ihren Airbnb-Link",
   "connect.airbnb.step1": "Airbnb → Kalender → Inserat auswählen",
   "connect.airbnb.step2": "Verfügbarkeit → Kalender verbinden",

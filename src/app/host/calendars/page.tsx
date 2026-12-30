@@ -28,6 +28,7 @@ export default async function CalendarsPage({ searchParams }: { searchParams: Pr
         {properties.length ? (
           <>
             <ConnectForm
+              pms={host.pms?.id}
               apartments={properties.map((p) => ({
                 id: p.id,
                 name: p.name,

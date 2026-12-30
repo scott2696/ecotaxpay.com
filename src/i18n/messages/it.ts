@@ -597,6 +597,7 @@ export const it: LocaleMessages = {
   "pms.intro": "Gestisci i tuoi alloggi con uno di questi? Collegalo una volta e le prenotazioni arrivano con il numero di adulti e bambini. I link dei calendari condividono solo le date.",
   "pms.other": "Usi Smoobu, Lodgify, Hospitable, OwnerRez o un altro sistema? Aggiungi qui sotto il link del calendario e sarà l'ospite a indicare quante persone sono.",
   "pms.choose": "Quale sistema usi?",
+  "pms.instead": "Questo link condivide solo le date. Collega {name} qui sopra per ricevere anche adulti e bambini.",
   "pms.hostaway.1": "Accedi a Hostaway e apri Settings, poi Hostaway API.",
   "pms.hostaway.2": "Crea una chiave API e copiala. Hostaway la mostra una sola volta.",
   "pms.hostaway.3": "Incollala qui insieme all'ID account indicato nella stessa pagina.",
@@ -1079,7 +1080,7 @@ export const it: LocaleMessages = {
   "cal.url.airbnb": "Inserisci un link di calendario di airbnb.com",
   "cal.url.booking": "Inserisci un link di calendario di booking.com",
 
-  "connect.intro": "Incolla una volta i link dei calendari di ogni alloggio: Airbnb, Booking.com, Vrbo, Misterb&b, il tuo channel manager o qualsiasi altra piattaforma con link iCal. Le prossime prenotazioni appariranno nella dashboard, pronte per i link di pagamento.",
+  "connect.intro": "Incolla una volta i link dei calendari di ogni alloggio: Airbnb, Booking.com, Vrbo, Misterb&b, il tuo channel manager o qualsiasi altra piattaforma con link iCal. Oppure collega il tuo gestionale per ricevere anche il numero di ospiti. Le prossime prenotazioni appariranno nella dashboard, pronte per i link di pagamento.",
   "connect.airbnb.where": "Dove trovare il link di Airbnb",
   "connect.airbnb.step1": "Airbnb → Calendario → scegli l'annuncio",
   "connect.airbnb.step2": "Disponibilità → Collega calendari",

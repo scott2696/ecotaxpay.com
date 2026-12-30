@@ -615,6 +615,7 @@ export const mt: LocaleMessages = {
   "pms.intro": "Timmaniġġja l-proprjetajiet tiegħek b'waħda minn dawn? Qabbadha darba u l-bookings jaslu bin-numru ta' adulti u tfal. Il-links tal-kalendarju jaqsmu biss id-dati.",
   "pms.other": "Tuża Smoobu, Lodgify, Hospitable, OwnerRez jew sistema oħra? Żid il-link tal-kalendarju tagħha hawn taħt, u l-mistieden tiegħek idaħħal in-numru ta' persuni.",
   "pms.choose": "Liema sistema tuża?",
+  "pms.instead": "Dan il-link jaqsam biss id-dati. Qabbad {name} hawn fuq biex tirċievi wkoll l-adulti u t-tfal.",
   "pms.hostaway.1": "Idħol f'Hostaway u iftaħ Settings, imbagħad Hostaway API.",
   "pms.hostaway.2": "Oħloq API key u kkopjaha. Hostaway juriha darba biss.",
   "pms.hostaway.3": "Waħħalha hawn flimkien mal-account ID li jidher fl-istess paġna.",
@@ -1109,7 +1110,7 @@ export const mt: LocaleMessages = {
   "cal.url.airbnb": "Dan irid ikun link ta' kalendarju ta' airbnb.com",
   "cal.url.booking": "Dan irid ikun link ta' kalendarju ta' booking.com",
 
-  "connect.intro": "Waħħal darba l-links tal-kalendarju ta' kull appartament: Airbnb, Booking.com, Vrbo, Misterb&b, il-channel manager tiegħek jew kwalunkwe pjattaforma oħra b'link iCal. Il-bookings li ġejjin imbagħad jidhru fid-dashboard, lesti għal-links tal-ħlas.",
+  "connect.intro": "Waħħal darba l-links tal-kalendarju ta' kull appartament: Airbnb, Booking.com, Vrbo, Misterb&b, il-channel manager tiegħek jew kwalunkwe pjattaforma oħra b'link iCal. Jew qabbad is-sistema tal-ġestjoni tiegħek biex tirċievi wkoll in-numru ta' mistednin. Il-bookings li ġejjin imbagħad jidhru fid-dashboard, lesti għal-links tal-ħlas.",
   "connect.airbnb.where": "Fejn issib il-link ta' Airbnb",
   "connect.airbnb.step1": "Airbnb → Calendar → agħżel il-listing",
   "connect.airbnb.step2": "Availability → Connect calendars",
