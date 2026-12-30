@@ -31,6 +31,7 @@ export default async function NewRequest({ searchParams }: { searchParams: Promi
       prefill = { ...prefill, adults: Math.min(20, Math.round(Number(sp.adults))), childAges: [...Array(num(sp.children)).fill(8), ...Array(num(sp.infants)).fill(1)].slice(0, 10), via: sp.via?.slice(0, 20) || "other" };
     else prefill.byGuest = true;
   }
+  if (sp.on === "airbnb") prefill = { ...prefill, airbnb: true, byGuest: false };
   let quick = sp.quick === "1";
   const host = await requireHost();
   // ?edit=<id>: correct an unpaid link. Paid, reported-as-paid or someone else's links can't be edited.
@@ -58,6 +59,7 @@ export default async function NewRequest({ searchParams }: { searchParams: Promi
         adults: q.adults,
         childAges: q.childAges,
         byGuest: !!p.guestsToConfirm,
+        airbnb: p.platform === "airbnb",
         nightlyPrice: p.nightlyPriceCents ? (p.nightlyPriceCents / 100).toFixed(2) : undefined,
       };
     }
@@ -77,6 +79,7 @@ export default async function NewRequest({ searchParams }: { searchParams: Promi
             subject: tt("send.subject"),
             quickMessage: tt("send.messageQuick"),
             quickMessageAnon: tt("send.messageQuickAnon"),
+            airbnbMessage: tt("air.message"),
             defaultTax: tt("quick.defaultTax"),
             host: host.businessName || host.name,
           },

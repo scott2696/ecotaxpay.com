@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx scripts/test-calc.ts && tsx scripts/test-paymethods.ts && tsx scripts/test-plans.ts && tsx scripts/test-import.ts && tsx scripts/test-adsource.ts && tsx scripts/test-statement.ts && tsx scripts/test-pms.ts",
+    "test": "tsx scripts/test-calc.ts && tsx scripts/test-paymethods.ts && tsx scripts/test-plans.ts && tsx scripts/test-import.ts && tsx scripts/test-adsource.ts && tsx scripts/test-statement.ts && tsx scripts/test-pms.ts && tsx scripts/test-card.ts",
     "check:i18n": "tsx scripts/check-i18n.ts",
     "export:static": "node scripts/export-static.mjs"
   },

@@ -22,6 +22,7 @@ export default async function RoomRows({ rooms, open }: { rooms: Property[]; ope
               {Object.values(r.calendars ?? {}).some(Boolean) && <Icon name="calendar" size={14} className="me-1 text-emerald-300" />}
               <Link href={`/host/properties/${r.id}`} className={icon} aria-label={`${t("props.edit")}: ${r.name}`} title={t("props.edit")}><Icon name="edit" size={14} /></Link>
               <Link href={`/host/properties/new?from=${r.id}`} className={icon} aria-label={`${t("props.copy")}: ${r.name}`} title={t("props.copy")}><Icon name="copy" size={14} /></Link>
+              <Link href={`/host/properties/${r.id}/card`} className={icon} aria-label={`${t("acard.button")}: ${r.name}`} title={t("acard.button")}><Icon name="receipt" size={14} /></Link>
               <Link href={`/host?apartment=${r.id}`} className={icon} aria-label={`${t("nav.dashboard")}: ${r.name}`} title={t("nav.dashboard")}><Icon name="dashboard" size={14} /></Link>
               <details className="group open:w-full">
                 <summary className={`${icon} ms-auto list-none hover:text-red-300 [&::-webkit-details-marker]:hidden`} aria-label={`${t("props.delete")}: ${r.name}`} title={t("props.delete")}><Icon name="trash" size={14} /></summary>

@@ -195,6 +195,8 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                   ) : (
                     <span className={`pill ${badge[p.status]}`}>{t(`status.${p.status}` as MessageKey)}</span>
                   )}
+                  {p.platform === "airbnb" && p.status === "pending" && <div className="mt-1 text-xs text-[var(--muted)]">{t("air.pill")}</div>}
+                  {p.fromCard && <div className="mt-1 text-xs text-[var(--muted)]">{t("acard.pill")}</div>}
                   {p.paidVia && <div className="mt-1 text-xs text-[var(--muted)]">{p.paidVia in PHONE_APP_NAMES ? PHONE_APP_NAMES[p.paidVia as PhoneApp] : t(`method.${p.paidVia}` as MessageKey)} · {paymentReference(p)}</div>}
                   {p.paidTo && p.status === "pending" && <div className="mt-1 text-xs text-[var(--muted)]">{t("dash.paidTo", { to: p.paidTo })}</div>}
                   {groupOf(p) === "paid" && (
@@ -246,7 +248,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                     </>
                   ) : (
                     <>
-                      {!p.guestsToConfirm && <RemindButton
+                      {!p.guestsToConfirm && p.platform !== "airbnb" && <RemindButton
                         path={`/p/${p.id}`}
                         phone={p.guestPhone}
                         email={p.guestEmail || undefined}
@@ -258,11 +260,14 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
                           <Icon name="edit" size={14} />
                         </a>
                       )}
-                      <span className="xl:hidden"><CopyLink path={`/p/${p.id}`} /></span>
-                      <span className="max-xl:hidden"><CopyLink path={`/p/${p.id}`} compact /></span>
+                      {/* Airbnb guests don't get a link: the host collects on arrival. */}
+                      {p.platform !== "airbnb" && <>
+                        <span className="xl:hidden"><CopyLink path={`/p/${p.id}`} /></span>
+                        <span className="max-xl:hidden"><CopyLink path={`/p/${p.id}`} compact /></span>
+                      </>}
                       {/* Cash / card at check-in: confirm straight away. Transfers and apps: ask to check the bank first.
                           Not before the number of guests is known (the host can also enter it with Edit). */}
-                      {p.guestsToConfirm ? null : paysOnArrival(p.paidVia) ? (
+                      {p.guestsToConfirm ? null : paysOnArrival(p.paidVia) || p.platform === "airbnb" ? (
                         <form action={markPaidOffline.bind(null, p.id)}>
                           <button className={`btn btn-sm ${p.reportedPaidAt ? "btn-primary" : "btn-secondary"}`}>
                             <Icon name="check" size={14} /> {t(p.reportedPaidAt ? "dash.confirmReceived" : "dash.markCash")}
