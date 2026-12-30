@@ -16,6 +16,8 @@ export const toReservation = (r: Row): Reservation[] =>
     : [{
         id: String(r.id), listings: [String(r.roomId)], checkIn: day(r.arrival), checkOut: day(r.departure),
         channel: CHANNELS[String(r.channel)], guestName: clean([r.firstName, r.lastName].filter(Boolean).join(" ")),
+        // Beds24 can only write to guests who booked on a booking site.
+        noChat: ICAL.test(String(r.channel)) || !CHANNELS[String(r.channel)] || undefined,
         party: ICAL.test(String(r.channel)) ? undefined : partyOf(r.numAdult, r.numChild, 0),
       }];
 
@@ -48,6 +50,14 @@ export const beds24: Pms = {
     return { key, token: d.token, expires: expiresIn(d.expiresIn) };
   },
   listings: async (token) => toListings(await pages("/properties?includeAllRooms=true", token)),
+  async send(token, { id }, message) {
+    const done = await readJson<{ success?: boolean }[]>(`${base()}/bookings/messages`, {
+      method: "POST",
+      headers: { token, "Content-Type": "application/json" },
+      body: JSON.stringify([{ bookingId: Number(id), message }]),
+    });
+    if (!done[0]?.success) throw new PmsFailure(422);
+  },
   // Beds24 returns departures "after" the date given, so ask from the day before; ended stays are dropped later.
   reservations: async (token, today) => {
     const from = new Date(Date.parse(`${today}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);

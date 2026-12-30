@@ -23,6 +23,7 @@ export const toReservation = (r: Row): Reservation[] =>
     : [{
         id: String(r.id), listings: [String(r.listingMapId)], checkIn: day(r.arrivalDate), checkOut: day(r.departureDate),
         channel: CHANNELS[Number(r.channelId)], guestName: clean(r.guestName),
+        noChat: ICAL.has(Number(r.channelId)) || undefined,
         party: ICAL.has(Number(r.channelId)) ? undefined : partyOf(r.adults, r.children, r.infants, r.numberOfGuests),
       }];
 
@@ -53,5 +54,18 @@ export const hostaway: Pms = {
   signIn,
   renew: signIn,
   listings: async (token) => (await pages<{ id: number; name?: string; internalListingName?: string }>("/listings", token)).map((l) => ({ id: String(l.id), name: clean(l.internalListingName || l.name || l.id, 160) })),
+  async send(token, { id, channel }, body) {
+    const headers = { Authorization: `Bearer ${token}` };
+    const found = await readJson<{ result?: { id: number }[] }>(`${base()}/reservations/${encodeURIComponent(id)}/conversations`, { headers });
+    const chat = found.result?.[0]?.id;
+    if (!chat) throw new PmsFailure(404);
+    // "channel" = the booking site's own chat; direct bookings only have email.
+    const sent = await readJson<{ status?: string; result?: { status?: string } }>(`${base()}/conversations/${chat}/messages`, {
+      method: "POST",
+      headers: { ...headers, "Content-Type": "application/json" },
+      body: JSON.stringify({ body, communicationType: channel && channel !== "hostaway" ? "channel" : "email" }),
+    });
+    if (sent.status !== "success" || sent.result?.status === "failed") throw new PmsFailure(422);
+  },
   reservations: async (token, today) => (await pages<Row>(`/reservations?departureStartDate=${today}`, token)).flatMap(toReservation),
 };

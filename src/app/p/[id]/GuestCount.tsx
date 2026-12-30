@@ -78,6 +78,7 @@ export default function GuestCount({
           <div className="flex flex-wrap gap-2">
             {ages.map((age, i) => (
               <select key={i} className="input h-10 w-auto text-sm" value={age} onChange={(e) => setAges(ages.map((a, j) => (j === i ? Number(e.target.value) : a)))} aria-label={`${t("form.childAges")} ${i + 1}`}>
+                {age < 0 && <option value={-1}>{t("guests.chooseAge")}</option> /* the booking says a child, not the age */}
                 {Array.from({ length: 18 }, (_, a) => (
                   <option key={a} value={a}>{t.plural("guests.age", a)}</option>
                 ))}
@@ -88,7 +89,7 @@ export default function GuestCount({
         </div>
       )}
       {error && <p className="note note-danger">{error}</p>}
-      <button disabled={busy || adults < 1} className="btn btn-primary btn-lg w-full">
+      <button disabled={busy || adults < 1 || ages.some((a) => a < 0)} className="btn btn-primary btn-lg w-full">
         {busy ? t("common.wait") : t("guests.calculate")}
       </button>
     </form>

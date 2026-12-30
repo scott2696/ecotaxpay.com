@@ -381,6 +381,7 @@ export default async function Host({ searchParams }: { searchParams: Promise<{ a
           payments={payments}
           connected={connected}
           names={host.bookingNames ?? {}}
+          auto={host.autoSent}
           month={month}
           view={sp.view}
           at={sp.at}

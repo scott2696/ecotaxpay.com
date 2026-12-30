@@ -81,6 +81,12 @@ export type Host = {
   savedStays?: Record<string, SavedStay>;
   /** Connected property management system (see lib/pms). The key and access token are stored encrypted. */
   pms?: { id: string; account: string; secret: string; token: string; tokenExpires: string; connectedAt: string };
+  /** Payment links sent to guests by themselves, through the connected system (see autoMessages.ts). */
+  autoMessages?: { days: number; lang: string; airbnb?: boolean; /** Send autoText instead of our ready-made message. */ own?: boolean };
+  /** The host's own wording for automatic messages, kept when they switch back to ours or switch off. */
+  autoText?: string;
+  /** What happened with each booking's automatic message, by the same key as savedStays. */
+  autoSent?: Record<string, AutoSent>;
   /** Bookings the host removed from the list (by the same key): never shown again. */
   hiddenStays?: string[];
   /** Phones logged in to this account that asked for notifications (see push.ts). */
@@ -90,6 +96,9 @@ export type Host = {
   /** Last day (YYYY-MM-DD) the "guests arriving soon haven't paid" notification went out. */
   outstandingPushOn?: string;
 };
+
+/** "sending" is saved before the message goes out, so a crash can never send it twice. */
+export type AutoSent = { state: "sending" | "sent" | "failed" | "price"; at: string; paymentId?: string; tries?: number };
 
 export type PushKind = "reported" | "paid" | "outstanding" | "account";
 export type Device = { token: string; platform: "ios" | "android"; addedAt: string };
@@ -129,6 +138,7 @@ export type SavedStay = {
   channel?: string;
   guestName?: string;
   party?: Party;
+  noChat?: boolean;
   lastSeen: string; // last sync that still listed it
   missing?: boolean; // no longer in the platform's calendar (maybe cancelled)
 };
@@ -218,6 +228,8 @@ export type PaymentRecord = {
   paidVia?: PayMethodId;
   /** The host didn't know the party size (e.g. a calendar booking): the guest enters it, and the tax is recalculated. */
   guestsToConfirm?: boolean;
+  /** Who is staying according to the booking: a starting point for the guest, who confirms it. */
+  bookedParty?: Party;
   /** When the guest entered the number of guests. */
   guestsConfirmedAt?: string;
   /** Nightly price (for percentage-based taxes), kept so the tax can be recalculated. */
@@ -273,7 +285,7 @@ async function save(db: DB) {
 }
 
 export async function createPayment(
-  data: Pick<PaymentRecord, "hostId" | "guestName" | "guestEmail" | "guestPhone" | "bookingRef" | "propertyId" | "propertyName" | "quote" | "guestsToConfirm" | "nightlyPriceCents">,
+  data: Pick<PaymentRecord, "hostId" | "guestName" | "guestEmail" | "guestPhone" | "bookingRef" | "propertyId" | "propertyName" | "quote" | "guestsToConfirm" | "bookedParty" | "nightlyPriceCents">,
 ): Promise<PaymentRecord> {
   return withLock(async () => {
     const db = await load();

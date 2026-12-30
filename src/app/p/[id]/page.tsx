@@ -139,7 +139,7 @@ export default async function GuestPage({
       )}
 
       {askGuests ? (
-        <GuestCount id={p.id} minTaxableAge={q.minTaxableAge} />
+        <GuestCount id={p.id} initial={p.bookedParty && { adults: p.bookedParty.adults, childAges: [...Array(p.bookedParty.children).fill(-1), ...Array(p.bookedParty.infants).fill(1)].slice(0, 10) }} minTaxableAge={q.minTaxableAge} />
       ) : paid ? (
         <PaidCard t={t} id={p.id} amount={m(q.totalCents)} receiptNumber={p.receiptNumber} guestPhone={p.guestPhone} whatsappSent={!!p.whatsappSentAt} taxName={tax} hasGuide={!!property} />
       ) : (

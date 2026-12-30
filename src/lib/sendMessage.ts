@@ -15,3 +15,16 @@ export function guestMessage(tpl: MessageTemplate, lang: string, d: MessageData)
     message: fill(d.quick ? (first ? tpl.quickMessage : tpl.quickMessageAnon) : (!d.amount && tpl.messageNoAmount) || tpl.message),
   };
 }
+
+/** What a host can put in their own automatic message. Not the amount: it isn't always known before the guest answers. */
+export const OWN_FIELDS = ["name", "property", "from", "to", "tax", "url"] as const;
+export const OWN_MAX = 2000;
+/** What's wrong with a host's own text, as a message key; null when it can be sent. */
+export function ownTextProblem(text: string): "auto.err.link" | "auto.err.field" | "auto.err.long" | null {
+  if (text.length > OWN_MAX) return "auto.err.long";
+  if (!text.includes("{url}")) return "auto.err.link";
+  const known = OWN_FIELDS.map((f) => `{${f}}`) as string[];
+  return (text.match(/\{[^{}]*\}/g) ?? []).every((m) => known.includes(m)) ? null : "auto.err.field";
+}
+/** The same template with the host's own words. */
+export const withOwnText = (tpl: MessageTemplate, text: string): MessageTemplate => ({ ...tpl, message: text, messageNoAmount: text });

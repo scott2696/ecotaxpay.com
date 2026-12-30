@@ -9,9 +9,9 @@ export type Credentials = { account: string; key: string };
 export type Session = { key: string; token: string; expires: string };
 
 /** One confirmed booking, already reduced to what the list needs: no emails, phones or addresses. */
-export type Reservation = { id: string; listings: string[]; checkIn: string; checkOut: string; channel?: string; guestName?: string; party?: Party };
+export type Reservation = { id: string; listings: string[]; checkIn: string; checkOut: string; channel?: string; guestName?: string; party?: Party; /** No guest chat behind it (a calendar copy, or a booking typed in by hand). */ noChat?: boolean };
 
-/** A property management system. Read-only: an adapter never changes anything in the host's account. */
+/** A property management system. Apart from messages the host switched on, an adapter only reads. */
 export type Pms = {
   id: PmsId;
   /** Exact shape of the credentials, checked before anything is sent. */
@@ -21,6 +21,8 @@ export type Pms = {
   listings(token: string): Promise<Listing[]>;
   /** Confirmed bookings that end today or later. */
   reservations(token: string, today: string): Promise<Reservation[]>;
+  /** Write to the guest in the booking's own chat. The only thing we ever send to the system. */
+  send(token: string, booking: { id: string; channel?: string }, message: string): Promise<void>;
 };
 
 export class PmsFailure extends Error {

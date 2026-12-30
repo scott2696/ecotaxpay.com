@@ -1,6 +1,6 @@
 // Property management systems (Hostaway, Guesty, Beds24). Calendar links only share dates; these share how
 // many adults and children are in each booking. The host makes a key in their own account and pastes it here;
-// we only ever read listings and upcoming bookings. To add a system: write an adapter and list it below, but
+// we only read listings and upcoming bookings, and send the messages the host switched on (autoMessages.ts). To add a system: write an adapter and list it below, but
 // only if that company lets hosts give their key to an outside service.
 import { upcomingStays, type CalendarError, type CalendarResult, type Stay } from "../calendar";
 import { openSecret, sealSecret } from "../stripeHook";
@@ -26,7 +26,7 @@ export function toStays(system: PmsId, rows: Reservation[], properties: Pick<Pro
       .filter((p) => p.pmsListingId && r.listings.includes(p.pmsListingId))
       .map((p) => ({
         propertyId: p.id, propertyName: p.name, source: system, uid: `api-${r.id}`, checkIn: r.checkIn, checkOut: r.checkOut, nights,
-        channel: r.channel ?? system, guestName: r.guestName || undefined, ...(r.party ? { party: r.party } : {}),
+        channel: r.channel ?? system, guestName: r.guestName || undefined, ...(r.noChat ? { noChat: true } : {}), ...(r.party ? { party: r.party } : {}),
       }));
   });
 }
@@ -65,6 +65,10 @@ export async function connectPms(host: Host, system: Pms, credentials: Credentia
     return { ok: false, error: e instanceof PmsFailure && REFUSED.includes(e.status) ? "key" : "failed" };
   }
 }
+
+/** Write to the guest in this booking's chat. Throws PmsFailure when the system refuses. */
+export const sendToGuest = (host: Host, stay: Pick<Stay, "uid" | "channel">, message: string) =>
+  withToken(host, (system, token) => system.send(token, { id: stay.uid.replace(/^api-/, ""), channel: stay.channel }, message));
 
 export async function pmsListings(host: Host): Promise<Listing[] | null> {
   try {

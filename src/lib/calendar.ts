@@ -22,6 +22,7 @@ export type Stay = {
   channel?: string;
   guestName?: string;
   party?: Party;
+  noChat?: boolean; // no guest chat behind this booking
   uid: string;
 };
 

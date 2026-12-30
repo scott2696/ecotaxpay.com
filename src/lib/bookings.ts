@@ -34,9 +34,9 @@ export async function rememberStays(host: Host, properties: Property[], live: Ca
     const key = stayKey(s);
     seen.add(key);
     const had = saved[key];
-    const same = had && had.checkIn === s.checkIn && had.checkOut === s.checkOut && had.reservationCode === s.reservationCode && had.phoneLast4 === s.phoneLast4 && had.channel === s.channel && had.guestName === s.guestName && JSON.stringify(had.party) === JSON.stringify(s.party);
+    const same = had && had.checkIn === s.checkIn && had.checkOut === s.checkOut && had.reservationCode === s.reservationCode && had.phoneLast4 === s.phoneLast4 && had.channel === s.channel && had.guestName === s.guestName && JSON.stringify(had.party) === JSON.stringify(s.party) && had.noChat === s.noChat;
     if (same && had.missing && fresh) saved[key] = { ...had, missing: false, lastSeen: now }; // back in the calendar
-    else if (!same) saved[key] = { propertyId: s.propertyId, source: s.source, uid: s.uid, checkIn: s.checkIn, checkOut: s.checkOut, nights: s.nights, reservationCode: s.reservationCode, phoneLast4: s.phoneLast4, channel: s.channel, guestName: s.guestName, party: s.party, lastSeen: now };
+    else if (!same) saved[key] = { propertyId: s.propertyId, source: s.source, uid: s.uid, checkIn: s.checkIn, checkOut: s.checkOut, nights: s.nights, reservationCode: s.reservationCode, phoneLast4: s.phoneLast4, channel: s.channel, guestName: s.guestName, party: s.party, noChat: s.noChat, lastSeen: now };
   }
   for (const [key, s] of Object.entries(saved)) {
     if (s.checkOut < today || !connected(s)) delete saved[key]; // over, or calendar removed by the host

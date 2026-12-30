@@ -3,7 +3,7 @@ import { getI18n } from "@/i18n/server";
 import { date, money } from "@/i18n/translate";
 import type { CalendarResult } from "@/lib/calendar";
 import { calendarErrorText } from "@/lib/format";
-import type { PaymentRecord } from "@/lib/store";
+import type { AutoSent, PaymentRecord } from "@/lib/store";
 import { hideStay, restoreStay, saveBookingName, syncCalendars } from "./actions";
 import { stayKey, type ListedStay } from "@/lib/bookings";
 import { AirbnbIcon, BookingIcon, PlatformBadge, PlatformIcon } from "./BrandIcons";
@@ -29,6 +29,7 @@ export default async function UpcomingGuests({
   apartments = [],
   only,
   removed = [],
+  auto = {},
 }: {
   calendar: CalendarResult;
   payments: PaymentRecord[];
@@ -40,6 +41,7 @@ export default async function UpcomingGuests({
   keep?: Record<string, string>; // other dashboard filters to carry along in links
   apartments?: { id: string; name: string }[]; // apartments with a connected calendar
   only?: string; // show one apartment's bookings (?stays=<id>); otherwise all combined
+  auto?: Record<string, AutoSent>; // automatic messages, by booking
   removed?: ListedStay[]; // bookings the host removed (can be restored)
 }) {
   const { t, locale } = await getI18n();
@@ -198,6 +200,7 @@ export default async function UpcomingGuests({
             const link = linkFor(s.propertyId, s.checkIn);
             const paid = link && (link.status === "paid" || link.status === "paid_offline");
             const key = bookingKey(s);
+            const message = auto[stayKey(s)];
             const typed = names[key] ?? s.guestName;
             const party = s.party;
             const heads = party && party.adults + party.children + party.infants;
@@ -251,6 +254,9 @@ export default async function UpcomingGuests({
                       </span>
                     )}
                     {differs && <span className="pill pill-warning">{t("upcoming.guestsDiffer", { count: heads! })}</span>}
+                    {message?.state === "sent" && <span className="pill pill-success">{t("auto.sent", { date: fmt(message.at.slice(0, 10)) })}</span>}
+                    {(message?.state === "failed" || message?.state === "sending") && !paid && <span className="pill pill-warning">{t("auto.failed")}</span>}
+                    {message?.state === "price" && !link && <span className="pill pill-warning">{t("auto.price")}</span>}
                     <span>{s.propertyName}</span>
                     {s.reservationCode && <span>· {s.reservationCode}</span>}
                     {s.phoneLast4 && <span>· {t("upcoming.phone", { last4: s.phoneLast4 })}</span>}
