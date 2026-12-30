@@ -1,7 +1,11 @@
 // Page metadata with a self-referencing canonical URL, and schema.org JSON-LD builders.
 import type { Metadata } from "next";
 import { site } from "./config";
+import { COUNTRIES } from "./taxRules";
 import { STATIC_SITE } from "./urls";
+
+/** Last change to what the homepage says (sitemap and schema). */
+export const HOME_UPDATED = "2026-12-30";
 
 export const absolute = (path: string) => `${site.baseUrl}${path}`;
 /** A public page's own address. GitHub Pages serves /about at /about/, so use that (no redirect). */
@@ -41,7 +45,7 @@ export function siteSchema() {
       contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", email: site.supportEmail, url: `${site.baseUrl}/contact`, availableLanguage: LANGUAGES }],
       // Entity signals for search and AI engines: what the organisation is an authority on.
       knowsAbout: ["Tourist tax", "City tax", "Eco contribution (Malta)", "Kurtaxe", "Ortstaxe", "Tassa di soggiorno", "Taxe de séjour", "Tasa turística", "Ecotasa", "Short-term rental compliance", "Holiday rental hosting"],
-      areaServed: ["MT", "IT", "ES", "PT", "GR", "NL", "DE", "AT", "CZ", "GB", "HR", "SI", "US"],
+      areaServed: COUNTRIES.map((c) => c.code),
       foundingLocation: { "@type": "Place", name: "Malta" },
       sameAs: Object.values(site.social),
     },
@@ -59,8 +63,11 @@ export function siteSchema() {
   ];
 }
 
+/** Picture for pages without their own (articles, the app). */
+export const OG_IMAGE = { "@type": "ImageObject", url: `${site.baseUrl}/media/og.jpg`, width: 1200, height: 630 };
+
 /** A page node (WebPage / AboutPage / ContactPage) plus its breadcrumb trail. */
-export function pageSchema(type: "WebPage" | "AboutPage" | "ContactPage", path: string, name: string, description: string, locale: string) {
+export function pageSchema(type: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage", path: string, name: string, description: string, locale: string, modified?: string) {
   return [
     {
       "@type": type,
@@ -69,6 +76,7 @@ export function pageSchema(type: "WebPage" | "AboutPage" | "ContactPage", path: 
       name,
       description,
       inLanguage: locale,
+      ...(modified ? { dateModified: modified } : {}),
       isPartOf: { "@id": SITE_ID },
       about: { "@id": ORG_ID },
       breadcrumb: { "@id": `${pageUrl(path)}#breadcrumb` },

@@ -7,7 +7,7 @@ import { getI18n } from "@/i18n/server";
 import { date } from "@/i18n/translate";
 import { AIRBNB_GUIDE_CHECKED, LANG_GUIDES, getLangGuide } from "@/lib/airbnbGuides";
 import { site } from "@/lib/config";
-import { graph, pageMeta, pageUrl, siteSchema } from "@/lib/seo";
+import { OG_IMAGE, graph, pageMeta, pageUrl, siteSchema } from "@/lib/seo";
 
 // Single-language host guides (French, Italian and Spanish). The static export publishes each one only
 // in its own language (/fr/guides/…, /it/guides/…).
@@ -46,6 +46,7 @@ export default async function LangGuidePage({ params }: Props) {
       description: g.desc,
       inLanguage: g.locale,
       dateModified: checkedOn,
+      image: OG_IMAGE,
       url: pageUrl(path),
       mainEntityOfPage: pageUrl(path),
       author: { "@id": `${site.baseUrl}/#organization` },

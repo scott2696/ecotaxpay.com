@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/config";
-import { absolute } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { absolute, graph, pageSchema, pageUrl, siteSchema } from "@/lib/seo";
 import { SITEMAPS as ALL_SITEMAPS } from "@/lib/sitemaps";
 import { isPublicPath, STATIC_SITE } from "@/lib/urls";
 
@@ -13,7 +14,7 @@ import SitemapFilter from "./SitemapFilter";
 export const metadata: Metadata = {
   title: `Sitemap | ${site.name}`,
   description: `All public pages on ${site.name}.`,
-  alternates: { canonical: absolute("/sitemap") },
+  alternates: { canonical: pageUrl("/sitemap") },
 };
 
 // Pages that exist in one language only (e.g. the Italian guides) live under that language's prefix.
@@ -25,6 +26,7 @@ export default function SitemapPage() {
   const total = Object.values(SITEMAPS).reduce((n, g) => n + g.length, 0);
   return (
     <div className="min-h-screen bg-[#f4f4f2] text-[15px] text-[#17181b]">
+      <JsonLd data={graph(siteSchema(), pageSchema("CollectionPage", "/sitemap", `Sitemap | ${site.name}`, `All public pages on ${site.name}.`, "en"))} />
       <header className="border-b-[3px] border-[#c9ccd2] bg-gradient-to-b from-[#111215] to-[#05070f] py-7 text-white">
         <div className="mx-auto max-w-[1040px] px-6">
           <Link href="/" className="flex items-center gap-3 text-[22px] font-semibold tracking-tight">

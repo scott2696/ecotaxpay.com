@@ -20,7 +20,7 @@ import { currentHost } from "@/lib/auth";
 import { demoCard } from "@/lib/demoQuote";
 import { visitorCountry } from "@/lib/geo";
 import { site } from "@/lib/config";
-import { graph, LANGUAGES, pageMeta, pageSchema, siteSchema } from "@/lib/seo";
+import { HOME_UPDATED, graph, LANGUAGES, pageMeta, pageSchema, siteSchema } from "@/lib/seo";
 import { PLATFORMS } from "@/lib/platforms";
 import { COUNTRIES } from "@/lib/taxRules";
 import { appHref, publicHref } from "@/lib/urls";
@@ -45,7 +45,7 @@ export default async function Home() {
 
   // Product + FAQ structured data (the FAQ text matches what's shown on the page).
   const faqText = (id: string) => (id === "cancel" ? [1, 2, 3].map((n) => k(`cancel.step${n}`).replace(/\*\*/g, "")).join(" ") : t(`home.faq.${id}.a` as MessageKey, { count: DESTINATIONS.length }));
-  const schema = graph(siteSchema(), pageSchema("WebPage", "/", malta?.meta.title ?? t("home.metaTitle", { brand: site.name }), malta?.meta.desc ?? t("home.metaDescription"), locale), [
+  const schema = graph(siteSchema(), pageSchema("WebPage", "/", malta?.meta.title ?? t("home.metaTitle", { brand: site.name }), malta?.meta.desc ?? t("home.metaDescription"), locale, HOME_UPDATED), [
     {
       "@type": "SoftwareApplication",
       "@id": `${site.baseUrl}/#app`,

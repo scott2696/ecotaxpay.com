@@ -1,7 +1,7 @@
 // Public, indexable pages, grouped into sub-sitemaps under one sitemap index (/sitemap.xml).
 // Host area, guest payment links and APIs are private (see robots.ts).
 import { LEGAL_UPDATED } from "@/components/LegalPage";
-import { absolute } from "./seo";
+import { absolute, HOME_UPDATED } from "./seo";
 import { promoVideo } from "./promoVideo";
 import { isPublicPath, STATIC_LANGS, STATIC_SITE } from "./urls";
 import { DESTINATIONS, destinationPath } from "./destinations";
@@ -17,6 +17,8 @@ import { blogPath, blogUpdated, isScheduled, livePosts } from "./blog";
 /** Last change to the destination page template itself (30 Nov 2026: "Hosting in <place>?" box), not to the rates. */
 const DESTINATION_PAGES_CHANGED = "2026-11-30";
 
+const SITEMAP_PAGE_UPDATED = [HOME_UPDATED, blogUpdated()].sort().at(-1)!;
+
 type Freq = "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
 /** `langs`: only these languages have the page (Malta guides: English and Maltese). */
 export type SitemapPage = { path: string; priority: number; changefreq: Freq; updated: string; langs?: readonly string[]; video?: ReturnType<typeof promoVideo> };
@@ -24,7 +26,7 @@ export type SitemapPage = { path: string; priority: number; changefreq: Freq; up
 /** `updated`: when the page's content last changed (YYYY-MM-DD; legal pages follow LEGAL_UPDATED). */
 export const SITEMAPS: Record<string, SitemapPage[]> = {
   page: [
-    { path: "/", priority: 1, changefreq: "weekly", updated: "2026-12-27", video: promoVideo() }, // Film; the host confirms before the guest gets anything
+    { path: "/", priority: 1, changefreq: "weekly", updated: HOME_UPDATED, video: promoVideo() }, // How it works: automatic payment links, documents choice
     { path: "/register", priority: 0.8, changefreq: "monthly", updated: "2026-12-26" },
     { path: "/about", priority: 0.7, changefreq: "monthly", updated: "2026-12-27" },
     { path: "/contact", priority: 0.6, changefreq: "monthly", updated: "2026-12-27" },
@@ -34,7 +36,7 @@ export const SITEMAPS: Record<string, SitemapPage[]> = {
     { path: "/partners", priority: 0.6, changefreq: "monthly", updated: "2026-11-30", langs: PARTNER_PAGE_LOCALES },
     { path: "/property-managers", priority: 0.8, changefreq: "monthly", updated: "2026-12-26", langs: ["en"] },
     { path: "/login", priority: 0.3, changefreq: "yearly", updated: "2026-11-20" },
-    { path: "/sitemap", priority: 0.2, changefreq: "monthly", updated: "2026-12-26" }, // Property managers page
+    { path: "/sitemap", priority: 0.2, changefreq: "monthly", updated: SITEMAP_PAGE_UPDATED }, // the newest blog post is listed there
   ],
   destination: [
     { path: "/destinations", priority: 0.8, changefreq: "monthly", updated: DESTINATIONS.map((d) => d.region.verifiedOn).sort().at(-1)! },
@@ -50,9 +52,9 @@ export const SITEMAPS: Record<string, SitemapPage[]> = {
     ...livePosts().filter((p) => !isScheduled(p)).map((p) => ({ path: blogPath(p), priority: 0.6, changefreq: "monthly" as const, updated: p.updated, langs: ["en"] })),
   ],
   legal: [
-    { path: "/terms", priority: 0.3, changefreq: "yearly", updated: LEGAL_UPDATED },
-    { path: "/privacy", priority: 0.3, changefreq: "yearly", updated: LEGAL_UPDATED },
-    { path: "/cookies", priority: 0.3, changefreq: "yearly", updated: LEGAL_UPDATED },
+    { path: "/terms", priority: 0.3, changefreq: "yearly", updated: LEGAL_UPDATED["/terms"] },
+    { path: "/privacy", priority: 0.3, changefreq: "yearly", updated: LEGAL_UPDATED["/privacy"] },
+    { path: "/cookies", priority: 0.3, changefreq: "yearly", updated: LEGAL_UPDATED["/cookies"] },
   ],
 };
 

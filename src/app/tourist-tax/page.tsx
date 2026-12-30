@@ -9,7 +9,7 @@ import { site } from "@/lib/config";
 import { destSeo } from "@/lib/destinationSeo";
 import { DESTINATIONS, destinationPath, placeName } from "@/lib/destinations";
 import { capSummary, rateSummary } from "@/lib/explain";
-import { graph, pageMeta, pageSchema, pageUrl, siteSchema } from "@/lib/seo";
+import { OG_IMAGE, graph, pageMeta, pageSchema, pageUrl, siteSchema } from "@/lib/seo";
 import { EXPLAINER_CHECKED, EXPLAINER_SOURCES, getExplainer } from "@/lib/touristTaxExplainer";
 
 // "What is tourist tax?" in each language (DE Kurtaxe, IT tassa di soggiorno, EN tourist tax, FR taxe de séjour …).
@@ -36,6 +36,7 @@ export default async function TouristTaxExplainer() {
       description: e.desc,
       inLanguage: locale,
       dateModified: EXPLAINER_CHECKED,
+      image: OG_IMAGE,
       mainEntityOfPage: { "@id": `${pageUrl("/tourist-tax")}#webpage` },
       author: { "@id": `${site.baseUrl}/#organization` },
       publisher: { "@id": `${site.baseUrl}/#organization` },

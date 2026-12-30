@@ -8,7 +8,7 @@ import { date } from "@/i18n/translate";
 import { site } from "@/lib/config";
 import { DESTINATIONS, destinationPath } from "@/lib/destinations";
 import { GUIDE_CHECKED, GUIDE_LINKS, GUIDE_SLUGS, GUIDE_SOURCES, getGuide, guidePath, type GuideSlug } from "@/lib/maltaGuides";
-import { graph, pageMeta, pageUrl, siteSchema } from "@/lib/seo";
+import { OG_IMAGE, graph, pageMeta, pageUrl, siteSchema } from "@/lib/seo";
 
 // Malta host guides (English and Maltese; the static export publishes only those two).
 // Keyword targets (Ahrefs via Switchboard, 29 Nov 2026): "mta license" 100/mo MT, "mta license malta" 70,
@@ -50,6 +50,7 @@ export default async function MaltaGuide({ params }: Props) {
       description: g.desc,
       inLanguage: locale,
       dateModified: GUIDE_CHECKED,
+      image: OG_IMAGE,
       url: pageUrl(path),
       mainEntityOfPage: pageUrl(path),
       author: { "@id": `${site.baseUrl}/#organization` },

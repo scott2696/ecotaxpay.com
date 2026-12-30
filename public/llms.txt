@@ -32,6 +32,11 @@ Rates on this site are checked against official sources (city councils, tourism 
 
 ## Blog (English, for holiday-rental hosts)
 - [Blog index](https://ecotaxpay.com/blog/): eco and tourist taxes by country, with worked examples and official sources. A new article every 3 days; all articles are listed in https://ecotaxpay.com/blog-sitemap.xml
+- [Amsterdam tourist tax for holiday rentals: 12.5% now, and the planned rise for 2027](https://ecotaxpay.com/blog/amsterdam-tourist-tax-holiday-rentals/)
+- [Edinburgh's visitor levy: what short-let hosts need to charge](https://ecotaxpay.com/blog/edinburgh-visitor-levy-short-lets/)
+- [Italy's tourist tax in 2026: how Rome, Florence, Milan and Naples compare for holiday rentals](https://ecotaxpay.com/blog/italy-tourist-tax-cities/)
+- [Milan's tourist tax drops from €9.50 to €4.80 on 1 January 2027: what hosts need to change](https://ecotaxpay.com/blog/milan-tourist-tax-2027/)
+- [Spain's tourist taxes in 2026: what holiday-rental hosts charge, region by region](https://ecotaxpay.com/blog/spain-tourist-tax-guide/)
 - [How to collect the tourist tax before your guests arrive](https://ecotaxpay.com/blog/collect-tourist-tax-before-arrival/)
 - [How much is the tourist tax in Greece? The Climate Resilience Fee explained for hosts](https://ecotaxpay.com/blog/greece-climate-resilience-fee/)
 - [Mallorca tourist tax in 2026: how the Balearic ecotasa works for holiday rentals](https://ecotaxpay.com/blog/mallorca-ecotasa-holiday-rentals/)
@@ -39,6 +44,6 @@ Rates on this site are checked against official sources (city councils, tourism 
 - [Eco tax vs tourist tax: what is the difference for holiday-rental hosts?](https://ecotaxpay.com/blog/eco-tax-vs-tourist-tax/)
 
 ## Product
-- [Malta eco tax collection for hosts: how it works, pricing and FAQ](https://ecotaxpay.com/) (Maltese: https://ecotaxpay.com/mt/): payment links in the guest's language, numbered receipts, the guest says they have paid, the host checks and confirms, and only then the guest gets the receipt and arrival guide (also as a PDF, attached to the email; the host can send it again), calendar sync with Airbnb and Booking.com, licence numbers per property (MTA, CIN, Registro Único, AMA and more) in the CSV export for accountants. 30-day free trial (card verified by Stripe at sign-up, nothing charged until it ends), then from €3 a month for up to 3 properties with unlimited rooms, no transaction fees. Hosts get live chat support from their dashboard, or email support@ecotaxpay.com.
+- [Malta eco tax collection for hosts: how it works, pricing and FAQ](https://ecotaxpay.com/) (Maltese: https://ecotaxpay.com/mt/): payment links in the guest's language, numbered receipts, the guest says they have paid, the host checks and confirms, and only then the guest gets the receipt and arrival guide (also as a PDF, attached to the email; the host can send it again), calendar sync with Airbnb and Booking.com, connections to Hostaway, Guesty and Beds24 (bookings arrive with the number of adults and children, and payment links can be sent automatically a chosen number of days before arrival, with a ready-made message or the host's own), guest documents such as a passport or ID per property (not asked, optional or required), licence numbers per property (MTA, CIN, Registro Único, AMA and more) in the CSV export for accountants. 30-day free trial (card verified by Stripe at sign-up, nothing charged until it ends), then from €3 a month for up to 3 properties with unlimited rooms, no transaction fees. Hosts get live chat support from their dashboard, or email support@ecotaxpay.com.
 - [Property manager plan](https://ecotaxpay.com/property-managers/): one account for many properties, €2.50 per property a month from 4 properties, 60-day free trial
 - [About](https://ecotaxpay.com/about/), [Contact](https://ecotaxpay.com/contact/)
