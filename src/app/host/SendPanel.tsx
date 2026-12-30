@@ -90,7 +90,10 @@ export default function SendPanel(props: {
       </div>
       <input className="input mt-3 font-mono text-xs text-[var(--muted)]" readOnly value={url} onFocus={(e) => e.target.select()} aria-label={t("common.copyLink")} />
 
-      <BookingLinkNote className="mt-4" />
+      <p className="note note-warning mt-4">
+        <Icon name="alert" size={16} className="mt-0.5 shrink-0" /> <span>{t("send.airbnbWarn")}</span>
+      </p>
+      <BookingLinkNote className="mt-3" />
 
       {qr && (
         <div className="mt-5 flex items-center gap-4 rounded-lg bg-[var(--bg)] p-4">
