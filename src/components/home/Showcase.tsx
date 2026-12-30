@@ -17,13 +17,14 @@ const STEPS = [
   { id: "sync" },
   { id: "s2" },
   { id: "s3" },
+  { id: "auto" },
   { id: "s4", guest: true },
   { id: "s5", guest: true },
   { id: "s6" },
 ] as const;
 
 /**
- * "How it works": six steps from setup to arrival. On desktop a phone stays in view and shows the
+ * "How it works": the steps from setup to arrival. On desktop a phone stays in view and shows the
  * real screen for the step being read; on mobile each step carries its own screen. Every step ends
  * with a practical tip for hosts.
  */
@@ -112,7 +113,7 @@ export default function Showcase({ demo, title }: { demo: DemoCard; title?: [str
   );
 }
 
-const SCREENS = [ScreenProperty, ScreenSync, ScreenGuideEdit, ScreenSend, ScreenGuest, ScreenGuide, ScreenDash];
+const SCREENS = [ScreenProperty, ScreenSync, ScreenGuideEdit, ScreenSend, ScreenAuto, ScreenGuest, ScreenGuide, ScreenDash];
 
 function Phone({ step }: { step: number }) {
   return (
@@ -365,7 +366,41 @@ function ScreenSend() {
   );
 }
 
-/* 05: guest payment page */
+/* 05: the link sends itself: the host's settings for automatic messages */
+function ScreenAuto() {
+  const t = useT();
+  const d = useDemo();
+  const text = t("send.messageNoAmount", { name: d.guestFirst, property: d.propertyShort, from: d.fromShort, to: d.toShort, tax: d.taxName, url: "ecotaxpay.com/p/7naxetcg", host: d.propertyShort });
+  return (
+    <div className="flex h-full flex-col gap-2.5 text-[var(--ink)]">
+      <Label>{t("auto.title")}</Label>
+      <div className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5">
+        <span className="text-[11.5px] font-medium leading-snug">{t("auto.on")}</span>
+        <span className="flex h-5 w-9 shrink-0 items-center justify-end rounded-full bg-emerald-400/80 p-0.5"><span className="h-4 w-4 rounded-full bg-white" /></span>
+      </div>
+      <div>
+        <p className="mb-1 text-[10px] text-[var(--muted)]">{t("auto.days")}</p>
+        <div className="space-y-1">
+          {[3, 5, 7].map((n) => (
+            <div key={n} className={`rounded-lg border px-3 py-1.5 text-[11.5px] ${n === 5 ? "border-white/40 bg-white/10" : "border-white/[0.08] text-[var(--muted)]"}`}>{t.plural("auto.before", n)}</div>
+          ))}
+        </div>
+      </div>
+      <div>
+        <p className="mb-1 text-[10px] text-[var(--muted)]">{t("auto.message")}</p>
+        <div className="grid grid-cols-2 gap-1 text-center text-[10px] leading-tight">
+          <span className="flex items-center justify-center rounded-md border border-white/40 bg-white/10 px-1.5 py-1.5">{t("auto.ready")}</span>
+          <span className="flex items-center justify-center rounded-md border border-white/[0.08] px-1.5 py-1.5 text-[var(--muted)]">{t("auto.own")}</span>
+        </div>
+      </div>
+      <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 [mask-image:linear-gradient(#000_75%,transparent)]">
+        <p className="whitespace-pre-line break-words text-[10px] leading-relaxed text-[var(--muted)]">{text}</p>
+      </div>
+    </div>
+  );
+}
+
+/* 06: guest payment page */
 function ScreenGuest() {
   const t = useT();
   const d = useDemo();
