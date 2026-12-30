@@ -68,7 +68,10 @@ export default function PayDirect({
   const [proofs, setProofs] = useState(initialProofs);
   const [proofMissing, setProofMissing] = useState(false); // tapped "I've paid" without the required receipt
   const proofSection = useRef<HTMLDivElement>(null);
-  const [uploading, setUploading] = useState(false);
+  const docSection = useRef<HTMLDivElement>(null);
+  const [uploadingProof, setUploadingProof] = useState(false);
+  const [uploadingDocs, setUploadingDocs] = useState(false);
+  const uploading = uploadingProof || uploadingDocs;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const docsMissing = documents?.setting === "required" && docCount === 0;
@@ -78,8 +81,12 @@ export default function PayDirect({
   // Guests pay in another tab or app (Stripe, PayPal, their bank…) and often never come back to say so.
   // When they return after opening a payment button, or after being away a while, ask once.
   const away = useRef<{ since: number; clicked: boolean } | null>(null);
-  // On phones the photo picker or camera also hides the page: choosing a receipt isn't "back from paying".
+  // On phones the photo picker or camera also hides the page: choosing a file isn't "back from paying".
   const pickedAt = useRef(0);
+  const picking = () => {
+    pickedAt.current = Date.now();
+    away.current = null;
+  };
   useEffect(() => {
     const onVisibility = () => {
       if (document.visibilityState === "hidden") {
@@ -112,6 +119,10 @@ export default function PayDirect({
       setProofMissing(true);
       proofSection.current?.scrollIntoView({ block: "center", behavior: "smooth" });
       return;
+    }
+    if (docsMissing) {
+      docSection.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+      return setError(t("pay.uploadFirst"));
     }
     setBusy(true);
     setError(null);
@@ -149,20 +160,6 @@ export default function PayDirect({
           </button>
         </div>
       </dialog>
-      {documents && (
-        <div className="panel panel-pad">
-          <DocumentUpload
-            paymentId={id}
-            required={documents.setting === "required"}
-            ask={documents.ask}
-            initial={documents.uploaded}
-            canDelete
-            retentionDays={documents.retentionDays}
-            onChange={(d) => setDocCount(d.length)}
-          />
-        </div>
-      )}
-
       <div className="panel panel-pad">
         <div className="text-sm font-medium">{t("pay.howToPay", { amount })}</div>
         <p className="mt-1 text-xs text-[var(--muted)]">{t("pay.directHint")}</p>
@@ -226,12 +223,25 @@ export default function PayDirect({
         files={proofs}
         missing={proofMissing && !proofs.length}
         onChange={setProofs}
-        onBusy={setUploading}
-        onPick={() => {
-          pickedAt.current = Date.now();
-          away.current = null;
-        }}
+        onBusy={setUploadingProof}
+        onPick={picking}
       />
+
+      {documents && (
+        <div ref={docSection} className="panel panel-pad">
+          <DocumentUpload
+            paymentId={id}
+            required={documents.setting === "required"}
+            ask={documents.ask}
+            initial={documents.uploaded}
+            canDelete
+            retentionDays={documents.retentionDays}
+            onChange={(d) => setDocCount(d.length)}
+            onBusy={setUploadingDocs}
+            onPick={picking}
+          />
+        </div>
+      )}
 
       <div className="panel panel-pad">
         <div className="mb-3 text-sm font-medium">{t("pay.receiptWhere")}</div>

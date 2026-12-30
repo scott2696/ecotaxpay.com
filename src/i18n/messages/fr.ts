@@ -1276,7 +1276,7 @@ export const fr: LocaleMessages = {
   "pf.docs.optional": "Facultatif",
   "pf.docs.optional.hint": "Les voyageurs peuvent les envoyer s'ils le souhaitent",
   "pf.docs.required": "Obligatoire",
-  "pf.docs.required.hint": "À envoyer avant le paiement",
+  "pf.docs.required.hint": "À envoyer avant de confirmer le paiement",
   "pf.guideSub": "Rédigé une fois, réutilisé à chaque séjour. Les voyageurs ne le voient qu'une fois leur paiement confirmé par vous. Remplissez les rubriques utiles et laissez les autres vides.",
   "pf.saving": "Enregistrement…",
   "pf.saveChanges": "Enregistrer les modifications",

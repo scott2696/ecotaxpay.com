@@ -18,7 +18,7 @@ async function allowed(id: string) {
   const p = await getPayment(id);
   if (!p || p.status === "refunded" || linkCancelled(p)) return null;
   const prop = p.propertyId ? await getProperty(p.propertyId) : null;
-  return prop && prop.documents !== "off" ? p : null;
+  return prop?.documents === "optional" || prop?.documents === "required" ? p : null;
 }
 
 const list = (docs: { id: string; fileName: string; size: number }[] = []) =>

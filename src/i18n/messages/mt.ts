@@ -1312,7 +1312,7 @@ export const mt: LocaleMessages = {
   "pf.docs.optional": "Mhux obbligatorju",
   "pf.docs.optional.hint": "Il-mistednin jistgħu jtellgħuhom jekk iridu",
   "pf.docs.required": "Obbligatorju",
-  "pf.docs.required.hint": "Iridu jtellgħu qabel iħallsu",
+  "pf.docs.required.hint": "Iridu jtellgħu qabel jikkonfermaw li ħallsu",
   "pf.guideSub": "Iktibha darba u użaha dejjem. Il-mistednin jarawha biss meta tikkonferma l-ħlas tagħhom. Imla dak li hu utli u ħalli l-bqija vojt.",
   "pf.saving": "Qed jissejvja…",
   "pf.saveChanges": "Issejvja l-bidliet",

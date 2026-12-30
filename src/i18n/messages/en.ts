@@ -1266,7 +1266,7 @@ export const en = {
   "pf.docs.optional": "Optional",
   "pf.docs.optional.hint": "Guests may upload if they wish",
   "pf.docs.required": "Required",
-  "pf.docs.required.hint": "Guests must upload before paying",
+  "pf.docs.required.hint": "Guests must upload before confirming they've paid",
   "pf.guideSub": "Write it once and reuse it for every stay. Guests see it only after you confirm their payment. Fill in what is relevant and leave the rest blank.",
   "pf.saving": "Saving…",
   "pf.saveChanges": "Save changes",

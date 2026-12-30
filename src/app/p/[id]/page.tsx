@@ -96,7 +96,8 @@ export default async function GuestPage({
   const explanation = rules ? explainRules(rules.region, rules.acc, q.checkIn, t) : q.explanation;
   const notes = guestNotes(q, t);
 
-  const docs = property && property.documents !== "off" ? property : null;
+  // Only when the host chose to ask for documents.
+  const docs = property?.documents === "optional" || property?.documents === "required" ? property : null;
   const uploaded = (p.documents ?? []).map(({ id, fileName, size }) => ({ id, fileName, size }));
   const docRequest = docs?.documentsRequest ?? DEFAULT_DOCUMENTS_REQUEST;
   const docAsk = docs

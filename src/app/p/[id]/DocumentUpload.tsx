@@ -19,6 +19,8 @@ export default function DocumentUpload({
   canDelete,
   retentionDays = 30,
   onChange,
+  onBusy,
+  onPick,
 }: {
   paymentId: string;
   required: boolean;
@@ -27,10 +29,17 @@ export default function DocumentUpload({
   canDelete: boolean;
   retentionDays?: number;
   onChange?: (docs: DocItem[]) => void;
+  onBusy?: (busy: boolean) => void;
+  /** The file picker or camera is about to open. */
+  onPick?: () => void;
 }) {
   const t = useT();
   const [docs, setDocs] = useState(initial);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusyState] = useState(false);
+  const setBusy = (b: boolean) => {
+    setBusyState(b);
+    onBusy?.(b);
+  };
   const [error, setError] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
 
@@ -105,6 +114,7 @@ export default function DocumentUpload({
           accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf"
           multiple
           disabled={busy}
+          onClick={onPick}
           onChange={(e) => upload(e.target.files)}
         />
         {busy ? t("docs.uploading") : docs.length ? t("docs.addAnother") : t("docs.choose")}

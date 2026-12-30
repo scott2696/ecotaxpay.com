@@ -1276,7 +1276,7 @@ export const de: LocaleMessages = {
   "pf.docs.optional": "Optional",
   "pf.docs.optional.hint": "Gäste können freiwillig hochladen",
   "pf.docs.required": "Erforderlich",
-  "pf.docs.required.hint": "Gäste müssen vor der Zahlung hochladen",
+  "pf.docs.required.hint": "Gäste müssen hochladen, bevor sie die Zahlung bestätigen",
   "pf.guideSub": "Einmal schreiben, immer wiederverwenden. Gäste sehen die Anreiseinfos erst, wenn Sie ihre Zahlung bestätigen. Füllen Sie nur aus, was relevant ist.",
   "pf.saving": "Wird gespeichert…",
   "pf.saveChanges": "Änderungen speichern",

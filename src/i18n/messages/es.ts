@@ -1276,7 +1276,7 @@ export const es: LocaleMessages = {
   "pf.docs.optional": "Opcional",
   "pf.docs.optional.hint": "Los huéspedes pueden subirlos si lo desean",
   "pf.docs.required": "Obligatorio",
-  "pf.docs.required.hint": "Deben subirlos antes de pagar",
+  "pf.docs.required.hint": "Deben subirlos antes de confirmar que han pagado",
   "pf.guideSub": "Escríbela una vez y reutilízala siempre. Los huéspedes solo la ven cuando confirmas su pago. Rellena lo que te resulte útil y deja el resto en blanco.",
   "pf.saving": "Guardando…",
   "pf.saveChanges": "Guardar cambios",
