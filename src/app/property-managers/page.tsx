@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand, TopCta } from "@/components/cta/Cta";
 import PageShell from "@/components/PageShell";
-import { formatPlan, HOST_PROPERTY_LIMIT, MANAGER_PLAN } from "@/lib/pricing";
-import { PARTNER_TRIAL_DAYS } from "@/lib/partners";
+import { formatPlan, HOST_PROPERTY_LIMIT, MANAGER_PLAN, TRIAL_DAYS } from "@/lib/pricing";
 import { site } from "@/lib/config";
 import { managerOffer } from "@/lib/offers";
 import { graph, pageMeta, pageSchema, siteSchema } from "@/lib/seo";
@@ -15,7 +14,7 @@ const TITLE = "Tourist tax for property managers in Malta | Eco Tax Pay";
 const H1 = "Collect tourist tax across every property you manage";
 const DESC = "Send every guest a payment link with the right eco-tax before they arrive. Receipts and exports for each property, at €2.50 per property a month.";
 
-/** A partner-style sign-up link, so managers get the 60-day trial and we can see they came from here. */
+/** A partner-style sign-up link, so we can see they came from here (normal 30-day trial). */
 const SIGN_UP = appHref(`/register?from=partner-property-managers&plan=${MANAGER_PLAN.id}`);
 const eur = (n: number) => formatPlan("EUR", n, "en");
 const each = eur(MANAGER_PLAN.eurPerProperty);
@@ -40,7 +39,7 @@ const FAQ = [
   { q: "Who receives the guests' money?", a: "You do. Guests pay straight into the payment methods you add to your account, and we never hold the money or take a percentage. Those payment methods apply to the whole account, so you pass on or declare the tax for each owner as you do today." },
   { q: "Do you file the eco-contribution return for me?", a: "No. You or the licence holder still file it on the official portal. Our export gives you each stay's dates, adults, chargeable nights, amount and licence number to file from." },
   { q: "Does Airbnb or Booking.com collect Malta's eco contribution?", a: "No. The operator of the accommodation collects it from guests." },
-  { q: "What happens after the free trial?", a: `You add a card when you sign up, and nothing is charged for ${PARTNER_TRIAL_DAYS} days. After that the plan renews monthly until you cancel, which you can do from your Account page.` },
+  { q: "What happens after the free trial?", a: `You add a card when you sign up, and nothing is charged for ${TRIAL_DAYS} days. After that the plan renews monthly until you cancel, which you can do from your Account page.` },
 ];
 
 const EXAMPLES = [5, 10, 20, 30, 50];
@@ -67,7 +66,7 @@ export default function PropertyManagers() {
   return (
     <PageShell title={H1} lead="One account for all your properties. Every guest gets a payment link with the right amount, and you get the receipts and records." schema={schema}>
       <div lang="en">
-        <TopCta text={`${each} per property a month. ${PARTNER_TRIAL_DAYS} days free.`} label="Start free" href={SIGN_UP} />
+        <TopCta text={`${each} per property a month. ${TRIAL_DAYS} days free.`} label="Start free" href={SIGN_UP} />
 
         <section aria-labelledby="malta-2027">
           <h2 id="malta-2027" className="text-2xl font-semibold tracking-tight">Malta&apos;s rate rises on 1 January 2027</h2>
@@ -139,9 +138,9 @@ export default function PropertyManagers() {
         <CtaBand
           title="Start with your next arrivals"
           body="Add your properties, connect their calendars and send the first links."
-          primary={{ label: `Start ${PARTNER_TRIAL_DAYS} days free`, href: SIGN_UP }}
+          primary={{ label: `Start ${TRIAL_DAYS} days free`, href: SIGN_UP }}
           secondary={{ label: "Ask us a question", href: "/contact" }}
-          note={`Card required, nothing charged today. Cancel before day ${PARTNER_TRIAL_DAYS} and you won't pay.`}
+          note={`Card required, nothing charged today. Cancel before day ${TRIAL_DAYS} and you won't pay.`}
         />
       </div>
     </PageShell>

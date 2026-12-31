@@ -1,6 +1,7 @@
 // Ad attribution rules (src/lib/adSource.ts). Run: npx tsx scripts/test-adsource.ts
 import assert from "node:assert/strict";
 import { adSource, signupFromWith } from "../src/lib/adSource";
+import { trialDaysFor } from "../src/lib/partners";
 
 const q = (s: string) => new URLSearchParams(s);
 assert.equal(adSource(q("from=ad-google-malta")), "ad-google-malta");
@@ -19,4 +20,8 @@ assert.equal(signupFromWith("dest-hosts-barcelona", "ad-google"), "ad-google");
 assert.equal(signupFromWith(null, "ad-google"), "ad-google");
 assert.equal(signupFromWith("partner-property-managers", "ad-google"), "partner-property-managers");
 assert.equal(signupFromWith("dest-hosts-barcelona", null), "dest-hosts-barcelona");
+// Free trial: 30 days for everyone, managers' page included; 60 only through a real partner's link.
+assert.equal(trialDaysFor(undefined), 30);
+assert.equal(trialDaysFor("partner-property-managers"), 30);
+assert.equal(trialDaysFor("partner-malta-short-lets"), 60);
 console.log("adSource: all checks passed");

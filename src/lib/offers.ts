@@ -1,6 +1,5 @@
 // Structured data for the two kinds of plan (homepage and /property-managers).
 import { site } from "./config";
-import { PARTNER_TRIAL_DAYS } from "./partners";
 import { HOST_PROPERTY_LIMIT, MANAGER_PLAN, TRIAL_DAYS } from "./pricing";
 import { appHref } from "./urls";
 
@@ -31,7 +30,7 @@ export const managerOffer = () => {
     name: "Property manager plan",
     url: `${site.baseUrl}/property-managers/`,
     price,
-    description: `€${price} per property, per month, from ${MANAGER_PLAN.min} properties, with unlimited rooms in each. ${PARTNER_TRIAL_DAYS}-day free trial from the property manager page; cancel before it ends and nothing is charged.`,
+    description: `€${price} per property, per month, from ${MANAGER_PLAN.min} properties, with unlimited rooms in each. ${TRIAL_DAYS}-day free trial from the property manager page; cancel before it ends and nothing is charged.`,
     eligibleQuantity: { "@type": "QuantitativeValue", minValue: MANAGER_PLAN.min, unitText: "property" },
     priceSpecification: { ...perMonth, price, unitText: "property per month", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "property" } },
   };

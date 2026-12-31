@@ -5,8 +5,8 @@ import { getI18n } from "@/i18n/server";
 import { currentHost } from "@/lib/auth";
 import { site } from "@/lib/config";
 import { adSource } from "@/lib/adSource";
-import { partnerCode, trialDaysFor } from "@/lib/partners";
-import { isPlanChoice, MANAGER_PLAN, visitorManagerPrice, visitorPlans } from "@/lib/pricing";
+import { trialDaysFor } from "@/lib/partners";
+import { isPlanChoice, MANAGER_PLAN, TRIAL_DAYS, visitorManagerPrice, visitorPlans } from "@/lib/pricing";
 import { graph, pageMeta, pageSchema, siteSchema } from "@/lib/seo";
 
 export async function generateMetadata() {
@@ -25,7 +25,7 @@ export default async function Register({ searchParams }: { searchParams: Promise
   if (await currentHost()) redirect(`/host/account${isPlanChoice(plan) ? `?plan=${plan}` : ""}#subscribe`);
   const { t, locale } = await getI18n();
   // Through a partner's link the free trial is 60 days instead of 30.
-  const partner = partnerCode(from);
+  const partner = trialDaysFor(from) > TRIAL_DAYS;
   const subtitle = plan === MANAGER_PLAN.id ? t(partner ? "gate.trialNotePartner" : "gate.trialNote") : partner ? t("auth.registerSubPartner") : t("auth.registerSub");
   const plans = (await visitorPlans(locale)).map(({ id, months, label, perMonthLabel, savePct }) => ({ id, months, label, perMonthLabel, savePct }));
   const manager = { ...(await visitorManagerPrice(locale)), min: MANAGER_PLAN.min, max: MANAGER_PLAN.max };

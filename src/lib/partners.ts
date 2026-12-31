@@ -5,6 +5,9 @@ import { TRIAL_DAYS } from "./pricing";
 
 export const PARTNER_TRIAL_DAYS = 60;
 
+/** Sign-ups from our own /property-managers page: tracked like a partner link, but with the normal trial. */
+const MANAGERS_PAGE = "property-managers";
+
 /** "partner-rome-bnb-services" → "rome-bnb-services"; anything else → null. */
 export function partnerCode(signupFrom?: string | null): string | null {
   const m = /^partner-([a-z0-9][a-z0-9-]{1,50})$/i.exec(signupFrom ?? "");
@@ -12,6 +15,9 @@ export function partnerCode(signupFrom?: string | null): string | null {
 }
 
 /** Free-trial length for a host, by where they signed up. */
-export const trialDaysFor = (signupFrom?: string | null) => (partnerCode(signupFrom) ? PARTNER_TRIAL_DAYS : TRIAL_DAYS);
+export function trialDaysFor(signupFrom?: string | null): number {
+  const partner = partnerCode(signupFrom);
+  return partner && partner !== MANAGERS_PAGE ? PARTNER_TRIAL_DAYS : TRIAL_DAYS;
+}
 
 export { partnerSlug } from "./partnerSlug";

@@ -3,7 +3,7 @@ import { getI18n } from "@/i18n/server";
 import { graph, pageSchema, siteSchema } from "@/lib/seo";
 
 /** When each page's wording last changed: shown on the page, in its schema and in the sitemap. */
-export const LEGAL_UPDATED = { "/terms": "2026-12-27", "/privacy": "2026-12-30", "/cookies": "2026-12-27" };
+export const LEGAL_UPDATED = { "/terms": "2026-12-31", "/privacy": "2026-12-30", "/cookies": "2026-12-27" };
 
 /** Legal pages: written in English (the binding version); other languages see a short notice. */
 export default async function LegalPage({ path, titleKey, description, children }: { path: keyof typeof LEGAL_UPDATED; titleKey: "legal.terms" | "legal.privacy" | "legal.cookies"; description: string; children: React.ReactNode }) {

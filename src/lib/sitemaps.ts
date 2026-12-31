@@ -34,7 +34,7 @@ export const SITEMAPS: Record<string, SitemapPage[]> = {
     { path: "/tourist-tax-calculator", priority: 0.8, changefreq: "monthly", updated: "2026-11-28" },
     { path: "/tourist-tax-index", priority: 0.8, changefreq: "monthly", updated: INDEX_UPDATED },
     { path: "/partners", priority: 0.6, changefreq: "monthly", updated: "2026-11-30", langs: PARTNER_PAGE_LOCALES },
-    { path: "/property-managers", priority: 0.8, changefreq: "monthly", updated: "2026-12-26", langs: ["en"] },
+    { path: "/property-managers", priority: 0.8, changefreq: "monthly", updated: "2026-12-31", langs: ["en"] },
     { path: "/login", priority: 0.3, changefreq: "yearly", updated: "2026-11-20" },
     { path: "/sitemap", priority: 0.2, changefreq: "monthly", updated: SITEMAP_PAGE_UPDATED }, // the newest blog post is listed there
   ],
